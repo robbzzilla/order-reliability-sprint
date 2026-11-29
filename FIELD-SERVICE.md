@@ -1,5 +1,7 @@
 # Open estimate review for roofing and HVAC offices
 
+[View the pilot overview and request a written scope](https://ors-open-estimate-review.deed.page/).
+
 Robert Hampton offers an AI-assisted, written review of one office's
 existing estimate queue. The introductory pilot is **USD 1,500 fixed**.
 It helps the office review estimates that lack a recorded next step and
