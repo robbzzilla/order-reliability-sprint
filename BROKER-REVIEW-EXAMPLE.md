@@ -4,6 +4,11 @@ This is an example of a written findings report. It covers one fictional
 adapter and uses synthetic scenarios. The observations below belong to
 the example. They convey no finding about a live broker or customer.
 
+The introductory review is **USD 2,500** for one adapter. The ten-business-day
+period begins after written approval and receipt of the complete agreed
+inputs. The buyer runs credentialed sandbox checks and owns certification
+and go-live. [Request a written scope](README.md#request-a-written-scope).
+
 | Case | Expected result | Evidence in the example | Finding |
 | --- | --- | --- | --- |
 | R1 Duplicate delivery | One fill for execution F101 | The broker shows F101 for 10 shares. The application books F101 for 10 shares twice. | Failed. The execution contributes twice to the application total. |
@@ -86,8 +91,3 @@ gap. [RFC 6585, section 4](https://www.rfc-editor.org/rfc/rfc6585.html#section-4
 Four fictional comparisons passed offline. The review records the query
 scope, observation time, whether the evidence is complete, and the finding.
 Agree the required readback and coverage with the customer's engineering owner.
-
-The introductory review is **USD 2,500** for one adapter. The ten-business-day
-period begins after written approval and receipt of the complete agreed
-inputs. The buyer runs credentialed sandbox checks and owns certification
-and go-live. [Request a written scope](README.md#request-a-written-scope).
