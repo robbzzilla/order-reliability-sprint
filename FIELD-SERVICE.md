@@ -83,6 +83,13 @@ contact record and any scheduled customer follow-up when available. Keep
 internal calendar reminders separate from outbound customer messages.
 [Jobber Quotes report](https://help.getjobber.com/en/articles/quotes-report/) · [Jobber reminders](https://help.getjobber.com/en/articles/reminders-on-the-schedule/)
 
+For an approval-window review, select **Approved within** and record the
+approval date and the report range. For example, a quote sent August 30,
+never resent, and approved November 8 belongs in a September 12–November 10
+approval batch. The same dates in **Sent within** exclude it. An estimate's
+inclusion in an approval batch still leaves the job and visit to verify
+against the office's matching, dated records.
+
 If your office uses ServiceTitan, check whether the Opportunity and
 Estimate Follow Up report can show both estimate status and opportunity
 status with the same anonymous keys. One opportunity can contain several
