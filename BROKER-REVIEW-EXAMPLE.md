@@ -47,6 +47,27 @@ exchange lists January 8, 2027 as a target subject to approval and readiness.
 Confirm current rules and the member's own test scope before applying
 the example. [24X implementation FAQ](https://equities.24exchange.com/overnight-trading-faqs).
 
+## Closed-order responses in MIAX Sapphire
+
+MIAX Sapphire plans to change the FIX Order Interface response to a
+cancel, cancel/replace or order-status request on a closed order from
+December 9 through December 14, 2026. The new response can report an
+unknown order. Check how the adapter records the response and how it
+reconciles any earlier evidence for the same order.
+[MIAX rollout notice](https://www.miaxglobal.com/alert/2026/11/24/miax-sapphire-options-exchange-roll-out-schedule-and-updated-interface).
+
+| Fictional evidence | Written finding |
+| --- | --- |
+| An earlier execution report establishes a complete fill for S101. A later status request returns an unknown-order rejection for S101. | Retain the verified fill and record the rejected status request separately. |
+| A matching terminal report shows S102 canceled. A later cancel request returns an unknown-order rejection for S102. | Retain the verified cancellation and record the later rejection. |
+| S103 returns an unknown-order rejection. The available fill report is for S930. | S103 remains unverified. Request matching evidence before making a finding. |
+| The cancel request on S104 is rejected. A later matching readback shows S104 open. | The rejection is recorded and S104 is confirmed open at the later cutoff. |
+
+Four fictional comparisons passed offline. For a customer rehearsal,
+agree on one adapter, the rollout phase, and the evidence needed to
+match requests to the original order. The member controls its test
+environment and any required conformance testing.
+
 The introductory review is **USD 2,500** for one adapter. The ten-business-day
 period begins after written approval and receipt of the complete agreed
 inputs. The buyer runs credentialed sandbox checks and owns certification
