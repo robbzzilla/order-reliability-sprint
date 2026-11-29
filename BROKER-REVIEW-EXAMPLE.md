@@ -68,6 +68,25 @@ agree on one adapter, the rollout phase, and the evidence needed to
 match requests to the original order. The member controls its test
 environment and any required conformance testing.
 
+## Rate-limited order readback
+
+A rate-limited read leaves current order state unverified. HTTP 429 indicates
+that a request was rate-limited. A response may specify a waiting period in
+`Retry-After`. Record the outcome and the last verified observation with
+its timestamp. Keep a later complete readback separate from the earlier
+gap. [RFC 6585, section 4](https://www.rfc-editor.org/rfc/rfc6585.html#section-4).
+
+| Fictional evidence | Written finding |
+| --- | --- |
+| A readback returns HTTP 429 at the agreed cutoff. | Current order state is unverified at that cutoff. Retain the last verified observation as history. |
+| The first page returns HTTP 200 and contains no match. Further pages are unavailable. | The incomplete read leaves order state unverified. |
+| A later complete read matches the order on the agreed session and shows it open. | The order is verified open at the later observation. The earlier evidence gap remains. |
+| A complete read for the agreed session, order identifier and window finds no match. | Record no match in that window. An empty result by itself does not authorize another order. |
+
+Four fictional comparisons passed offline. The review records the query
+scope, observation time, whether the evidence is complete, and the finding.
+Agree the required readback and coverage with the customer's engineering owner.
+
 The introductory review is **USD 2,500** for one adapter. The ten-business-day
 period begins after written approval and receipt of the complete agreed
 inputs. The buyer runs credentialed sandbox checks and owns certification
