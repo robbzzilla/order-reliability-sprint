@@ -38,7 +38,7 @@ scope approval and receipt of the complete agreed inputs. Your team runs
 any credentialed sandbox checks and owns certification and go-live.
 
 [Read the fictional findings report](BROKER-REVIEW-EXAMPLE.md) ·
-[Request a written scope](README.md#request-a-written-scope)
+[Request a written evaluation](README.md#trading-platform-technology)
 
 ## Start with one workflow
 
