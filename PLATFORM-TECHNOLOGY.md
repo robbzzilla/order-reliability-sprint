@@ -48,6 +48,13 @@ you are considering, the budget available for evaluation, and who would
 accept the result. We can discuss permitted synthetic or redacted inputs,
 expected behavior, delivery scope and payment terms in the same thread.
 
+For an order-state review, tell us whether your team can match an
+application submission or retry record and its client order reference
+to a broker status record or sandbox result for the same time window.
+A field list or a fictional example is enough to scope the review.
+If the broker evidence cannot establish the order outcome at the agreed
+cutoff, we mark it unverified.
+
 For a component license or asset purchase, tell us what you need
 us to deliver, which rights you need, and the role that approves
 the purchase.
