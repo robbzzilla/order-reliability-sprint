@@ -52,6 +52,29 @@ exchange lists January 8, 2027 as a target subject to approval and readiness.
 Confirm current rules and the member's own test scope before applying
 the example. [24X implementation FAQ](https://equities.24exchange.com/overnight-trading-faqs).
 
+## Pegged-order evidence for the 24X Overnight Session
+
+[SEC release 34-106986](https://www.sec.gov/files/rules/sro/24x/2026/34-106986.pdf)
+describes the Overnight Session name and permits Pegged Orders with
+limit prices during that session. Under the filing, Pegged Orders
+without a limit price are restricted to Core. The notice made this rule
+change operative upon filing. The exchange lists December 6, 2026 as
+its overnight launch target and December 4 as a scheduled industry test.
+Confirm the member's configuration and release status.
+[24X overnight FAQ](https://equities.24exchange.com/overnight-trading-faqs).
+
+| Fictional member-side sandbox evidence | Written finding |
+| --- | --- |
+| An otherwise valid Pegged Order carries a limit and a matching venue acknowledgment is present. | The record supports venue acceptance in the agreed session. |
+| A Pegged Order without a limit is blocked by the adapter with an explicit local outcome. | The local prevention is evidenced. The case records a local block. |
+| An outbound record for a Pegged Order without a limit has a correlated terminal venue rejection. | The venue rejected the request. The adapter's local prevention still needs review if the agreed scope required it. |
+| A Pegged Order without a limit was dispatched and the paired venue record is missing. | Venue disposition remains unverified. Request the matching venue observation. |
+
+Agree on one adapter, order type, session, time zone, and evidence window.
+Use client-run sandbox evidence or approved redacted records and preserve
+the identity used to correlate local and venue events. The member runs the
+tests and retains responsibility for certification and go-live.
+
 ## Closed-order responses in MIAX Sapphire
 
 MIAX Sapphire plans to change the FIX Order Interface response to a
