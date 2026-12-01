@@ -30,6 +30,11 @@ readout. Each agreed case is marked **passed**, **failed** or
 [Open the fictional findings report](BROKER-REVIEW-EXAMPLE.md) for the
 expected results, evidence gaps and written retest steps.
 
+[Download the order recovery walkthrough](order-recovery-walkthrough.html)
+using GitHub’s download button, then open the HTML file in your browser.
+It shows how the same four cases look when records match, when fills are
+missing or repeated, and when a retry is flagged.
+
 | Scenario | Broker filled shares | Application filled shares | Finding |
 | --- | ---: | ---: | --- |
 | Duplicate delivery | 10 | 20 | Review. The application counted execution F101 twice. |
