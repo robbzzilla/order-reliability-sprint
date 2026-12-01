@@ -125,7 +125,10 @@ It adds startup configuration validation and documents `DATABASE_URL`
 while preserving database-free startup. The pull request includes
 the tests and maintainer review.
 
-[Request a written development scope](mailto:orderreliabilitysprint@gmail.com?subject=Fixed-price%20development%20scope&body=Hi%20Robert%2C%0D%0A%0D%0AI%E2%80%99d%20like%20to%20commission%20a%20small%20development%20task.%0D%0A%0D%0AProject%2C%20repository%2C%20or%20issue%20link%3A%0D%0AWhat%20should%20change%20and%20how%20should%20it%20be%20verified%3A%0D%0AWho%20can%20approve%20the%20scope%20and%20payment%3A%0D%0ATarget%20date%20and%20budget%2C%20if%20known%3A)
+[Request a written development scope](mailto:orderreliabilitysprint@gmail.com?subject=Fixed-price%20development%20scope&body=Hi%20Robert%2C%0D%0A%0D%0AI%E2%80%99d%20like%20to%20commission%20a%20small%20development%20task.%0D%0A%0D%0AProject%2C%20repository%2C%20or%20issue%20link%3A%0D%0AWhat%20should%20change%20and%20how%20should%20it%20be%20verified%3A%0D%0AWho%20can%20approve%20the%20scope%20and%20payment%3A%0D%0ATarget%20date%20and%20budget%2C%20if%20known%3A%0D%0A%0D%0AFor%20the%20%24250%20startup%20validation%20package%3A%0D%0ASetting%20names%20and%20expected%20behavior%20when%20each%20is%20valid%2C%20missing%20or%20invalid%3A%0D%0ANode.js%20version%20and%20test%20command%2C%20if%20known%3A)
 or email **orderreliabilitysprint@gmail.com** with the subject
 **Fixed-price development scope**. Share a public issue link or a redacted
 summary of the change you need.
+For startup validation, include the setting names, expected behavior when
+each is valid, missing or invalid, and your Node.js version and test command
+if known.
