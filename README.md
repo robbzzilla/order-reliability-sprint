@@ -113,6 +113,13 @@ Commission a small TypeScript or Python fix, regression test, or
 documentation update. We agree in writing on the deliverable, how to
 verify it, the reviewer, and the fixed fee before work starts.
 
+**TypeScript startup validation · $250 fixed.** For one Node.js service,
+I update validation for up to two startup settings, add regression tests,
+and document the accepted values and defaults. You receive the patch,
+the test command and results, and a short handoff within five calendar
+days after we agree on scope and I receive the approved code or a minimal
+reproducer. I disclose AI assistance and verify the patch before delivery.
+
 [See the merged CommonGrants change](https://github.com/common-grants/cg-api-template-hono/pull/4).
 It adds startup configuration validation and documents `DATABASE_URL`
 while preserving database-free startup. The pull request includes
