@@ -1,6 +1,6 @@
 # Order Reliability Sprint
 
-[Broker integration review](#what-we-check) · [White-label partner review](#white-label-partner-review) · [Roofing and HVAC estimate review](FIELD-SERVICE.md) · [Trading platform technology](PLATFORM-TECHNOLOGY.md)
+[Broker integration review](#what-we-check) · [White-label partner review](#white-label-partner-review) · [Roofing and HVAC estimate review](FIELD-SERVICE.md) · [Trading platform technology](PLATFORM-TECHNOLOGY.md) · [Fixed-price development](#fixed-price-development)
 
 **One broker integration. Four failure scenarios. Ten business days.**
 
@@ -106,3 +106,19 @@ The customer release and hosted service are in preparation.
 [Request a written evaluation](mailto:orderreliabilitysprint@gmail.com?subject=Trading%20platform%20evaluation&body=Hi%20Robert%2C%0D%0A%0D%0AI%27d%20like%20to%20discuss%20an%20evaluation%20of%20one%20trading-platform%20workflow.%0D%0A%0D%0ACommercial%20path%20%28subscription%20evaluation%2C%20component%20license%2C%20or%20asset%20purchase%29%3A%0D%0ADeliverable%2C%20required%20rights%20and%20approver%20role%20%28license%20or%20purchase%29%3A%0D%0ABroker%20or%20adapter%3A%0D%0AWorkflow%20to%20evaluate%3A%0D%0AEngineering%20owner%20and%20target%20date%3A%0D%0AEvaluation%20budget%2C%20if%20known%3A). You can also email **orderreliabilitysprint@gmail.com** with the subject **Trading platform evaluation**.
 Include the workflow, broker or adapter, and what you would pay to evaluate.
 Keep credentials, account identifiers and customer records out of the inquiry.
+
+## Fixed-price development
+
+Commission a small TypeScript or Python fix, regression test, or
+documentation update. We agree in writing on the deliverable, how to
+verify it, the reviewer, and the fixed fee before work starts.
+
+[See the merged CommonGrants change](https://github.com/common-grants/cg-api-template-hono/pull/4).
+It adds startup configuration validation and documents `DATABASE_URL`
+while preserving database-free startup. The pull request includes
+the tests and maintainer review.
+
+[Request a written development scope](mailto:orderreliabilitysprint@gmail.com?subject=Fixed-price%20development%20scope&body=Hi%20Robert%2C%0D%0A%0D%0AI%E2%80%99d%20like%20to%20commission%20a%20small%20development%20task.%0D%0A%0D%0AProject%2C%20repository%2C%20or%20issue%20link%3A%0D%0AWhat%20should%20change%20and%20how%20should%20it%20be%20verified%3A%0D%0AWho%20can%20approve%20the%20scope%20and%20payment%3A%0D%0ATarget%20date%20and%20budget%2C%20if%20known%3A)
+or email **orderreliabilitysprint@gmail.com** with the subject
+**Fixed-price development scope**. Share a public issue link or a redacted
+summary of the change you need.
