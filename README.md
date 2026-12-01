@@ -1,6 +1,6 @@
 # Order Reliability Sprint
 
-[Broker integration review](#what-we-check) · [White-label partner review](#white-label-partner-review) · [Roofing and HVAC estimate review](FIELD-SERVICE.md) · [Trading platform technology](PLATFORM-TECHNOLOGY.md) · [Fixed-price development](#fixed-price-development)
+[Broker integration review](#what-we-check) · [White-label partner review](#white-label-partner-review) · [Roofing and HVAC estimate review](FIELD-SERVICE.md) · [Trading platform technology](PLATFORM-TECHNOLOGY.md) · [$250 TypeScript startup validation](#fixed-price-development)
 
 **One broker integration. Four failure scenarios. Ten business days.**
 
