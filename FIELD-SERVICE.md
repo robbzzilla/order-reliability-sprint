@@ -127,6 +127,19 @@ include separate evidence of the dated visit. If your export cannot link
 the quote to a job, the office verifies the link before opening or scheduling work.
 [Simpro quote conversion guide](https://developer.simprogroup.com/apidoc/?page=07adc9c3c19b7c17e7309e86c22161a2)
 
+### When estimates were imported from another CRM
+
+For an imported queue, tell us if the current export includes the old
+estimate ID or if your office has a verified ID map. Equal quote amounts
+can belong to different opportunities. Ask the office to resolve uncertain
+matches before scheduling a follow-up or creating a job.
+
+| Fictional evidence | Worklist decision |
+| --- | --- |
+| The office confirms legacy estimate Q041 maps only to S901. | Keep one worklist record for S901 and check its latest recorded action. |
+| Q042 and a current estimate have the same amount and no verified mapping. | Ask the office to verify the match. |
+| The ID map points Q043 to both S903 and S904. | Ask the office which record owns the follow-up. |
+
 ## Review draft-based follow-up
 
 If your office prepares follow-up drafts, include each draft's estimate
