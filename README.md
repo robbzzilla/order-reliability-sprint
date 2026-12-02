@@ -30,10 +30,10 @@ readout. Each agreed case is marked **passed**, **failed** or
 [Open the fictional findings report](BROKER-REVIEW-EXAMPLE.md) for the
 expected results, evidence gaps and written retest steps.
 
-[Download the order recovery walkthrough](order-recovery-walkthrough.html)
-using GitHub’s download button, then open the HTML file in your browser.
+[Open the interactive order recovery walkthrough](https://robbzzilla.github.io/order-reliability-sprint/).
 It shows how the same four cases look when records match, when fills are
 missing or repeated, and when a retry is flagged.
+[Download the HTML for offline use](order-recovery-walkthrough.html).
 
 | Scenario | Broker filled shares | Application filled shares | Finding |
 | --- | ---: | ---: | --- |
