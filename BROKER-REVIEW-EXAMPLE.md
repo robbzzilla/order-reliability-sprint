@@ -166,3 +166,10 @@ the session, order identifiers, business date and observation cutoff.
 Four fictional comparisons passed offline. Use redacted connection outcomes
 and scoped order evidence for any paid rehearsal. The participant owns
 certificate handling, simulation access, certification and release.
+
+## Request a review for your adapter
+
+[Request the $2,500 written review](README.md#request-a-written-scope).
+Include your broker or adapter, the order behavior you want verified,
+and your target date. Keep credentials and order records out of the
+first email.
