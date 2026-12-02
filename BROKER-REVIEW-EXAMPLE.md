@@ -75,6 +75,15 @@ Use client-run sandbox evidence or approved redacted records and preserve
 the identity used to correlate local and venue events. The member runs the
 tests and retains responsibility for certification and go-live.
 
+For a broker API integration, confirm how far the report identifies the
+order route. A matched execution-partner record can support the fill
+without identifying the underlying exchange. In a fictional example,
+a broker confirms a fill and names its execution partner, but provides
+no exchange field. Record the fill and mark execution on 24X unverified.
+Alpaca documents this visibility limit and expects no partner API
+changes for the December 6 transition.
+[Alpaca overnight integration FAQ](https://docs.alpaca.markets/us/docs/nms-exchanges-235-overnight-dec-6-2026).
+
 ## Closed-order responses in MIAX Sapphire
 
 MIAX Sapphire plans to change the FIX Order Interface response to a
