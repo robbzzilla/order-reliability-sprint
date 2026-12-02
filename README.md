@@ -137,3 +137,5 @@ summary of the change you need.
 For startup validation, include the setting names, expected behavior when
 each is valid, missing or invalid, and your Node.js version and test command
 if known.
+Use fictional values in examples. Keep `.env` files and production
+credentials private.
