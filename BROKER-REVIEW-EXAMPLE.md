@@ -114,3 +114,26 @@ gap. [RFC 6585, section 4](https://www.rfc-editor.org/rfc/rfc6585.html#section-4
 Four fictional comparisons passed offline. The review records the query
 scope, observation time, whether the evidence is complete, and the finding.
 Agree the required readback and coverage with the customer's engineering owner.
+
+## Missing orders after a page-size change
+
+Clear Street's December 1, 2026 changelog reduces the default page size
+for order history from 1,000 to 100 and documents HTTP 400 for a zero
+page size or an invalid token. At the offset limit, the API can omit a
+next-page token even when further records exist. Where supported, split
+the read into narrower, documented filters. Compare against independent
+evidence for the same account and time window. Keep each returned token
+unchanged within its query. [Clear Street Trading API changelog](https://docs.clearstreet.com/changelog/).
+
+| Fictional readback | Written finding |
+| --- | --- |
+| The agreed reference has 103 order IDs. The first page returns 100 and advertises a next page. | The first page covers 100 IDs. Scope completeness remains unverified. |
+| The next page supplies the other three IDs. | All 103 distinct reference IDs match in the agreed window. |
+| The list request returns HTTP 400 after an invalid page size or token. | The read failed. Current order coverage remains unverified. |
+| The last reachable page has no next token, and an independent record shows more orders in scope. | Coverage is incomplete. Confirm smaller query windows and check overlapping boundaries by order ID. |
+| The read returns 103 rows, with a repeated order ID and a missing reference ID. | Record a reconciliation exception despite equal row totals. |
+
+Five fictional comparisons passed offline. This example checks evidence
+completeness for one adapter. Agree the account, time window, filtering
+and reference export with the engineering owner. The buyer controls its
+sandbox and release decisions.
