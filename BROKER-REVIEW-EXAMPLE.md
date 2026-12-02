@@ -137,3 +137,23 @@ Five fictional comparisons passed offline. This example checks evidence
 completeness for one adapter. Agree the account, time window, filtering
 and reference export with the engineering owner. The buyer controls its
 sandbox and release decisions.
+
+## Order state after the Eurex F7 certificate change
+
+Eurex Repo lists December 19, 2026 for old client certificate rejection
+in F7 Simulation and Advanced Simulation, and January 30, 2027 for F7
+Production. Its notice names the F7 GUI, API and FIX interfaces. The
+example below uses one adapter and a participant-run simulation. Agree on
+the session, order identifiers, business date and observation cutoff.
+[Eurex Repo readiness notice](https://www.eurex.com/ex-en/markets/eurex-repo/repo-circulars/Eurex-Repo-Readiness-Newsflash-Decommissioning-of-old-DBAG-Public-Key-Infrastructure-PKI-and-DBAG-Certificate-Authority-CA--5789056).
+
+| Fictional participant evidence | Written finding |
+| --- | --- |
+| F701 was previously verified open. The connection attempt is rejected and no current order readback is available. | Record the rejection. F701's current state is unverified. Retain the prior open observation with its timestamp. |
+| The approved connection is restored. A connection receipt exists, and no matching order readback has arrived. | Record that the connection was restored. F701's current state remains unverified. |
+| A later complete readback for the agreed session and business date includes F701 and shows it open. | F701 is verified open at the later cutoff. Retain the earlier gap in the report. |
+| The later readback shows a cancellation for the same client ID in another session. The records do not establish a mapping. | F701's current state is still unverified. Ask the participant for matching evidence before recording any cancellation. |
+
+Four fictional comparisons passed offline. Use redacted connection outcomes
+and scoped order evidence for any paid rehearsal. The participant owns
+certificate handling, simulation access, certification and release.
