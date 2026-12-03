@@ -262,6 +262,7 @@
         </div>
         <button type="submit">Compare totals</button>
         <output id="fill-result" for="broker-shares application-shares"></output>
+        <a id="fill-evidence" download="fictional-fill-comparison.csv" hidden>Download fictional comparison CSV</a>
       </form>
     </aside>
     <aside aria-labelledby="review-scope">
@@ -297,10 +298,15 @@ Scope and payment approver:</textarea>
     const brokerShares = document.getElementById("broker-shares");
     const applicationShares = document.getElementById("application-shares");
     const fillResult = document.getElementById("fill-result");
+    const fillEvidence = document.getElementById("fill-evidence");
 
-    comparison.addEventListener("input", () => { fillResult.textContent = ""; });
+    comparison.addEventListener("input", () => {
+      fillResult.textContent = "";
+      fillEvidence.hidden = true;
+    });
     comparison.addEventListener("submit", (event) => {
       event.preventDefault();
+      fillEvidence.hidden = true;
 
       const broker = brokerShares.valueAsNumber;
       const application = applicationShares.valueAsNumber;
@@ -310,6 +316,11 @@ Scope and payment approver:</textarea>
       }
 
       const difference = application - broker;
+      const csv = "scenario,broker_shares,application_shares,application_minus_broker_shares\r\n"
+        + ["fictional_same_cutoff", broker, application, difference].join(",") + "\r\n";
+      fillEvidence.href = "data:text/csv;charset=utf-8," + encodeURIComponent(csv);
+      fillEvidence.hidden = false;
+
       if (difference === 0) {
         fillResult.textContent = "The totals match. Verify execution IDs and order status separately.";
         return;
