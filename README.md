@@ -30,6 +30,8 @@ readout. Each agreed case is marked **passed**, **failed** or
 [Open the fictional findings report](BROKER-REVIEW-EXAMPLE.md) for the
 expected results, evidence gaps and written retest steps.
 
+For a version-specific rehearsal, see the [IBKR overnight routing example](BROKER-REVIEW-EXAMPLE.md#ibkr-overnight-routing-transition).
+
 [Open the interactive order recovery walkthrough](https://robbzzilla.github.io/order-reliability-sprint/).
 It shows how the same four cases look when records match, when fills are
 missing or repeated, and when a retry is flagged.
