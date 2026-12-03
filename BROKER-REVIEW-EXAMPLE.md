@@ -188,6 +188,24 @@ Compare the symbol, session, event ordering and timestamps at one agreed
 cutoff. Verify queued orders separately from the symbol's trading state.
 The buyer provides approved evidence and owns certification and release.
 
+## IBKR overnight routing transition
+
+Interactive Brokers' API release notes schedule retirement of the direct
+`OVERNIGHT` destination for December 6, 2026. The notes say orders sent
+directly to that destination will be rejected and describe overnight
+access via `SMART`. Use the buyer's agreed API version and session for the
+review. [IBKR TWS API production release notes](https://www.ibkrguides.com/releasenotes/prod-2026.htm).
+
+| Fictional sandbox records | Written finding |
+| --- | --- |
+| A direct `OVERNIGHT` request has a rejection tied to the same request ID. | Verify the rejection and check that the adapter records one outcome with the broker reason. |
+| The adapter then submits through `SMART` without a separate instruction. | Flag an unexpected second submission and retain both request IDs for review. |
+| A separately authorized `SMART` sandbox request has a matching acknowledgment. | Verify the acknowledgment for that request. Mark execution and actual venue unverified until supported by their own evidence. |
+| The trace ends after a direct `OVERNIGHT` request. | Mark its outcome unverified. Ask for a matching broker response or scoped order readback. |
+
+The buyer supplies sandbox records or paired redacted traces and owns
+routing decisions, certification, and release.
+
 ## Request a review for your adapter
 
 [Request the $2,500 written review](README.md#request-a-written-scope).
