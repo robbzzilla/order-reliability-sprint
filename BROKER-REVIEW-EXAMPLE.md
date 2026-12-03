@@ -167,6 +167,27 @@ Four fictional comparisons passed offline. Use redacted connection outcomes
 and scoped order evidence for any paid rehearsal. The participant owns
 certificate handling, simulation access, certification and release.
 
+## Cboe EDGX overnight SIP halt resumption
+
+The SEC's December 3, 2026 notice describes EDGX resuming an overnight
+SIP-halted symbol on the applicable SIP's resumption message after the
+primary listing market resumes. The rule change ties implementation to
+the start of EDGX's Overnight Trading Session. Confirm the session and
+rule version in your approved sandbox before comparing records.
+[SEC notice 34-107047, pp. 2–5](https://www.sec.gov/files/rules/sro/cboeedgx/2026/34-107047.pdf#page=2).
+
+| Fictional sandbox records | Written finding |
+| --- | --- |
+| The scheduled resume time passes. The complete trace for the symbol contains no applicable SIP resumption message. | Keep the halt in the review. The scheduled time does not establish a resumed state. |
+| A resumption message arrives for a different symbol. | The original symbol still has no matching message. |
+| The applicable message arrives for the symbol and the adapter records one matching resumed state. | The message supports the state change. Preserve both event references and their timestamps. |
+| The feed drops and the adapter displays resumed. The trace cannot establish whether the message arrived. | Resumption is unverified. Mark the feed gap and request a correlated event and state record. |
+| The same confirmed resumption event is replayed after reconnect. The adapter records a second transition for that event. | Flag a repeated state transition and retest with the same fictional event identifier. |
+
+Compare the symbol, session, event ordering and timestamps at one agreed
+cutoff. Verify queued orders separately from the symbol's trading state.
+The buyer provides approved evidence and owns certification and release.
+
 ## Request a review for your adapter
 
 [Request the $2,500 written review](README.md#request-a-written-scope).
