@@ -210,6 +210,29 @@ and [TWS API order documentation](https://www.interactivebrokers.com/docs/tws-ap
 The buyer supplies sandbox records or paired redacted traces and owns
 routing decisions, certification, and release.
 
+## Nasdaq Night Session routing and close
+
+Nasdaq lists December 6, 2026 for its new trading hours and 3:55 a.m.
+Eastern as the scheduled Night Session trading cutoff and cancellation
+of open orders, subject to an updated alert. Its Rule 4758 filing specifies
+that a Night Session order with an unavailable route such as DOT will be
+rejected. Pin the adapter build, session, business date and active rule
+before comparing the local and venue evidence.
+[Nasdaq schedule](https://www.nasdaqtrader.com/TraderNews.aspx?id=ETA2026-72)
+and [SEC notice 34-107023, pp. 2–5 and 13](https://www.sec.gov/files/rules/sro/nasdaq/2026/34-107023.pdf#page=2).
+
+| Fictional sandbox records | Written finding |
+| --- | --- |
+| A Night Session DOT request has a matching venue rejection. | Record the route rejection and verify that the adapter kept the order out of its open queue. |
+| A separate order was accepted for ten shares. The trace shows four filled and a matching session-close cancellation for the remaining six. | Record four shares filled and zero remaining open. Keep the fill and cancellation as separate events on the same order. |
+| The scheduled cutoff passes after that four-share fill, but the cancellation or complete matched readback is missing. | Retain the verified fill. Leave the remaining quantity's current status unverified. |
+| A later session has a new, separately authorized order for six shares. | Track it under its own request and order identifiers. The new acknowledgment does not establish the earlier order's disposition. |
+
+For the written review, retain the requested route, matched responses,
+event timestamps and the scoped order readback. Use approved redacted
+records or customer-run sandbox results. The buyer owns submission
+decisions, formal certification and go-live.
+
 ## Request a review for your adapter
 
 [Request the $2,500 written review](README.md#request-a-written-scope).
