@@ -190,15 +190,19 @@ The buyer provides approved evidence and owns certification and release.
 
 ## IBKR overnight routing transition
 
-Interactive Brokers' API release notes schedule retirement of the direct
-`OVERNIGHT` destination for December 6, 2026. The notes say orders sent
-directly to that destination will be rejected and describe overnight
-access via `SMART`. Use the buyer's agreed API version and session for the
-review. [IBKR TWS API production release notes](https://www.ibkrguides.com/releasenotes/prod-2026.htm).
+Interactive Brokers lists December 6, 2026 at 2 a.m. Eastern for retirement
+of the dedicated `OVERNIGHT` destination. Its general release notes describe
+direct rejection and access via `SMART`. Its order documentation specifies
+a legacy behavior for TWS API versions through 10.52.01, which automatically
+redirect the old route identifier to `EARLY`. Pin the adapter and API versions,
+session, and timestamp before interpreting a recorded outcome.
+[IBKR release notes](https://www.ibkrguides.com/releasenotes/prod-2026.htm)
+and [TWS API order documentation](https://www.interactivebrokers.com/docs/tws-api/doc/orders/place-order).
 
 | Fictional sandbox records | Written finding |
 | --- | --- |
 | A direct `OVERNIGHT` request has a rejection tied to the same request ID. | Verify the rejection and check that the adapter records one outcome with the broker reason. |
+| A version 10.52.01 trace shows an `OVERNIGHT` request and a broker-confirmed `EARLY` redirect for the same request. | Verify the documented legacy redirect. Preserve the requested route, broker outcome, request ID and version. |
 | The adapter then submits through `SMART` without a separate instruction. | Flag an unexpected second submission and retain both request IDs for review. |
 | A separately authorized `SMART` sandbox request has a matching acknowledgment. | Verify the acknowledgment for that request. Mark execution and actual venue unverified until supported by their own evidence. |
 | The trace ends after a direct `OVERNIGHT` request. | Mark its outcome unverified. Ask for a matching broker response or scoped order readback. |
