@@ -91,6 +91,9 @@ of the complete agreed inputs.
 
 ## Review for roofing and HVAC offices
 
+The [$29 Open Estimate Review Playbook](FIELD-SERVICE.md#open-estimate-review-playbook)
+includes the steps, a worked example, and a blank CSV worklist for one office.
+
 The separate [open estimate review pilot](FIELD-SERVICE.md) covers one
 office's existing estimate queue, with a USD 1,500 fixed introductory fee
 and five business days after written approval and complete agreed inputs.
