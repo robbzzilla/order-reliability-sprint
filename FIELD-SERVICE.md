@@ -186,7 +186,7 @@ The ZIP includes a step-by-step guide, a fictional ten-estimate example,
 and a blank CSV worklist you can open in a spreadsheet. Your office
 reviews the evidence, makes decisions and handles any customer contact.
 
-[Request the $29 playbook by email](mailto:orderreliabilitysprint@gmail.com?subject=Open%20estimate%20playbook%20order&body=Hi%20Robert%2C%0A%0AI%27d%20like%20to%20order%20the%20%2429%20Open%20Estimate%20Review%20Playbook.%0A%0APurchasing%20organization%3A%0AInvoice%20contact%3A%0AEmail%20for%20private%20ZIP%20delivery%3A).
+[Request the $29 playbook by email](mailto:orderreliabilitysprint@gmail.com?subject=Open%20estimate%20playbook%20order&body=Hi%20Robert%2C%0D%0A%0D%0AI%27d%20like%20to%20order%20the%20%2429%20Open%20Estimate%20Review%20Playbook.%0D%0A%0D%0APurchasing%20organization%3A%0D%0AInvoice%20contact%3A%0D%0AEmail%20for%20private%20ZIP%20delivery%3A).
 
 If you use webmail, send **Open estimate playbook order** to
 **orderreliabilitysprint@gmail.com** with your organization, invoice
