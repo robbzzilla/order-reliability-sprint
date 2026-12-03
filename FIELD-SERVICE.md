@@ -1,6 +1,6 @@
 # Open estimate review for roofing and HVAC offices
 
-[View the pilot overview and request a written scope](https://ors-open-estimate-review.deed.page/).
+[View the pilot overview and request a written scope](https://ors-open-estimate-review.deed.page/). [See the $29 self-serve playbook](#open-estimate-review-playbook).
 
 Robert Hampton offers an AI-assisted, written review of one office's
 existing estimate queue. The introductory pilot is **USD 1,500 fixed**.
@@ -175,6 +175,23 @@ Qualification, delivery and questions stay in writing. Before transferring
 redacted exports, we agree on authorized access, permitted tools and data
 retention. Keep customer names, contact details, free-text notes and
 credentials out of the initial inquiry.
+
+## Open Estimate Review Playbook
+
+**$29 USD one time** for internal use at one roofing or HVAC location.
+Use your own estimate export to sort open quotes for office review and
+check which approved quotes need a job created or an existing job scheduled.
+
+The ZIP includes a step-by-step guide, a fictional ten-estimate example,
+and a blank CSV worklist you can open in a spreadsheet. Your office
+reviews the evidence, makes decisions and handles any customer contact.
+
+[Request the $29 playbook by email](mailto:orderreliabilitysprint@gmail.com?subject=Open%20estimate%20playbook%20order&body=Hi%20Robert%2C%0A%0AI%27d%20like%20to%20order%20the%20%2429%20Open%20Estimate%20Review%20Playbook.%0A%0APurchasing%20organization%3A%0AInvoice%20contact%3A%0AEmail%20for%20private%20ZIP%20delivery%3A).
+
+If you use webmail, send **Open estimate playbook order** to
+**orderreliabilitysprint@gmail.com** with your organization, invoice
+contact and ZIP delivery address. Please keep customer information out
+of the order. We confirm payment instructions and delivery by email.
 
 ## Request a written scope
 
