@@ -1,6 +1,6 @@
 # Order Reliability Sprint
 
-[Broker integration review](#what-we-check) · [White-label partner review](#white-label-partner-review) · [Roofing and HVAC estimate review](FIELD-SERVICE.md) · [Trading platform technology](PLATFORM-TECHNOLOGY.md) · [$250 TypeScript startup validation](#fixed-price-development)
+[Broker integration review](#what-we-check) · [White-label partner review](#white-label-partner-review) · [Roofing and HVAC estimate review](FIELD-SERVICE.md) · [Trading platform technology](PLATFORM-TECHNOLOGY.md) · [$250 TypeScript startup validation](#fixed-price-development) · [Digital downloads](#digital-downloads)
 
 **One broker integration. Four failure scenarios. Ten business days.**
 
@@ -103,6 +103,14 @@ and five business days after written approval and complete agreed inputs.
 [Request an estimate review scope](mailto:orderreliabilitysprint@gmail.com?subject=Open%20estimate%20review%20pilot&body=Hi%20Robert%2C%0D%0A%0D%0AI%27d%20like%20to%20discuss%20this%20pilot.%0D%0A%0D%0AOffice%20location%20and%20CRM%3A%20%0D%0AEstimate%20or%20scheduling%20gap%3A%20%0D%0AAvailable%20exports%20%28high-level%20only%29%3A%20%0D%0AWhen%20your%20office%20needs%20the%20worklist%20%28if%20known%29%3A%20%0D%0AWho%20would%20commission%20and%20review%20the%20pilot%3A%20%0D%0AWhere%20did%20you%20find%20this%20offer%3F%20%28optional%29%20). If you write from your email app, use **orderreliabilitysprint@gmail.com** and the subject **Open estimate review pilot**.
 Start with a high-level summary of the office and the estimate handoff it
 wants reviewed. Keep customer details and exports out of your first email.
+
+## Digital downloads
+
+- [$39 Mailbox Evidence Checker](https://robbzzilla.github.io/mailbox-evidence-checker-demo/#order) compares mailbox folder counts using offline CSV exports.
+- [$69 Mailbox Migration Sign-Off Kit](https://robbzzilla.github.io/mailbox-evidence-checker-demo/#sign-off-kit) includes the checker, an editable evidence workbook, and a one-page sign-off report.
+- [$29 Open Estimate Review Playbook](FIELD-SERVICE.md#open-estimate-review-playbook) includes a guide, a fictional example, and a blank CSV worklist for one office.
+
+Each product page shows what is included and how to order in writing.
 
 ## Trading platform technology
 
