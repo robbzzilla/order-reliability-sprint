@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Open estimate review | Sample worklist</title>
+  <style>
+    * { box-sizing: border-box; }
+    :root {
+      color-scheme: light;
+      font-family: system-ui, sans-serif;
+      color: #172724;
+      background: #f1f5f1;
+      --line: #dbe4dc;
+      --muted: #465851;
+      --accent: #175444;
+    }
+    body { margin: 0; line-height: 1.5; }
+    header { background: #162d26; color: #f4f8f3; }
+    .wrap { width: min(100% - 2rem, 62rem); margin-inline: auto; }
+    header .wrap { padding-block: 2.25rem; }
+    h1, h2, p { margin: 0; }
+    h1 { font-size: clamp(2rem, 6vw, 3.35rem); letter-spacing: -.045em; line-height: 1.08; }
+    h2 { font-size: 1.3rem; letter-spacing: -.02em; }
+    header p { margin-top: .65rem; color: #cedfce; max-width: 37rem; }
+    main { padding-block: 1.35rem 2.5rem; }
+    dl { margin: 0 0 1.4rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: .65rem; }
+    dl div, section, details { background: white; border: 1px solid var(--line); border-radius: .75rem; }
+    dl div { padding: .8rem 1rem; }
+    dt { font-size: .85rem; color: var(--muted); }
+    dd { margin: .18rem 0 0; font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+    nav { display: flex; flex-wrap: wrap; gap: .4rem 1.15rem; margin-bottom: 1rem; }
+    a { color: var(--accent); text-underline-offset: .18em; }
+    a:focus-visible, summary:focus-visible, .table-scroll:focus-visible { outline: 3px solid #207856; outline-offset: 3px; }
+    section, details { margin-block: .75rem; padding: 1rem; }
+    section p, details p { color: var(--muted); margin-top: .4rem; }
+    .table-scroll { overflow-x: auto; margin-top: .6rem; }
+    table { width: 100%; min-width: 36rem; border-collapse: collapse; text-align: left; }
+    th, td { padding: .62rem .55rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+    thead { font-size: .85rem; color: var(--muted); }
+    tbody th { font-size: .92rem; }
+    tbody tr:last-child > * { border-bottom: 0; }
+    .money { white-space: nowrap; text-align: right; font-variant-numeric: tabular-nums; }
+    summary { cursor: pointer; font-weight: 650; }
+    .scope { padding: 1.15rem; border-left: .3rem solid var(--accent); }
+    .scope a { display: inline-block; margin-top: .65rem; font-weight: 650; }
+    @media (max-width: 34rem) {
+      header .wrap { padding-block: 1.65rem; }
+      dl { grid-template-columns: repeat(2, 1fr); }
+      dl div:last-child { grid-column: span 2; }
+      table { min-width: 0; }
+      th, td { padding-inline: .32rem; overflow-wrap: anywhere; }
+      th:first-child { white-space: nowrap; }
+      thead .money { white-space: normal; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>Open estimate review</h1>
+      <p>Fictional worklist for one roofing or HVAC office. The office decides what to do and handles all customer contact.</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <dl aria-label="Sample worklist totals">
+      <div><dt>Estimates reviewed</dt><dd>10</dd></div>
+      <div><dt>Ready for office review</dt><dd>2</dd></div>
+      <div><dt>Quoted value for office review</dt><dd>$10,400</dd></div>
+    </dl>
+    <nav aria-label="Worklist sections">
+      <a href="#office">Office review</a>
+      <a href="#handoff">Internal handoffs</a>
+      <a href="#verification">Verification</a>
+      <a href="#deferred">Deferred and excluded</a>
+    </nav>
+
+    <section id="office">
+      <h2>Office review</h2>
+      <p>The office confirmed no follow-up after the agreed review window.</p>
+      <div role="region" aria-label="Office review estimates" tabindex="0" class="table-scroll">
+        <table aria-label="Office review estimates">
+          <thead><tr><th scope="col">Estimate</th><th scope="col" class="money">Quote value</th><th scope="col">Next step</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Q104</th><td class="money">$4,100</td><td>Office reviews whether to follow up.</td></tr>
+            <tr><th scope="row">Q107</th><td class="money">$6,300</td><td>Office reviews whether to follow up.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="handoff">
+      <h2>Internal handoffs</h2>
+      <div role="region" aria-label="Internal handoff estimates" tabindex="0" class="table-scroll">
+        <table aria-label="Internal handoff estimates">
+          <thead><tr><th scope="col">Estimate</th><th scope="col" class="money">Quote value</th><th scope="col">Evidence</th><th scope="col">Next step</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Q109</th><td class="money">$3,200</td><td>Approved. Office confirmed no matching job.</td><td>Job creation opens a job.</td></tr>
+            <tr><th scope="row">Q122</th><td class="money">$2,450</td><td>Existing job J122 has no dated visit.</td><td>Scheduling books the visit on J122.</td></tr>
+            <tr><th scope="row">Q120</th><td class="money">$4,000</td><td>Customer requested a change.</td><td>Estimator reviews the revision.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="verification">
+      <h2>Verification</h2>
+      <p><strong>Q118 · $2,700.</strong> Contact history is unavailable. The office verifies it before deciding what to do.</p>
+    </section>
+
+    <section id="deferred">
+      <h2>Deferred and excluded</h2>
+      <div role="region" aria-label="Deferred and excluded estimates" tabindex="0" class="table-scroll">
+        <table aria-label="Deferred and excluded estimates">
+          <thead><tr><th scope="col">Estimate</th><th scope="col" class="money">Quote value</th><th scope="col">Evidence</th><th scope="col">Disposition</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Q115</th><td class="money">$1,750</td><td>Recent follow-up.</td><td>Wait for the review window.</td></tr>
+            <tr><th scope="row">Q112</th><td class="money">$2,900</td><td>Customer opted out.</td><td>Exclude from follow-up.</td></tr>
+            <tr><th scope="row">Q106</th><td class="money">$5,800</td><td>Earlier version of Q107.</td><td>Close the duplicate entry.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <details>
+      <summary>Verified closure · 1 estimate</summary>
+      <p><strong>Q121 · $1,200.</strong> The office verified a matching job with a dated visit. No action.</p>
+    </details>
+
+    <section class="scope">
+      <h2>Request the written pilot scope</h2>
+      <p>$1,500 fixed for one office and up to 60 days of estimates. The office receives a worklist, two templates and a setup checklist. Delivery takes five business days after written scope approval and receipt of the agreed inputs.</p>
+      <a href="mailto:orderreliabilitysprint@gmail.com?subject=Open%20estimate%20review%20pilot">Request a scope by email</a>
+      <p>Include your CRM, the gap you want to review, and who would approve the pilot. Keep customer information and credentials out of the first inquiry.</p>
+      <p>For your own review, see the <a href="https://github.com/robbzzilla/order-reliability-sprint/blob/main/FIELD-SERVICE.md#open-estimate-review-playbook">$29 Open Estimate Review Playbook</a>.</p>
+    </section>
+  </main>
+</body>
+</html>
