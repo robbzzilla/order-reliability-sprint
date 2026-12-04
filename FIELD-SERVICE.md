@@ -1,6 +1,6 @@
 # Open estimate review for roofing and HVAC offices
 
-[View the pilot overview and request a written scope](https://ors-open-estimate-review.deed.page/). [See the $29 self-serve playbook](#open-estimate-review-playbook).
+[View the pilot overview and request a written scope](https://ors-open-estimate-review.deed.page/). [See the $29 self-serve playbook](#open-estimate-review-playbook). [See the Open Estimate Queue Checker](#open-estimate-queue-checker).
 
 Robert Hampton offers an AI-assisted, written review of one office's
 existing estimate queue. The introductory pilot is **USD 1,500 fixed**.
@@ -177,6 +177,28 @@ Qualification, delivery and questions stay in writing. Before transferring
 redacted exports, we agree on authorized access, permitted tools and data
 retention. Keep customer names, contact details, free-text notes and
 credentials out of the initial inquiry.
+
+## Open Estimate Queue Checker
+
+**Proposed introductory price of USD 99** for one roofing or HVAC
+location's internal use. Open a prepared, redacted USD CSV in your
+browser. The checker groups estimates by next action, totals the quoted
+value eligible for office review and exports a worklist.
+
+The offline app includes a fictional batch and a downloadable CSV
+template. Map your exports to that template and verify the estimate
+versions, contact status and job or visit records before review. Your
+office makes each decision and handles any customer contact.
+
+[Request the checker by email](mailto:orderreliabilitysprint@gmail.com?subject=Open%20Estimate%20Queue%20Checker%20order%20inquiry&body=Hi%20Robert%2C%0D%0A%0D%0AI%27m%20interested%20in%20the%20Open%20Estimate%20Queue%20Checker%20for%20one%20location%20at%20the%20proposed%20USD%2099%20introductory%20price.%0D%0A%0D%0AOrganization%20and%20location%20label%3A%0D%0ACurrent%20estimate%20system%20%28optional%29%3A%0D%0AAvailable%20export%20types%20%28optional%29%3A%0D%0AInvoice%20contact%20and%20email%20for%20private%20ZIP%20delivery%3A).
+
+[Open the checker request in Gmail](https://mail.google.com/mail/?view=cm&fs=1&to=orderreliabilitysprint%40gmail.com&su=Open%20Estimate%20Queue%20Checker%20order%20inquiry&body=Hi%20Robert%2C%0D%0A%0D%0AI%27m%20interested%20in%20the%20Open%20Estimate%20Queue%20Checker%20for%20one%20location%20at%20the%20proposed%20USD%2099%20introductory%20price.%0D%0A%0D%0AOrganization%20and%20location%20label%3A%0D%0ACurrent%20estimate%20system%20%28optional%29%3A%0D%0AAvailable%20export%20types%20%28optional%29%3A%0D%0AInvoice%20contact%20and%20email%20for%20private%20ZIP%20delivery%3A).
+
+If you use webmail, send **Open Estimate Queue Checker order inquiry**
+to **orderreliabilitysprint@gmail.com** with your organization,
+location label, invoice contact and ZIP delivery email. Keep customer
+data and exports out of the request. We confirm fit, price, payment
+instructions and private delivery in writing.
 
 ## Open Estimate Review Playbook
 
