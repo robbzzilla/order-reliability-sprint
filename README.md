@@ -123,7 +123,9 @@ Each product page shows what is included and how to order in writing.
 
 The ZIP contains four text files. Open the CSVs in a spreadsheet app or text editor. Use your own authorized synthetic or redacted evidence. Your organization runs any sandbox tests and owns certification and release.
 
-[Request the $99 kit by email](mailto:orderreliabilitysprint@gmail.com?subject=Broker%20adapter%20rehearsal%20kit%20order&body=Hi%20Robert%2C%0D%0A%0D%0AI%27d%20like%20to%20order%20the%20%2499%20Broker%20Adapter%20Rehearsal%20Kit.%0D%0A%0D%0APurchasing%20organization%3A%0D%0AInvoice%20recipient%20or%20purchasing%20process%3A%0D%0AApproved%20delivery%20email%20for%20the%20ZIP%3A). From webmail, send **Broker adapter rehearsal kit order** to **orderreliabilitysprint@gmail.com** with your organization, invoice contact, and approved ZIP delivery address. We confirm the total and delivery method in writing before payment and send the ZIP privately after payment clears.
+[Request the $99 kit by email](mailto:orderreliabilitysprint@gmail.com?subject=Broker%20adapter%20rehearsal%20kit%20order&body=Hi%20Robert%2C%0D%0A%0D%0AI%27d%20like%20to%20order%20the%20%2499%20Broker%20Adapter%20Rehearsal%20Kit.%0D%0A%0D%0APurchasing%20organization%3A%0D%0AInvoice%20recipient%20or%20purchasing%20process%3A%0D%0AApproved%20delivery%20email%20for%20the%20ZIP%3A).[Open the kit order in Gmail](https://mail.google.com/mail/?view=cm&fs=1&to=orderreliabilitysprint%40gmail.com&su=Broker%20adapter%20rehearsal%20kit%20order&body=Hi%20Robert%2C%0D%0A%0D%0AI%27d%20like%20to%20order%20the%20%2499%20Broker%20Adapter%20Rehearsal%20Kit.%0D%0A%0D%0APurchasing%20organization%3A%0D%0AInvoice%20recipient%20or%20purchasing%20process%3A%0D%0AApproved%20delivery%20email%20for%20the%20ZIP%3A).
+
+From webmail, send **Broker adapter rehearsal kit order** to **orderreliabilitysprint@gmail.com** with your organization, invoice contact, and approved ZIP delivery address. We confirm the total and delivery method in writing before payment and send the ZIP privately after payment clears.
 
 For a commissioned engineering review, [request the $2,500 Sprint](#request-a-written-scope).
 
