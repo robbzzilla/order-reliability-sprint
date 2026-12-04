@@ -110,6 +110,7 @@ wants reviewed. Keep customer details and exports out of your first email.
 - [$69 Mailbox Migration Sign-Off Kit](https://robbzzilla.github.io/mailbox-evidence-checker-demo/#sign-off-kit) includes the checker, an editable evidence workbook, and a one-page sign-off report.
 - [$29 Open Estimate Review Playbook](FIELD-SERVICE.md#open-estimate-review-playbook) includes a guide, a fictional example, and a blank CSV worklist for one office.
 - [$99 Broker Adapter Rehearsal Kit](#broker-adapter-rehearsal-kit) includes five fictional scenarios, a blank evidence log, and a release-decision template.
+- [Trade Import Verifier](https://robbzzilla.github.io/order-reliability-sprint/trading-journal-import.html) compares two mapped fill-level CSVs offline. Proposed price $299 per team. Try the fictional demo or ask whether your exports fit.
 - [$249 Broker Order Recovery Tester](#broker-order-recovery-tester) compares recovered orders and fills offline and can run in release CI.
 
 Each product page shows what is included and how to order in writing.
