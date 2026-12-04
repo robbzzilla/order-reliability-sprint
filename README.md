@@ -110,6 +110,7 @@ wants reviewed. Keep customer details and exports out of your first email.
 - [$69 Mailbox Migration Sign-Off Kit](https://robbzzilla.github.io/mailbox-evidence-checker-demo/#sign-off-kit) includes the checker, an editable evidence workbook, and a one-page sign-off report.
 - [$29 Open Estimate Review Playbook](FIELD-SERVICE.md#open-estimate-review-playbook) includes a guide, a fictional example, and a blank CSV worklist for one office.
 - [$99 Broker Adapter Rehearsal Kit](#broker-adapter-rehearsal-kit) includes five fictional scenarios, a blank evidence log, and a release-decision template.
+- [$249 Broker Order Recovery Tester](#broker-order-recovery-tester) compares recovered orders and fills offline and can run in release CI.
 
 Each product page shows what is included and how to order in writing.
 
@@ -130,6 +131,36 @@ The ZIP contains four text files. Open the CSVs in a spreadsheet app or text edi
 From webmail, send **Broker adapter rehearsal kit order** to **orderreliabilitysprint@gmail.com** with your organization, invoice contact, and approved ZIP delivery address. We confirm the total and delivery method in writing before payment and send the ZIP privately after payment clears.
 
 For a commissioned engineering review, [request the $2,500 Sprint](#request-a-written-scope).
+
+## Broker Order Recovery Tester
+
+**Proposed introductory price $249 USD for one team.** Run a local check
+before releasing a broker adapter. Compare an independently verified broker
+snapshot with the application's recovered order and fills at the same cutoff.
+
+The ZIP includes a Python command-line checker, an input guide and four
+fictional cases. Prepare one paired JSON format using the guide. The checker
+outputs a JSON report and returns a failing CI result when it finds a
+difference or incomplete evidence. Python 3.10 or newer is required.
+
+| Fictional test | Broker fill units | App fill units | Result |
+| --- | ---: | ---: | --- |
+| Duplicate execution | 10 | 20 | Review. Execution F101 appears twice in the application record. |
+| Missed fill after reconnect | 10 | 4 | Review. Execution F202 is missing from the application record. |
+| Partial fill during cancellation | 3 | 3 | Pass. The order ID, executions and canceled state agree. |
+| Unresolved submit timeout | Unknown | Unknown | Review. The snapshots and resubmission evidence are missing. |
+
+The tool runs offline on fictional or authorized redacted records.
+Your team prepares the snapshot pairs and owns release approval. It has
+no broker login or live execution capability. Built with AI assistance.
+
+[Request the tester by email](mailto:orderreliabilitysprint@gmail.com?subject=Broker%20Order%20Recovery%20Tester%20order&body=Hi%20Robert%2C%0D%0A%0D%0AI%20would%20like%20to%20request%20the%20%24249%20Broker%20Order%20Recovery%20Tester%20for%20one%20team.%0D%0A%0D%0APurchasing%20organization%3A%0D%0AInvoice%20contact%20or%20purchasing%20process%3A%0D%0AApproved%20private%20ZIP%20delivery%20email%3A%0D%0AUse%20case%20at%20a%20high%20level%20%28optional%29%3A) · [Open the order inquiry in Gmail](https://mail.google.com/mail/?view=cm&fs=1&to=orderreliabilitysprint%40gmail.com&su=Broker%20Order%20Recovery%20Tester%20order&body=Hi%20Robert%2C%0D%0A%0D%0AI%20would%20like%20to%20request%20the%20%24249%20Broker%20Order%20Recovery%20Tester%20for%20one%20team.%0D%0A%0D%0APurchasing%20organization%3A%0D%0AInvoice%20contact%20or%20purchasing%20process%3A%0D%0AApproved%20private%20ZIP%20delivery%20email%3A%0D%0AUse%20case%20at%20a%20high%20level%20%28optional%29%3A)
+
+Include the purchasing organization, invoice contact and an approved
+delivery email. Keep logs and credentials out of the inquiry. We confirm
+the terms and delivery method in writing before payment and send the ZIP
+privately after payment clears.
+
 
 ## Trading platform technology
 
