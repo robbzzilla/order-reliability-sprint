@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare fictional broker fills with what a trading journal saved after import.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>Trade Import Verifier | Order Reliability Sprint</title>
+  <style>
+    :root { font: 100%/1.55 system-ui, sans-serif; color: #17282d; background: #f1f5f4; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { width: min(66rem, 100% - 2rem); margin: clamp(1.5rem, 6vw, 4rem) auto; }
+    header { border-bottom: 3px solid #20695d; padding-bottom: 1rem; margin-bottom: 1.25rem; }
+    h1 { font-size: clamp(2rem, 6vw, 3.4rem); line-height: 1.08; letter-spacing: -.04em; margin: .5rem 0; }
+    h2 { font-size: 1.2rem; margin: 0 0 .5rem; }
+    p { margin: .6rem 0; max-width: 70ch; }
+    a { color: #145b50; }
+    .choices { display: flex; flex-wrap: wrap; gap: .55rem; }
+    button { font: inherit; font-weight: 600; padding: .5rem .8rem; cursor: pointer;
+             border: 1px solid #397469; border-radius: .4rem; color: #145b50; background: #fff; }
+    button[aria-pressed="true"] { color: #fff; background: #174e45; }
+    :focus-visible { outline: 3px solid #1c7060; outline-offset: 3px; }
+    section, footer { margin-top: 1.2rem; }
+    .report { background: #fff; border: 1px solid #cbd9d6; border-radius: .75rem; padding: clamp(.85rem, 3vw, 1.5rem); }
+    #outcome { font-weight: 700; }
+    .table-scroll { overflow-x: auto; }
+    table { width: 100%; min-width: 34rem; border-collapse: collapse; text-align: left; }
+    th, td { vertical-align: top; padding: .55rem; border-bottom: 1px solid #d5e0de; }
+    th { background: #eef4f1; }
+    td:first-child { white-space: nowrap; }
+    td:nth-child(2) { color: #743700; font-weight: 650; }
+    caption { text-align: left; color: #435c59; padding-bottom: .45rem; }
+    details { margin-top: 1rem; }
+    summary { cursor: pointer; font-weight: 600; }
+    [hidden] { display: none; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <a href="./">Order Reliability Sprint</a>
+      <h1>Trade Import Verifier</h1>
+      <p>Compare fictional broker fills with what a trading journal saved after importing them.</p>
+    </header>
+    <h2>Choose a fictional import</h2>
+    <div class="choices">
+      <button type="button" id="mixed" aria-pressed="true">Import with discrepancies</button>
+      <button type="button" id="clean" aria-pressed="false">Clean import</button>
+    </div>
+    <section class="report" aria-labelledby="report-title">
+      <h2 id="report-title">Import report</h2>
+      <p id="outcome" role="status"></p>
+      <div id="exceptions" class="table-scroll" tabindex="0" aria-label="Import exceptions">
+        <table>
+          <caption>Exceptions by account and fill ID</caption>
+          <thead><tr><th scope="col">Account / fill</th><th scope="col">Finding</th><th scope="col">Evidence</th></tr></thead>
+          <tbody id="findings"></tbody>
+        </table>
+      </div>
+      <details>
+        <summary>How this example compares records</summary>
+        <p>The broker snapshot includes fills through 18:30 UTC on 18 November 2026. That cutoff is inclusive. The journal groups dates in Asia/Kolkata, where the cutoff is midnight on 19 November.</p>
+        <p>The comparison pairs each account and fill ID. Separate fills can share a timestamp, and separate accounts can share a fill ID. An empty fee field means the amount is unknown. An explicit zero is a recorded fee.</p>
+      </details>
+      <noscript><p>Enable JavaScript to run the fictional comparison.</p></noscript>
+    </section>
+    <footer>
+      <a href="mailto:orderreliabilitysprint@gmail.com?subject=Trade%20Import%20Verifier%20team%20license">Ask about a team license</a>
+      <p>For a written fit check, share the broker and journal export names.</p>
+    </footer>
+  </main>
+  <script>
+    const cutoff = Date.parse('2026-11-18T18:30:00Z');
+    const tradingDay = new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', year: 'numeric'
+    });
+    const dollars = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+
+    const broker = [
+      { account: 'SIM-A', id: 'F101', time: '2026-11-18T17:45:00Z', quantity: 1, fee: 0 },
+      { account: 'SIM-A', id: 'F102', time: '2026-11-18T18:30:00Z', quantity: 2, fee: 250 },
+      { account: 'SIM-A', id: 'F103', time: '2026-11-18T18:30:00Z', quantity: 1, fee: 125 },
+      { account: 'SIM-B', id: 'F102', time: '2026-11-18T18:30:00Z', quantity: 3, fee: 375 },
+      { account: 'SIM-A', id: 'F104', time: '2026-11-18T18:35:00Z', quantity: 1, fee: 125 }
+    ];
+
+    function fillKey({ account, id }) {
+      return `${account} / ${id}`;
+    }
+
+    const expected = broker.filter(fill => Date.parse(fill.time) <= cutoff).map(fill => ({
+      ...fill, day: tradingDay.format(new Date(fill.time))
+    }));
+    const examples = {
+      clean: [...expected].reverse(),
+      mixed: [
+        expected[0], expected[0],
+        { ...expected[1], day: '18 Nov 2026', fee: null },
+        { ...expected[3], account: 'SIM-C' },
+        { ...broker[4], day: '19 Nov 2026' }
+      ]
+    };
+
+    function compare(journal) {
+      const byKey = new Map();
+      for (const fill of journal) {
+        const key = fillKey(fill);
+        if (!byKey.has(key)) byKey.set(key, []);
+        byKey.get(key).push(fill);
+      }
+
+      const findings = [];
+      for (const fill of expected) {
+        const key = fillKey(fill);
+        const saved = byKey.get(key) ?? [];
+        byKey.delete(key);
+        if (saved.length === 0) {
+          findings.push([key, 'Missing fill', 'The broker snapshot has this fill. The journal has no matching record.']);
+          continue;
+        }
+        if (saved.length > 1) {
+          findings.push([key, 'Duplicate fill', `Expected 1 journal record. Found ${saved.length}.`]);
+          continue;
+        }
+        const [record] = saved;
+        if (record.quantity !== fill.quantity) {
+          findings.push([key, 'Quantity difference', `Expected ${fill.quantity}. Journal saved ${record.quantity}.`]);
+        }
+        if (record.day !== fill.day) {
+          findings.push([key, 'Wrong trading day', `Expected ${fill.day}. Journal saved ${record.day}.`]);
+        }
+        if (record.fee !== fill.fee) {
+          const actual = record.fee === null ? 'an empty fee' : dollars.format(record.fee / 100);
+          findings.push([key, 'Fee difference', `Expected ${dollars.format(fill.fee / 100)}. Journal saved ${actual}.`]);
+        }
+      }
+
+      for (const [key] of byKey) {
+        const afterCutoff = broker.some(fill => fillKey(fill) === key && Date.parse(fill.time) > cutoff);
+        const finding = afterCutoff ? 'After cutoff' : 'Unexpected fill';
+        const evidence = afterCutoff ? 'The broker timestamp falls after the agreed cutoff.' : 'No source fill has this account and fill ID.';
+        findings.push([key, finding, evidence]);
+      }
+      return findings;
+    }
+
+    function show(example) {
+      const journal = examples[example];
+      const findings = compare(journal);
+      document.getElementById('outcome').textContent = findings.length
+        ? `${findings.length} exceptions · ${expected.length} expected fills · ${journal.length} journal rows`
+        : `All ${expected.length} expected fills match · ${journal.length} journal rows`;
+      const table = document.getElementById('findings');
+      table.replaceChildren();
+      for (const finding of findings) {
+        const row = table.insertRow();
+        for (const value of finding) row.insertCell().textContent = value;
+      }
+      document.getElementById('exceptions').hidden = findings.length === 0;
+      for (const name of Object.keys(examples)) {
+        document.getElementById(name).setAttribute('aria-pressed', String(name === example));
+      }
+    }
+
+    for (const name of Object.keys(examples)) {
+      document.getElementById(name).addEventListener('click', () => show(name));
+    }
+    show('mixed');
+  </script>
+</body>
+</html>
