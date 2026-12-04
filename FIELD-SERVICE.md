@@ -34,6 +34,8 @@ or promise recovered revenue.
 
 ### Fictional worklist excerpt
 
+[See the full fictional worklist in your browser](https://robbzzilla.github.io/order-reliability-sprint/field-service-worklist.html).
+
 In the full sample, two of ten reviewed estimates went to the office for
 a follow-up decision. Those two quotes add up to USD 10,400 at the cutoff.
 The office uses its own records to confirm any replies or bookings after
