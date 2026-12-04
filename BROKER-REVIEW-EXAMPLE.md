@@ -9,6 +9,8 @@ period begins after written approval and receipt of the complete agreed
 inputs. The buyer runs credentialed sandbox checks and owns certification
 and go-live. [Request a written scope](README.md#request-a-written-scope).
 
+For your own adapter review, see the [$99 Broker Adapter Rehearsal Kit](README.md#broker-adapter-rehearsal-kit).
+
 | Case | Expected result | Evidence in the example | Finding |
 | --- | --- | --- | --- |
 | R1 Duplicate delivery | One fill for execution F101 | The broker shows F101 for 10 shares. The application books F101 for 10 shares twice. | Failed. The execution contributes twice to the application total. |
