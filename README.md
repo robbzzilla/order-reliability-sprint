@@ -112,8 +112,19 @@ wants reviewed. Keep customer details and exports out of your first email.
 - [$99 Broker Adapter Rehearsal Kit](#broker-adapter-rehearsal-kit) includes five fictional scenarios, a blank evidence log, and a release-decision template.
 - [Trade Import Verifier](https://robbzzilla.github.io/order-reliability-sprint/trading-journal-import.html) compares two mapped fill-level CSVs offline. Proposed price $299 per team. Try the fictional demo or ask whether your exports fit.
 - [$249 Broker Order Recovery Tester](#broker-order-recovery-tester) compares recovered orders and fills offline and can run in release CI.
+- [Shopify Product CSV Preflight](#shopify-product-csv-preflight) compares two catalog CSVs in an offline browser. Proposed $39 one-time.
 
 Each product page shows what is included and how to order in writing.
+
+## Shopify Product CSV Preflight
+
+Review a planned overwrite before a catalog import. Open the HTML file from the ZIP, choose your current Shopify Products export and the proposed overwrite CSV, then download a review CSV. The browser processes both files locally.
+
+In the included fictional example, the checker flags an explicitly blank Vendor for Trail bottle, a change from 750 mL to 800 mL that could recreate a variant ID, and an exact-match Trail mug SKU change from MUG-01 to MUG-02. An omitted Vendor column is treated separately from an included blank field.
+
+Use a current export from the same store. The check covers vendor fields and reported variant and SKU changes under the overwrite setting. Review other import fields in Shopify. See [Shopify's product CSV guide](https://help.shopify.com/en/manual/products/import-export/using-csv#overwriting-product-details-using-an-import-csv-file).
+
+For the proposed $39 one-time download, [request written terms and delivery details](mailto:orderreliabilitysprint@gmail.com?subject=Shopify%20Product%20CSV%20Preflight%20inquiry). Include your approximate number of products and variants. Keep catalog files out of the first email.
 
 ## Broker Adapter Rehearsal Kit
 
