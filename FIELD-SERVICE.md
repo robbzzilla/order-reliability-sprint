@@ -190,6 +190,23 @@ template. Map your exports to that template and verify the estimate
 versions, contact status and job or visit records before review. Your
 office makes each decision and handles any customer contact.
 
+### Preparing a Jobber Quotes export
+
+The checker can turn the four [documented selected columns](https://help.getjobber.com/en/articles/quotes-report/)
+**Quote #**, **Status**, **Total ($)** and **Job #s** into a draft of
+the estimate template. Use one office, USD totals and anonymized IDs.
+The converter runs in your browser and was tested on fictional rows.
+
+For example, a fictional approved quote Q122 for USD 2,450 with
+linked job J122 becomes a draft row with that job as a candidate.
+Confirm the current quote, job match and visit status before using
+the worklist. A quote marked awaiting response also needs separate
+confirmation of follow-up history and contact permission.
+
+If you want to check fit before ordering, describe the report or
+paste just the column names in your inquiry. Keep the rows at your office.
+
+
 [Request the checker by email](mailto:orderreliabilitysprint@gmail.com?subject=Open%20Estimate%20Queue%20Checker%20order%20inquiry&body=Hi%20Robert%2C%0D%0A%0D%0AI%27m%20interested%20in%20the%20Open%20Estimate%20Queue%20Checker%20for%20one%20location%20at%20the%20proposed%20USD%2099%20introductory%20price.%0D%0A%0D%0AOrganization%20and%20location%20label%3A%0D%0ACurrent%20estimate%20system%20%28optional%29%3A%0D%0AAvailable%20export%20types%20%28optional%29%3A%0D%0AInvoice%20contact%20and%20email%20for%20private%20ZIP%20delivery%3A).
 
 [Open the checker request in Gmail](https://mail.google.com/mail/?view=cm&fs=1&to=orderreliabilitysprint%40gmail.com&su=Open%20Estimate%20Queue%20Checker%20order%20inquiry&body=Hi%20Robert%2C%0D%0A%0D%0AI%27m%20interested%20in%20the%20Open%20Estimate%20Queue%20Checker%20for%20one%20location%20at%20the%20proposed%20USD%2099%20introductory%20price.%0D%0A%0D%0AOrganization%20and%20location%20label%3A%0D%0ACurrent%20estimate%20system%20%28optional%29%3A%0D%0AAvailable%20export%20types%20%28optional%29%3A%0D%0AInvoice%20contact%20and%20email%20for%20private%20ZIP%20delivery%3A).
