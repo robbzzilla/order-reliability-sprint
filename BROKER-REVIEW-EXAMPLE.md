@@ -201,6 +201,11 @@ session, and timestamp before interpreting a recorded outcome.
 [IBKR release notes](https://www.ibkrguides.com/releasenotes/prod-2026.htm)
 and [TWS API order documentation](https://www.interactivebrokers.com/docs/tws-api/doc/orders/place-order).
 
+The [December 1 TWS API changelog](https://www.interactivebrokers.com/docs/tws-api/changelog/2026/12/1)
+specifies `includeEarly` for the combined `EARLY` and `DAY` session via
+`SMART` in TWS API 10.53.01 and above. Record the API version alongside
+any evidence for that combined-session request.
+
 | Fictional sandbox records | Written finding |
 | --- | --- |
 | A direct `OVERNIGHT` request has a rejection tied to the same request ID. | Verify the rejection and check that the adapter records one outcome with the broker reason. |
