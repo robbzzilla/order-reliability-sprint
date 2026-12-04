@@ -109,8 +109,23 @@ wants reviewed. Keep customer details and exports out of your first email.
 - [$39 Mailbox Evidence Checker](https://robbzzilla.github.io/mailbox-evidence-checker-demo/#order) compares mailbox folder counts using offline CSV exports.
 - [$69 Mailbox Migration Sign-Off Kit](https://robbzzilla.github.io/mailbox-evidence-checker-demo/#sign-off-kit) includes the checker, an editable evidence workbook, and a one-page sign-off report.
 - [$29 Open Estimate Review Playbook](FIELD-SERVICE.md#open-estimate-review-playbook) includes a guide, a fictional example, and a blank CSV worklist for one office.
+- [$99 Broker Adapter Rehearsal Kit](#broker-adapter-rehearsal-kit) includes five fictional scenarios, a blank evidence log, and a release-decision template.
 
 Each product page shows what is included and how to order in writing.
+
+## Broker Adapter Rehearsal Kit
+
+**$99 USD one-time download** for internal use by one organization. Run a written review for one broker adapter and record why the evidence supports a release decision.
+
+- Blank CSV evidence log and a worked example with five fictional cases and a separate retest.
+- Short guide for duplicate fills, reconnect recovery, cancel/fill overlap, lost submission responses, and a change of routing connection.
+- Editable release-decision template for open findings, retests, and approval.
+
+The ZIP contains four text files. Open the CSVs in a spreadsheet app or text editor. Use your own authorized synthetic or redacted evidence. Your organization runs any sandbox tests and owns certification and release.
+
+[Request the $99 kit by email](mailto:orderreliabilitysprint@gmail.com?subject=Broker%20adapter%20rehearsal%20kit%20order&body=Hi%20Robert%2C%0D%0A%0D%0AI%27d%20like%20to%20order%20the%20%2499%20Broker%20Adapter%20Rehearsal%20Kit.%0D%0A%0D%0APurchasing%20organization%3A%0D%0AInvoice%20recipient%20or%20purchasing%20process%3A%0D%0AApproved%20delivery%20email%20for%20the%20ZIP%3A). From webmail, send **Broker adapter rehearsal kit order** to **orderreliabilitysprint@gmail.com** with your organization, invoice contact, and approved ZIP delivery address. We confirm the total and delivery method in writing before payment and send the ZIP privately after payment clears.
+
+For a commissioned engineering review, [request the $2,500 Sprint](#request-a-written-scope).
 
 ## Trading platform technology
 
