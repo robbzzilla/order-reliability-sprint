@@ -138,10 +138,12 @@ For a commissioned engineering review, [request the $2,500 Sprint](#request-a-wr
 before releasing a broker adapter. Compare an independently verified broker
 snapshot with the application's recovered order and fills at the same cutoff.
 
-The ZIP includes a Python command-line checker, an input guide and four
-fictional cases. Prepare one paired JSON format using the guide. The checker
-outputs a JSON report and returns a failing CI result when it finds a
-difference or incomplete evidence. Python 3.10 or newer is required.
+The ZIP includes a Python command-line checker, an input guide and two
+fictional example files. One returns a clean pass. The other shows the
+four scenarios below and returns a review result. Run both in your CI
+setup to confirm it recognizes each outcome before supplying your own
+paired JSON records. The checker produces a JSON report and sets its exit
+code. Verified on Windows with Python 3.10, 3.11, 3.12 and 3.14.
 
 | Fictional test | Broker fill units | App fill units | Result |
 | --- | ---: | ---: | --- |
