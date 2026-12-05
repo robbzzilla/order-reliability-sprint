@@ -142,6 +142,25 @@ matches before scheduling a follow-up or creating a job.
 | Q042 and a current estimate have the same amount and no verified mapping. | Ask the office to verify the match. |
 | The ID map points Q043 to both S903 and S904. | Ask the office which record owns the follow-up. |
 
+### When a website quote arrives in JobNimbus
+
+RoofQuote PRO can send instant quote details into the JobNimbus activity
+feed and assign a sales rep when it creates the contact. When a batch
+includes these records, ask your office which of them became estimates
+sent for a decision. Keep the quote reference, the current estimate
+revision and the office's last confirmed contact under consistent
+anonymous IDs. [ROOFLE's JobNimbus integration](https://offers.roofle.com/jobnimbus)
+
+| Fictional evidence | Worklist decision |
+| --- | --- |
+| A contact and website quote appear in the activity feed. The office has no dated evidence of a sent estimate. | Ask the office to classify the record before including it in the sent-estimate queue. |
+| The office links that website quote to its sent estimate, E214. | Review E214 once, using its latest revision, opt-out status and follow-up history. |
+| E214 has a follow-up set to go out in the future. | Keep the scheduled follow-up with the office. |
+
+The $1,500 pilot can review this handoff using one agreed redacted
+reporting batch. Your office retains control of any follow-up.
+
+
 ## Review draft-based follow-up
 
 If your office prepares follow-up drafts, include each draft's estimate
