@@ -65,6 +65,22 @@ its overnight launch target and December 4 as a scheduled industry test.
 Confirm the member's configuration and release status.
 [24X overnight FAQ](https://equities.24exchange.com/overnight-trading-faqs).
 
+### Overnight price-band evidence
+
+The December 4 SEC notice makes the filing operative on filing. It
+describes how passive orders can appear on the 24X book outside the
+applicable overnight price band and remain ineligible for execution.
+The published December 6 launch date is a target. Confirm the member's
+session, configuration and approved sandbox evidence for the review.
+[SEC release 34-107059, pages 4 and 7](https://www.sec.gov/files/rules/sro/24x/2026/34-107059.pdf#page=5).
+
+| Fictional member-side evidence | Written finding |
+| --- | --- |
+| A passive limit buy at $89 appears on the 24X book with a documented overnight band of $90–$110. | The display record supports visibility. The price is outside the applicable execution band. |
+| A later band update records $88–$110 for the same symbol, with the order still resting at $89. | The order price is within the updated band. A matched execution record would be needed to record a fill. |
+| A quote shows $89 and the adapter labels it executable, with no time-aligned band record. | Execution eligibility remains unverified. Request the effective band version and correlated order record. |
+
+
 | Fictional member-side sandbox evidence | Written finding |
 | --- | --- |
 | An otherwise valid Pegged Order carries a limit and a matching venue acknowledgment is present. | The record supports venue acceptance in the agreed session. |
