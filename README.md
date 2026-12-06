@@ -106,11 +106,11 @@ wants reviewed. Keep customer details and exports out of your first email.
 
 ## Digital downloads
 
-- [$39 Mailbox Evidence Checker](https://robbzzilla.github.io/mailbox-evidence-checker-demo/#order) compares mailbox folder counts using offline CSV exports.
+- [$39 Mailbox Evidence Checker](https://robbzzilla.github.io/mailbox-evidence-checker-demo/#order) compares mailbox folder counts and aliases using normalized JSON files.
 - [$69 Mailbox Migration Sign-Off Kit](https://robbzzilla.github.io/mailbox-evidence-checker-demo/#sign-off-kit) includes the checker, an editable evidence workbook, and a one-page sign-off report.
 - [$99 SharePoint Migration Sign-Off](https://github.com/robbzzilla/mailbox-evidence-checker-demo#sharepoint-migration-sign-off) compares a file inventory with SharePoint Migration Tool reports. See the fictional example and one-team download.
 - [$29 Open Estimate Review Playbook](FIELD-SERVICE.md#open-estimate-review-playbook) includes a guide, a fictional example, and a blank CSV worklist for one office.
-- [Open Estimate Queue Checker](FIELD-SERVICE.md#open-estimate-queue-checker) turns a redacted estimate CSV into a review worklist. Proposed $99 per location.
+- [$99 Open Estimate Queue Checker](FIELD-SERVICE.md#open-estimate-queue-checker) turns a redacted estimate CSV into a review worklist for one location.
 - [$99 Broker Adapter Rehearsal Kit](#broker-adapter-rehearsal-kit) includes five fictional scenarios, a blank evidence log, and a release-decision template.
 - [$299 Trade Import Verifier](https://robbzzilla.github.io/order-reliability-sprint/trading-journal-import.html) compares two mapped fill-level CSVs with offline Python. Try the fictional browser demo or check whether your exports fit.
 - [$249 Broker Order Recovery Tester](#broker-order-recovery-tester) compares recovered orders and fills offline and can run in release CI.
@@ -128,7 +128,7 @@ Use a current export from the same store. The check covers vendor fields and rep
 
 Each file can contain up to 10 MB and 20,000 data rows.
 
-For the proposed $39 one-time download, [open a prefilled request in Gmail](https://mail.google.com/mail/?view=cm&fs=1&to=orderreliabilitysprint%40gmail.com&su=Shopify%20Product%20CSV%20Preflight%20inquiry&body=Hi%20Robert%2C%20I%27m%20interested%20in%20the%20%2439%20Shopify%20Product%20CSV%20Preflight%20download.%0A%0ADo%20both%20files%20use%20Shopify%20Products%20CSV%20headers%3F%0AApproximate%20number%20of%20data%20rows%20in%20each%20file%3A%0ADoes%20the%20planned%20import%20use%20overwrite%3F%0A) or [request written terms and delivery details by email](mailto:orderreliabilitysprint@gmail.com?subject=Shopify%20Product%20CSV%20Preflight%20inquiry).
+[$39 one-time download on Fourthwall](https://order-reliability-sprint-shop.fourthwall.com/products/shopify-product-csv-preflight?utm_source=github&utm_medium=readme&utm_campaign=shopify-csv-preflight). For a written purchase, [open a prefilled request in Gmail](https://mail.google.com/mail/?view=cm&fs=1&to=orderreliabilitysprint%40gmail.com&su=Shopify%20Product%20CSV%20Preflight%20inquiry&body=Hi%20Robert%2C%20I%27m%20interested%20in%20the%20%2439%20Shopify%20Product%20CSV%20Preflight%20download.%0A%0ADo%20both%20files%20use%20Shopify%20Products%20CSV%20headers%3F%0AApproximate%20number%20of%20data%20rows%20in%20each%20file%3A%0ADoes%20the%20planned%20import%20use%20overwrite%3F%0A) or [request written terms and delivery details by email](mailto:orderreliabilitysprint@gmail.com?subject=Shopify%20Product%20CSV%20Preflight%20inquiry).
 
 If you use another mail service, write to orderreliabilitysprint@gmail.com with the subject **Shopify Product CSV Preflight inquiry**. Include the file format, approximate row counts, and whether your import uses overwrite. Keep catalog files and store credentials out of the first email.
 
