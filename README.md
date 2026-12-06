@@ -112,7 +112,7 @@ wants reviewed. Keep customer details and exports out of your first email.
 - [$29 Open Estimate Review Playbook](FIELD-SERVICE.md#open-estimate-review-playbook) includes a guide, a fictional example, and a blank CSV worklist for one office.
 - [Open Estimate Queue Checker](FIELD-SERVICE.md#open-estimate-queue-checker) turns a redacted estimate CSV into a review worklist. Proposed $99 per location.
 - [$99 Broker Adapter Rehearsal Kit](#broker-adapter-rehearsal-kit) includes five fictional scenarios, a blank evidence log, and a release-decision template.
-- [Trade Import Verifier](https://robbzzilla.github.io/order-reliability-sprint/trading-journal-import.html) compares two mapped fill-level CSVs offline. Proposed price $299 per team. Try the fictional demo or ask whether your exports fit.
+- [$299 Trade Import Verifier](https://robbzzilla.github.io/order-reliability-sprint/trading-journal-import.html) compares two mapped fill-level CSVs with offline Python. Try the fictional browser demo or check whether your exports fit.
 - [$249 Broker Order Recovery Tester](#broker-order-recovery-tester) compares recovered orders and fills offline and can run in release CI.
 - [$39 Shopify Product CSV Preflight](https://robbzzilla.github.io/order-reliability-sprint/shopify-csv-preflight.html) compares two catalog CSVs in an offline browser. See the sample review CSV and one-time download.
 
