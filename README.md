@@ -116,7 +116,7 @@ wants reviewed. Keep customer details and exports out of your first email.
 - [$249 Broker Order Recovery Tester](#broker-order-recovery-tester) compares recovered orders and fills offline and can run in release CI.
 - [$39 Shopify Product CSV Preflight](https://robbzzilla.github.io/order-reliability-sprint/shopify-csv-preflight.html) compares two catalog CSVs in an offline browser. See the sample review CSV and one-time download.
 
-Each product page shows what is included and how to order in writing.
+Browse [Broker QA](https://order-reliability-sprint-shop.fourthwall.com/collections/broker-qa), [Migration QA](https://order-reliability-sprint-shop.fourthwall.com/collections/migration-qa), or [Field Service](https://order-reliability-sprint-shop.fourthwall.com/collections/field-service) on Fourthwall. Individual product pages have sample outputs, purchase links, or written ordering details.
 
 ## Shopify Product CSV Preflight
 
