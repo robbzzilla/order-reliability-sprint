@@ -199,7 +199,7 @@ credentials out of the initial inquiry.
 
 ## Open Estimate Queue Checker
 
-**Proposed introductory price of USD 99** for one roofing or HVAC
+**[$99 one-time on Fourthwall](https://order-reliability-sprint-shop.fourthwall.com/products/open-estimate-queue-checker?utm_source=github&utm_medium=guide&utm_campaign=open-estimate-queue-checker)** for one roofing or HVAC
 location's internal use. Open a prepared, redacted USD CSV in your
 browser. The checker groups estimates by next action, totals the quoted
 value eligible for office review and exports a worklist.
