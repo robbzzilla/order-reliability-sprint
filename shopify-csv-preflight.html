@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare two Shopify Products CSVs offline before a bulk overwrite. Review blank Vendor fields, variant options and SKU changes.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <link rel="canonical" href="https://robbzzilla.github.io/order-reliability-sprint/shopify-csv-preflight.html">
+  <title>Shopify Product CSV Preflight | Order Reliability Sprint</title>
+  <style>
+    :root { font: 100%/1.55 system-ui, sans-serif; color: #17282d; background: #f1f5f4; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { width: min(46rem, 100% - 2rem); margin: clamp(1.5rem, 6vw, 4rem) auto; }
+    header { border-bottom: 3px solid #20695d; padding-bottom: 1rem; }
+    h1 { font-size: clamp(2rem, 6vw, 3.4rem); line-height: 1.08; letter-spacing: -.04em; margin: .55rem 0; }
+    h2 { font-size: 1.2rem; margin: 0 0 .5rem; }
+    p, ul { margin: .65rem 0; }
+    li + li { margin-top: .45rem; }
+    a { color: #145b50; }
+    :focus-visible { outline: 3px solid #1c7060; outline-offset: 3px; }
+    section { margin-top: 1.3rem; }
+    .order { background: #fff; border: 1px solid #cbd9d6; border-radius: .75rem; padding: clamp(.9rem, 4vw, 1.5rem); overflow-wrap: anywhere; }
+    .request { display: inline-block; background: #174e45; color: #fff; padding: .55rem .85rem; border-radius: .4rem; font-weight: 650; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <a href="./">Order Reliability Sprint</a>
+      <h1>Shopify Product CSV Preflight</h1>
+      <p>Compare your current Shopify Products export with a proposed bulk overwrite. Review blank Vendor fields, changed variant options, and SKU changes before import.</p>
+    </header>
+
+    <section class="order" aria-labelledby="order-title">
+      <h2 id="order-title">$39 one-time download</h2>
+      <p>Get a ZIP with one HTML file that compares your CSVs in a local browser and exports a review CSV. Your catalog files stay on your device.</p>
+      <p><a class="request" href="mailto:orderreliabilitysprint@gmail.com?subject=Shopify%20Product%20CSV%20Preflight%20inquiry&amp;body=Hi%20Robert%2C%20I%27d%20like%20to%20request%20the%20%2439%20Shopify%20Product%20CSV%20Preflight%20download.%0A%0ADo%20both%20files%20use%20Shopify%20Products%20CSV%20headers%3F%0AApproximate%20number%20of%20data%20rows%20in%20each%20file%3A%0ADoes%20the%20planned%20import%20use%20overwrite%3F%0A">Request purchase by email</a> or <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=orderreliabilitysprint%40gmail.com&amp;su=Shopify%20Product%20CSV%20Preflight%20inquiry&amp;body=Hi%20Robert%2C%20I%27d%20like%20to%20request%20the%20%2439%20Shopify%20Product%20CSV%20Preflight%20download.%0A%0ADo%20both%20files%20use%20Shopify%20Products%20CSV%20headers%3F%0AApproximate%20number%20of%20data%20rows%20in%20each%20file%3A%0ADoes%20the%20planned%20import%20use%20overwrite%3F%0A">open a prefilled Gmail message</a>.</p>
+      <p>Use <a href="mailto:orderreliabilitysprint@gmail.com?subject=Shopify%20Product%20CSV%20Preflight%20inquiry&amp;body=Hi%20Robert%2C%20I%27d%20like%20to%20request%20the%20%2439%20Shopify%20Product%20CSV%20Preflight%20download.%0A%0ADo%20both%20files%20use%20Shopify%20Products%20CSV%20headers%3F%0AApproximate%20number%20of%20data%20rows%20in%20each%20file%3A%0ADoes%20the%20planned%20import%20use%20overwrite%3F%0A">orderreliabilitysprint@gmail.com</a> and the subject <strong>Shopify Product CSV Preflight inquiry</strong>. Include your approximate row counts and whether your import uses overwrite. Keep CSVs and store credentials out of the first email. We confirm file fit, purchase terms and private delivery in writing.</p>
+    </section>
+
+    <section aria-labelledby="example-title">
+      <h2 id="example-title">What a comparison flags</h2>
+      <ul>
+        <li><strong>Blank Vendor.</strong> For the fictional Trail bottle, a Vendor column with an empty cell can clear the existing value on overwrite. An omitted column is handled separately.</li>
+        <li><strong>Changed option.</strong> Changing the Trail bottle from 750 mL to 800 mL can recreate a variant ID.</li>
+        <li><strong>Changed SKU.</strong> The matched Trail mug variant changes from MUG-01 to MUG-02.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="files-title">
+      <h2 id="files-title">Files you need</h2>
+      <p>Use a fresh export from the same store and your proposed overwrite CSV, both with the current Shopify Products headers. Each file can contain up to 10 MB and 20,000 data rows.</p>
+      <p>Use <a href="https://help.shopify.com/en/manual/products/import-export/using-csv#overwriting-product-details-using-an-import-csv-file">Shopify&rsquo;s import guidance</a> to review other fields and confirm the final import.</p>
+    </section>
+  </main>
+</body>
+</html>
