@@ -40,6 +40,10 @@ any credentialed sandbox checks and owns certification and go-live.
 [Read the fictional findings report](BROKER-REVIEW-EXAMPLE.md) ·
 [Request the $2,500 adapter review by email](mailto:orderreliabilitysprint@gmail.com?subject=Broker%20order%20reliability%20pilot&body=Hi%20Robert%2C%0D%0A%0D%0AI%27d%20like%20to%20discuss%20this%20pilot.%0D%0A%0D%0ABroker%20or%20adapter%3A%20%0D%0AOrder-state%20problem%20to%20review%3A%20%0D%0AAvailable%20evidence%20%28sandbox%20results%20or%20redacted%20exports%29%3A%20%0D%0AEngineering%20reviewer%20and%20target%20date%3A%20%0D%0ACommissioning%20team%2C%20if%20known%3A%20%0D%0AWhere%20did%20you%20find%20this%20offer%3F%20%28optional%29%20)
 
+Teams running their own checks can use the [$249 Broker Order Recovery Tester](https://order-reliability-sprint-shop.fourthwall.com/products/broker-order-recovery-tester?utm_source=github&utm_medium=technology-page&utm_campaign=broker-order-recovery-tester).
+The one-team download includes the offline Python checker and two fictional
+fixtures for comparing recovered order and fill records. See the [tester guide](README.md#broker-order-recovery-tester).
+
 ## Start with one workflow
 
 Please identify the workflow, broker or adapter, current software stack,
