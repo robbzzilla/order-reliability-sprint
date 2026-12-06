@@ -154,7 +154,7 @@ For a commissioned engineering review, [request the $2,500 Sprint](#request-a-wr
 
 ## Broker Order Recovery Tester
 
-**Proposed introductory price $249 USD for one team.** Run a local check
+**[$249 one-team download on Fourthwall](https://order-reliability-sprint-shop.fourthwall.com/products/broker-order-recovery-tester?utm_source=github&utm_medium=readme&utm_campaign=broker-order-recovery-tester).** Run a local check
 before releasing a broker adapter. Compare an independently verified broker
 snapshot with the application's recovered order and fills at the same cutoff.
 
