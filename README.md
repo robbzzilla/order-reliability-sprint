@@ -124,7 +124,11 @@ In the included fictional example, the checker flags an explicitly blank Vendor 
 
 Use a current export from the same store. The check covers vendor fields and reported variant and SKU changes under the overwrite setting. Review other import fields in Shopify. See [Shopify's product CSV guide](https://help.shopify.com/en/manual/products/import-export/using-csv#overwriting-product-details-using-an-import-csv-file).
 
-For the proposed $39 one-time download, [request written terms and delivery details](mailto:orderreliabilitysprint@gmail.com?subject=Shopify%20Product%20CSV%20Preflight%20inquiry). Include your approximate number of products and variants. Keep catalog files out of the first email.
+Each file can contain up to 10 MB and 20,000 data rows.
+
+For the proposed $39 one-time download, [open a prefilled request in Gmail](https://mail.google.com/mail/?view=cm&fs=1&to=orderreliabilitysprint%40gmail.com&su=Shopify%20Product%20CSV%20Preflight%20inquiry&body=Hi%20Robert%2C%20I%27m%20interested%20in%20the%20%2439%20Shopify%20Product%20CSV%20Preflight%20download.%0A%0ADo%20both%20files%20use%20Shopify%20Products%20CSV%20headers%3F%0AApproximate%20number%20of%20data%20rows%20in%20each%20file%3A%0ADoes%20the%20planned%20import%20use%20overwrite%3F%0A) or [request written terms and delivery details by email](mailto:orderreliabilitysprint@gmail.com?subject=Shopify%20Product%20CSV%20Preflight%20inquiry).
+
+If you use another mail service, write to orderreliabilitysprint@gmail.com with the subject **Shopify Product CSV Preflight inquiry**. Include the file format, approximate row counts, and whether your import uses overwrite. Keep catalog files and store credentials out of the first email.
 
 ## Broker Adapter Rehearsal Kit
 
