@@ -109,6 +109,7 @@ wants reviewed. Keep customer details and exports out of your first email.
 - [$39 Mailbox Evidence Checker](https://robbzzilla.github.io/mailbox-evidence-checker-demo/#order) compares mailbox folder counts and aliases using normalized JSON files.
 - [$69 Mailbox Migration Sign-Off Kit](https://robbzzilla.github.io/mailbox-evidence-checker-demo/#sign-off-kit) includes the checker, an editable evidence workbook, and a one-page sign-off report.
 - [$99 SharePoint Migration Sign-Off](https://github.com/robbzzilla/mailbox-evidence-checker-demo#sharepoint-migration-sign-off) compares a file inventory with SharePoint Migration Tool reports. See the fictional example and one-team download.
+- [$168 Mailbox & SharePoint Migration Sign-Off Bundle](https://order-reliability-sprint-shop.fourthwall.com/products/mailbox-sharepoint-migration-sign-off-bundle?utm_source=github&utm_medium=readme&utm_campaign=migration-signoff-bundle) combines the $69 mailbox kit and $99 SharePoint tool in one checkout.
 - [$29 Open Estimate Review Playbook](FIELD-SERVICE.md#open-estimate-review-playbook) includes a guide, a fictional example, and a blank CSV worklist for one office.
 - [$99 Open Estimate Queue Checker](FIELD-SERVICE.md#open-estimate-queue-checker) turns a redacted estimate CSV into a review worklist for one location.
 - [$99 Broker Adapter Rehearsal Kit](#broker-adapter-rehearsal-kit) includes five fictional scenarios, a blank evidence log, and a release-decision template.
