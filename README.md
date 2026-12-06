@@ -142,6 +142,8 @@ If you use another mail service, write to orderreliabilitysprint@gmail.com with 
 
 The ZIP contains four text files. Open the CSVs in a spreadsheet app or text editor. Use your own authorized synthetic or redacted evidence. Your organization runs any sandbox tests and owns certification and release.
 
+[Buy the $99 rehearsal kit on Fourthwall](https://order-reliability-sprint-shop.fourthwall.com/products/broker-adapter-rehearsal-kit?utm_source=github&utm_medium=readme&utm_campaign=broker-rehearsal-kit).
+
 [Request the $99 kit by email](mailto:orderreliabilitysprint@gmail.com?subject=Broker%20adapter%20rehearsal%20kit%20order&body=Hi%20Robert%2C%0D%0A%0D%0AI%27d%20like%20to%20order%20the%20%2499%20Broker%20Adapter%20Rehearsal%20Kit.%0D%0A%0D%0APurchasing%20organization%3A%0D%0AInvoice%20recipient%20or%20purchasing%20process%3A%0D%0AApproved%20delivery%20email%20for%20the%20ZIP%3A).
 
 [Open the kit order in Gmail](https://mail.google.com/mail/?view=cm&fs=1&to=orderreliabilitysprint%40gmail.com&su=Broker%20adapter%20rehearsal%20kit%20order&body=Hi%20Robert%2C%0D%0A%0D%0AI%27d%20like%20to%20order%20the%20%2499%20Broker%20Adapter%20Rehearsal%20Kit.%0D%0A%0D%0APurchasing%20organization%3A%0D%0AInvoice%20recipient%20or%20purchasing%20process%3A%0D%0AApproved%20delivery%20email%20for%20the%20ZIP%3A).
