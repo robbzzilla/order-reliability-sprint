@@ -52,14 +52,14 @@
     <header>
       <h1>Order recovery walkthrough</h1>
       <p>Compare fictional broker executions with what the application recorded.
-      A matched case has agreeing records and no retry flagged in the fixture.</p>
+      A matched case has agreeing records and the fixture records no resubmission.</p>
       <p><a href="#review-scope">See the tester and review pricing</a></p>
     </header>
     <h2>Choose a scenario set</h2>
 
     <details name="profile" id="sample" open>
-      <summary><strong>Mixed sample</strong><span>2 of 4 flagged</span></summary>
-      <p class="description">Two discrepancies and two matching cases.</p>
+      <summary><strong>Mixed sample</strong><span>3 of 4 flagged</span></summary>
+      <p class="description">The shipped mixed fixture flags three cases for review and matches one.</p>
       <div class="cases">
       <article>
         <div class="case-title">
@@ -109,17 +109,19 @@
       <article>
         <div class="case-title">
           <h3>Submit timed out before retry</h3>
-          <span class="status matched">Matched</span>
+          <span class="status review">Review</span>
         </div>
-        <p class="trace">Client C401 → broker B401.
-        Broker open · application open.</p>
+        <p class="trace">Client C401 has no verified broker order ID.</p>
         <dl>
-          <div><dt>Broker shares</dt><dd>0</dd></div>
-          <div><dt>App shares</dt><dd>0</dd></div>
-          <div><dt>Difference</dt><dd>+0</dd></div>
+          <div><dt>Broker shares</dt><dd>Unknown</dd></div>
+          <div><dt>App shares</dt><dd>Unknown</dd></div>
+          <div><dt>Difference</dt><dd>Unknown</dd></div>
         </dl>
-        
-        <p>Record the broker order ID and avoid resubmitting while that order is open.</p>
+        <ul>
+          <li>Broker and application snapshots are missing.</li>
+          <li>Resubmission evidence is unavailable.</li>
+        </ul>
+        <p>Reconcile both snapshots and the retry history before deciding whether to resubmit.</p>
       </article></div>
     </details>
     <details name="profile" id="clean" >
