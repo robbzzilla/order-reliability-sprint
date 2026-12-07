@@ -144,9 +144,12 @@
         if (record.day !== fill.day) {
           findings.push([key, 'Wrong trading day', `Expected ${fill.day}. Journal saved ${record.day}.`]);
         }
-        if (record.fee !== fill.fee) {
-          const actual = record.fee === null ? 'an empty fee' : dollars.format(record.fee / 100);
-          findings.push([key, 'Fee difference', `Expected ${dollars.format(fill.fee / 100)}. Journal saved ${actual}.`]);
+        if (fill.fee === null || record.fee === null) {
+          const expectedFee = fill.fee === null ? 'no fee recorded' : dollars.format(fill.fee / 100);
+          const savedFee = record.fee === null ? 'no fee recorded' : dollars.format(record.fee / 100);
+          findings.push([key, 'Incomplete fee evidence', `Broker: ${expectedFee}. Journal: ${savedFee}.`]);
+        } else if (record.fee !== fill.fee) {
+          findings.push([key, 'Fee difference', `Expected ${dollars.format(fill.fee / 100)}. Journal saved ${dollars.format(record.fee / 100)}.`]);
         }
       }
 
