@@ -85,7 +85,7 @@ This excerpt uses fictional records from an offline evidence review.
 The buyer decides what to do with the order. The report can be
 prepared from approved files without brokerage access.
 
-[Download the fictional evidence example (JSON)](platform-evaluation-example.json).
+[Open the fictional evidence example (JSON)](https://raw.githubusercontent.com/robbzzilla/order-reliability-sprint/main/platform-evaluation-example.json).
 Use it to check whether the fields would support your review process.
 We agree on exact report fields with the buyer before kickoff.
 
