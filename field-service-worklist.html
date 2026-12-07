@@ -72,6 +72,16 @@
       <h2 id="checker-option">Review your own estimate queue</h2>
       <p>The Open Estimate Queue Checker runs offline on a prepared, redacted USD CSV and exports a worklist for one office.</p>
       <p>See the required columns before ordering. <a download="estimate-input-template.csv" href="data:text/csv;charset=utf-8;base64,ZXN0aW1hdGVfa2V5LGN1cnJlbnRfZXN0aW1hdGVfa2V5LHF1b3RlX3ZhbHVlLGN1cnJlbmN5LHF1b3RlX3N0YXR1cyxmb2xsb3d1cF9zdGF0dXMsY29udGFjdF9hbGxvd2VkLGpvYl9tYXRjaCxqb2Jfa2V5LHZpc2l0X3N0YXR1cw0K">Download the blank estimate CSV</a>.</p>
+      <details>
+        <summary>Prepared CSV requirements</summary>
+        <p>Keep the template headers in their exact order. Use anonymous estimate and job IDs. Enter <code>USD</code> on every row and use a nonnegative amount without a currency symbol, or leave an unverified amount blank.</p>
+        <ul>
+          <li><code>quote_status</code> accepts <code>sent</code>, <code>approved</code>, <code>revision</code>, <code>closed</code>, or <code>unknown</code>.</li>
+          <li><code>followup_status</code> accepts <code>due</code>, <code>recent</code>, or <code>unknown</code>. Use <code>due</code> only when the office confirms that its waiting window passed and no follow-up was recorded.</li>
+          <li><code>contact_allowed</code> accepts <code>yes</code>, <code>no</code>, or <code>unknown</code>. Confirm this separately from quote status.</li>
+          <li><code>job_match</code> accepts <code>none</code>, <code>verified</code>, or <code>unknown</code>. Include the job ID for a verified match. <code>visit_status</code> accepts <code>scheduled</code>, <code>unscheduled</code>, or <code>unknown</code>.</li>
+        </ul>
+      </details>
       <p><strong>Using Jobber?</strong> The included converter prepares a draft from a redacted <a href="https://help.getjobber.com/en/articles/quotes-report/">Quotes report</a> exported with only <code>Quote #</code>, <code>Status</code>, <code>Total ($)</code> and <code>Job #s</code>. Use USD totals. Your office confirms current quote status, contact permission, follow-up timing, job matches and visit status. Converted quotes need review before they can be treated as closed.</p>
       <p>Each prepared or Jobber CSV can be up to 2 MB, with up to 1 million characters and 5,000 data rows.</p>
       <p><a href="https://order-reliability-sprint-shop.fourthwall.com/products/open-estimate-queue-checker?utm_source=github&amp;utm_medium=demo&amp;utm_campaign=open-estimate-queue-checker">Buy on Fourthwall for $99 per location</a>.</p>
