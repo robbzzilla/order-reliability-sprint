@@ -208,6 +208,8 @@ The buyer provides approved evidence and owns certification and release.
 
 ## IBKR overnight routing transition
 
+Interactive Brokers [confirmed that the expanded US exchange routing became available December 6, 2026](https://cdcdyn.interactivebrokers.com/en/general/about/mediaRelations/12-7-26.php). For a post-cutover review, compare the route your adapter requested with the broker's recorded outcome at the same session cutoff.
+
 Interactive Brokers lists December 6, 2026 at 2 a.m. Eastern for retirement
 of the dedicated `OVERNIGHT` destination. Its general release notes describe
 direct rejection and access via `SMART`. Its order documentation specifies
