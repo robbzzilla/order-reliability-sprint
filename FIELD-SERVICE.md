@@ -211,6 +211,12 @@ office makes each decision and handles any customer contact.
 
 ### Preparing a Jobber Quotes export
 
+Before buying for this workflow, confirm that an admin or a user with
+**View all quotes**, **View all reports** and **Show pricing** can export
+[the Quotes report from Jobber on the web](https://help.getjobber.com/en/articles/quotes-report/#open-the-quotes-report).
+Jobber sends the CSV to the email address used to sign in. You can also
+prepare the standard estimate CSV from another source.
+
 The checker can turn the four [documented selected columns](https://help.getjobber.com/en/articles/quotes-report/)
 **Quote #**, **Status**, **Total ($)** and **Job #s** into a draft of
 the estimate template. Use one office, USD totals and anonymized IDs.
