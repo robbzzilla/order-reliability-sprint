@@ -206,6 +206,25 @@ Compare the symbol, session, event ordering and timestamps at one agreed
 cutoff. Verify queued orders separately from the symbol's trading state.
 The buyer provides approved evidence and owns certification and release.
 
+### Timestamp precision after a Cboe One feed restart
+
+Cboe moved several Cboe One Equities timestamps from nanoseconds
+since midnight to nanoseconds since epoch and updated its restart
+schedule ahead of the EDGX hours expansion. Check the feed variant,
+field units and release version at the adapter boundary. Some
+downstream APIs publish their own timestamp format.
+[Cboe One feed notice](https://www.cboe.com/notices/content/?id=62319).
+
+| Fictional records from one adapter | Written finding |
+| --- | --- |
+| Two distinct sequence entries carry epoch values `1796608800000000000` and `1796608800000000001`. The adapter prints the same value for both. | The original values differ by one nanosecond. Record precision loss and keep both entries in the comparison. |
+| The first entry appears again with the same verified source, session and sequence identity. | Compare it with the original as a replay. Record one distinct occurrence for that identity. |
+| An older capture contains a time since midnight and has no verified session date. | Mark that comparison unverified until the missing date and field encoding are established. |
+
+Agree on the adapter's actual event identity before testing the replay.
+Keep acknowledgments and fills in their own evidence records. Use one
+sandbox or redacted capture around the restart and one written recheck.
+
 ## IBKR overnight routing transition
 
 Interactive Brokers [confirmed that the expanded US exchange routing became available December 6, 2026](https://cdcdyn.interactivebrokers.com/en/general/about/mediaRelations/12-7-26.php). For a post-cutover review, compare the route your adapter requested with the broker's recorded outcome at the same session cutoff.
