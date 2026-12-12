@@ -38,7 +38,18 @@
     h2 { font-size: 1.2rem; margin: 0 0 .5rem; }
     p { margin: .6rem 0; max-width: 70ch; }
     a { color: #145b50; }
-    .choices { display: flex; flex-wrap: wrap; gap: .55rem; }
+    .choices, .offer { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; }
+    .offer { margin-top: 1rem; gap: .5rem 1rem; }
+    .offer a { font-weight: 650; text-underline-offset: .2em; }
+    .buy { display: inline-block; padding: .6rem 1rem; border-radius: .4rem; background: #174e45; color: white; font-weight: 650; text-decoration: none; }
+    .buy:hover { background: #103e37; }
+    #license { scroll-margin-top: 1rem; }
+    .schema { display: block; margin: .15rem 0 .6rem; white-space: pre-wrap; overflow-wrap: anywhere; user-select: all; }
+    @media (max-width: 38rem) {
+      .choices button { flex: 1 0 100%; }
+      .report table { min-width: 0; font-size: .9rem; }
+      .report th, .report td { white-space: normal; overflow-wrap: anywhere; padding: .45rem .25rem; }
+    }
     button { font: inherit; font-weight: 600; padding: .5rem .8rem; cursor: pointer;
              border: 1px solid #397469; border-radius: .4rem; color: #145b50; background: #fff; }
     button[aria-pressed="true"] { color: #fff; background: #174e45; }
@@ -63,16 +74,23 @@
     <header>
       <a href="./">Order Reliability Sprint</a>
       <h1>Trade Import Verifier</h1>
-      <p>Compare fictional broker fills with what a trading journal saved after importing them.</p>
+      <p>Check each broker fill against the row your trading journal saved. Catch missing executions, duplicate imports and fees assigned to the wrong fill.</p>
+      <div class="offer">
+        <strong>$299 once for one team</strong>
+        <span>Offline Python 3.10+</span>
+        <a href="#license">Check CSV requirements and buy</a>
+      </div>
     </header>
     <h2>Choose a fictional import</h2>
     <div class="choices">
       <button type="button" id="mixed" aria-pressed="true">Import with discrepancies</button>
+      <button type="button" id="swapped" aria-pressed="false">Same total, swapped fees</button>
       <button type="button" id="clean" aria-pressed="false">Clean import</button>
     </div>
     <section class="report" aria-labelledby="report-title">
       <h2 id="report-title">Import report</h2>
       <p id="outcome" role="status"></p>
+      <p id="fee-note" hidden>Both files show four fills and $7.50 in total fees. The journal swapped the fees for SIM-A fills F102 and F103. Comparing totals alone would miss both errors.</p>
       <div id="exceptions" class="table-scroll" tabindex="0" aria-label="Import exceptions">
         <table>
           <caption>Exceptions by account and fill ID</caption>
@@ -88,18 +106,19 @@
       <noscript><p>Enable JavaScript to run the fictional comparison.</p></noscript>
     </section>
     <footer>
+      <h2 id="license">Will it work with your CSVs?</h2>
+      <p>Use one row per execution and the same account and fill IDs in both exports. If your journal groups several fills into one trade, ask about fit before buying.</p>
+      <p>Map each UTF-8 file to exactly these five columns, in any order. Select a header and copy it as a template.</p>
+      <strong>Broker export</strong>
+      <code class="schema">account,<wbr>fill_id,<wbr>executed_at,<wbr>quantity,<wbr>fee_cents</code>
+      <strong>Saved journal</strong>
+      <code class="schema">account,<wbr>fill_id,<wbr>trade_day,<wbr>quantity,<wbr>fee_cents</code>
+      <p>Use positive whole quantities and integer USD cents. A blank fee means unknown. A recorded zero means $0.00. Use a timestamp with an explicit UTC offset and a <span style="white-space:nowrap">YYYY-MM-DD</span> journal date.</p>
+      <p>Compare one window at a fixed UTC offset with dates changing at midnight. Split the window if the offset changes. Exchange-session dates require a separate mapping.</p>
       <h2>Offline team license</h2>
-      <p>The downloadable Python runner checks two mapped CSVs and gives CI a match or review result. It requires Python 3.10 or later, matching account and fill IDs, and positive whole-number quantities in both exports. Within the selected fixed UTC offset, the comparison uses dates that change at midnight. Exchange-session trading dates require a separate mapping.</p>
-      <details>
-      <summary>Check your CSV columns before buying</summary>
-      <p>Map one row per execution into each UTF-8 CSV. The same account and fill ID must identify the same execution in both files.</p>
-      <ul>
-        <li>Broker source: <code>account</code>, <code>fill_id</code>, <code>executed_at</code>, <code>quantity</code>, <code>fee_cents</code>.</li>
-        <li>Saved journal: <code>account</code>, <code>fill_id</code>, <code>trade_day</code>, <code>quantity</code>, <code>fee_cents</code>.</li>
-      </ul>
-      <p>Use a timestamp with an explicit UTC offset for <code>executed_at</code>, a YYYY-MM-DD date for <code>trade_day</code>, and integer USD cents for fees. Leave an unknown fee blank and record zero as <code>0</code>. Keep both exports in the same comparison window.</p>
-    </details>
-    <p>A one-time payment of $299 includes the full offline Python app for internal use by one team. There is no subscription. <a href="https://order-reliability-sprint-shop.fourthwall.com/products/trade-import-verifier?utm_source=github&amp;utm_medium=demo&amp;utm_campaign=trade-import-verifier">Buy on Fourthwall for $299</a>. For a fit check or written invoice, use the inquiry links below.</p>
+      <p>Run the full Python app locally with Python 3.10 or later. It returns a JSON report and an exit code for automated checks. The $299 one-time license covers internal use by one team.</p>
+      <p><a href="https://order-reliability-sprint-shop.fourthwall.com/products/trade-import-verifier?utm_source=github&amp;utm_medium=demo&amp;utm_campaign=trade-import-verifier" class="buy">Buy on Fourthwall for $299</a></p>
+      <p>For a fit check, send the export names only. Keep account details and trade records private.</p>
       <ul>
         <li><a href="mailto:orderreliabilitysprint@gmail.com?subject=Trade%20Import%20Verifier%20team%20license&amp;body=Request%20%28fit%20check%20or%20written%20invoice%29%3A%20%0D%0ABroker%20export%20name%20%28for%20a%20fit%20check%29%3A%20%0D%0AJournal%20export%20name%20%28for%20a%20fit%20check%29%3A%20">Ask about a team license by email</a></li>
         <li><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=orderreliabilitysprint%40gmail.com&amp;su=Trade%20Import%20Verifier%20team%20license&amp;body=Request%20%28fit%20check%20or%20written%20invoice%29%3A%20%0D%0ABroker%20export%20name%20%28for%20a%20fit%20check%29%3A%20%0D%0AJournal%20export%20name%20%28for%20a%20fit%20check%29%3A%20">Open the same inquiry in Gmail</a></li>
@@ -130,6 +149,12 @@
     }));
     const examples = {
       clean: [...expected].reverse(),
+      swapped: [
+        expected[0],
+        { ...expected[1], fee: expected[2].fee },
+        { ...expected[2], fee: expected[1].fee },
+        expected[3]
+      ],
       mixed: [
         expected[0], expected[0],
         { ...expected[1], day: '18 Nov 2026', fee: null },
@@ -190,6 +215,7 @@
       document.getElementById('outcome').textContent = findings.length
         ? `${findings.length} exceptions · ${expected.length} expected fills · ${journal.length} journal rows`
         : `All ${expected.length} expected fills match · ${journal.length} journal rows`;
+      document.getElementById('fee-note').hidden = example !== 'swapped';
       const table = document.getElementById('findings');
       table.replaceChildren();
       for (const finding of findings) {
