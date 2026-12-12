@@ -45,6 +45,7 @@
     .quantity-inputs input { width: 10rem; }
     #fill-comparison output { display: block; margin-top: .75rem; }
     #review-request { display: block; width: 100%; font: inherit; margin: .35rem 0 .75rem; }
+    #execution-check pre { background: #f1f5f4; padding: .75rem; white-space: pre-wrap; overflow-wrap: anywhere; }
   </style>
 </head>
 <body>
@@ -53,7 +54,7 @@
       <h1>Order recovery walkthrough</h1>
       <p>Compare fictional broker executions with what the application recorded.
       A matched case has agreeing records and the fixture records no resubmission.</p>
-      <p><a href="#review-scope">See the tester and review pricing</a></p>
+      <p><a href="#execution-check">See why matching totals can hide a missing fill</a> · <a href="#review-scope">See the tester and review pricing</a></p>
     </header>
     <h2>Choose a scenario set</h2>
 
@@ -269,6 +270,100 @@
         <a id="fill-evidence" download="fictional-fill-comparison.csv" hidden>Download fictional comparison CSV</a>
       </form>
     </aside>
+    <aside id="execution-check" aria-labelledby="equal-totals">
+      <h2 id="equal-totals">How can ten shares match and one fill still be missing?</h2>
+      <p>In this fictional reconnect test, the broker lists two five-share executions, A and B,
+      for order QA7. Both snapshots show FILLED at the same cutoff. The application recorded no resubmission.</p>
+      <p><span class="status review">REVIEW</span> The first replay shows A and A. It counts ten shares but repeats A and omits B.</p>
+      <p><span class="status matched">PASS</span> The corrected replay shows B and A. Both execution IDs and quantities match, even in reverse order.</p>
+      <details>
+        <summary><strong>Inspect the tester input and report</strong><span>Two fictional cases · JSON</span></summary>
+        <div class="description">
+          <p>The Broker Order Recovery Tester returns exit code 1 for this batch because one case needs review.
+          Running the corrected case alone returns 0.</p>
+          <h3>Paired snapshots</h3>
+          <a hidden download="reconnect.json" href="#reconnect-input">Download input JSON</a>
+          <pre id="reconnect-input">{
+  "schema": 1,
+  "cases": [
+    {
+      "case_id": "reconnect",
+      "ordered_quantity": 10,
+      "expected": {
+        "broker_order_id": "QA7",
+        "state": "FILLED",
+        "fills": [
+          { "execution_id": "A", "quantity": 5 },
+          { "execution_id": "B", "quantity": 5 }
+        ]
+      },
+      "observed": {
+        "broker_order_id": "QA7",
+        "state": "FILLED",
+        "fills": [
+          { "execution_id": "A", "quantity": 5 },
+          { "execution_id": "A", "quantity": 5 }
+        ]
+      },
+      "resubmitted": false
+    },
+    {
+      "case_id": "corrected",
+      "ordered_quantity": 10,
+      "expected": {
+        "broker_order_id": "QA7",
+        "state": "FILLED",
+        "fills": [
+          { "execution_id": "A", "quantity": 5 },
+          { "execution_id": "B", "quantity": 5 }
+        ]
+      },
+      "observed": {
+        "broker_order_id": "QA7",
+        "state": "FILLED",
+        "fills": [
+          { "execution_id": "B", "quantity": 5 },
+          { "execution_id": "A", "quantity": 5 }
+        ]
+      },
+      "resubmitted": false
+    }
+  ]
+}</pre>
+          <h3>Tester report</h3>
+          <a hidden download="reconnect-report.json" href="#reconnect-report">Download report JSON</a>
+          <pre id="reconnect-report">{
+  "schema": 1,
+  "result": "REVIEW",
+  "passed": 1,
+  "review": 1,
+  "cases": [
+    {
+      "case_id": "reconnect",
+      "result": "REVIEW",
+      "ordered_quantity": 10,
+      "expected_fill_quantity": 10,
+      "observed_fill_quantity": 10,
+      "findings": [
+        "observed records execution A 2 times",
+        "execution A quantities or record counts differ",
+        "observed snapshot is missing execution B"
+      ]
+    },
+    {
+      "case_id": "corrected",
+      "result": "PASS",
+      "ordered_quantity": 10,
+      "expected_fill_quantity": 10,
+      "observed_fill_quantity": 10,
+      "findings": []
+    }
+  ]
+}</pre>
+        </div>
+      </details>
+      <a href="#review-scope">See the $249 offline tester and team license</a>
+    </aside>
     <aside aria-labelledby="review-scope">
       <h2 id="review-scope">Review one broker integration</h2>
       <p><a href="trading-journal-import.html">Preview the $299 Trade Import Verifier</a> with a fictional broker and journal CSV comparison.</p>
@@ -348,6 +443,12 @@ Scope and payment approver:</textarea>
     });
 
     comparison.hidden = false;
+
+    for (const link of document.querySelectorAll("#execution-check a[download]")) {
+      const sample = document.querySelector(link.hash).textContent;
+      link.href = "data:application/json;charset=utf-8," + encodeURIComponent(sample);
+      link.hidden = false;
+    }
   </script>
 </body>
 </html>
