@@ -3,7 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Order Recovery Walkthrough | Order Reliability Sprint</title>
+  <title>Broker order recovery tests | Order Reliability Sprint</title>
+  <meta name="description" content="Compare fictional broker fills after a retry, reconnect or cancellation. Try the free examples, run the $249 offline tester or request a written adapter review.">
+  <link rel="canonical" href="https://robbzzilla.github.io/order-reliability-sprint/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Broker order recovery tests | Order Reliability Sprint">
+  <meta property="og:description" content="Compare fictional broker fills after a retry, reconnect or cancellation. Try the free examples, run the $249 offline tester or request a written adapter review.">
+  <meta property="og:url" content="https://robbzzilla.github.io/order-reliability-sprint/">
   <style>
     :root { color-scheme: light; font: 100%/1.55 system-ui, sans-serif;
             color: #17282d; background: #f1f5f4; }
@@ -15,7 +21,8 @@
     h1 { font-size: clamp(1.9rem, 6vw, 3.2rem); line-height: 1.08; letter-spacing: -.035em; }
     h2 { font-size: 1.2rem; }
     h3 { font-size: 1.02rem; margin: 0; }
-    header p { max-width: 68ch; }
+    header p, aside > p { max-width: 72ch; }
+    #review-scope ~ h3 { margin: 1.1rem 0 .4rem; }
     details, aside { background: white; border: 1px solid #cbd9d6; border-radius: .65rem; }
     details { margin: .6rem 0; }
     summary { padding: .85rem 1rem; cursor: pointer; }
@@ -45,21 +52,24 @@
     .quantity-inputs input { width: 10rem; }
     #fill-comparison output { display: block; margin-top: .75rem; }
     #review-request { display: block; width: 100%; font: inherit; margin: .35rem 0 .75rem; }
+    #execution-check pre { background: #f1f5f4; padding: .75rem; white-space: pre-wrap; overflow-wrap: anywhere; }
   </style>
 </head>
 <body>
   <main>
     <header>
-      <h1>Order recovery walkthrough</h1>
-      <p>Compare fictional broker executions with what the application recorded.
-      A matched case has agreeing records and no retry flagged in the fixture.</p>
-      <p><a href="https://github.com/robbzzilla/order-reliability-sprint/blob/main/README.md#broker-order-recovery-tester">See the $249 Broker Order Recovery Tester and how to order</a>.</p>
+      <h1>Broker order recovery walkthrough</h1>
+      <p>Can your application lose a fill and still show the right total? Compare the
+      broker’s executions with the records saved after reconnecting. All examples are fictional.</p>
+      <p><a href="#execution-check">Try the ten-share test</a> · <a href="#review-scope">Compare the tester and the written review</a></p>
+      <p><a href="https://robbzzilla.github.io/order-reliability-sprint/" download="order-recovery-walkthrough.html">Save this free walkthrough for offline use</a></p>
     </header>
     <h2>Choose a scenario set</h2>
 
     <details name="profile" id="sample" open>
-      <summary><strong>Mixed sample</strong><span>2 of 4 flagged</span></summary>
-      <p class="description">Two discrepancies and two matching cases.</p>
+      <summary><strong>Mixed sample</strong><span>3 of 4 flagged</span></summary>
+      <p class="description">The tester’s <code>example.json</code> flags three cases. Only the cancellation case matches.</p>
+      <p><a href="#review-scope">See the $2,500 written review for one adapter</a> if you have an order-state problem to verify.</p>
       <div class="cases">
       <article>
         <div class="case-title">
@@ -109,22 +119,24 @@
       <article>
         <div class="case-title">
           <h3>Submit timed out before retry</h3>
-          <span class="status matched">Matched</span>
+          <span class="status review">Review</span>
         </div>
-        <p class="trace">Client C401 → broker B401.
-        Broker open · application open.</p>
+        <p class="trace">Client C401 has no verified broker order ID.</p>
         <dl>
-          <div><dt>Broker shares</dt><dd>0</dd></div>
-          <div><dt>App shares</dt><dd>0</dd></div>
-          <div><dt>Difference</dt><dd>+0</dd></div>
+          <div><dt>Broker shares</dt><dd>Unknown</dd></div>
+          <div><dt>App shares</dt><dd>Unknown</dd></div>
+          <div><dt>Difference</dt><dd>Unknown</dd></div>
         </dl>
-        
-        <p>Record the broker order ID and avoid resubmitting while that order is open.</p>
+        <ul>
+          <li>Broker and application snapshots are missing.</li>
+          <li>Resubmission evidence is unavailable.</li>
+        </ul>
+        <p>Reconcile both snapshots and the retry history before deciding whether to resubmit.</p>
       </article></div>
     </details>
     <details name="profile" id="clean" >
       <summary><strong>Clean comparison</strong><span>0 of 4 flagged</span></summary>
-      <p class="description">All four records match in this fixture.</p>
+      <p class="description">These four walkthrough cases have matching records and no resubmission. The tester’s separate <code>clean-example.json</code> contains two passing cases.</p>
       <div class="cases">
       <article>
         <div class="case-title">
@@ -189,7 +201,7 @@
     </details>
     <details name="profile" id="regressions" >
       <summary><strong>Injected regressions</strong><span>4 of 4 flagged</span></summary>
-      <p class="description">All four fixtures contain one issue to review.</p>
+      <p class="description">Each of these four walkthrough cases shows a different failure.</p>
       <div class="cases">
       <article>
         <div class="case-title">
@@ -263,14 +275,118 @@
         </div>
         <button type="submit">Compare totals</button>
         <output id="fill-result" for="broker-shares application-shares"></output>
+        <a id="fill-evidence" download="fictional-fill-comparison.csv" hidden>Download fictional comparison CSV</a>
       </form>
     </aside>
+    <aside id="execution-check" aria-labelledby="equal-totals">
+      <h2 id="equal-totals">How can ten shares match and one fill still be missing?</h2>
+      <p>In this fictional reconnect test, the broker lists two five-share executions, A and B,
+      for order QA7. Both snapshots show FILLED at the same cutoff. The application recorded no resubmission.</p>
+      <p><span class="status review">REVIEW</span> The first replay shows A and A. It counts ten shares but repeats A and omits B.</p>
+      <p><span class="status matched">PASS</span> The corrected replay shows B and A. Both execution IDs and quantities match, even in reverse order.</p>
+      <details>
+        <summary><strong>Inspect the tester input and report</strong><span>Two fictional cases · JSON</span></summary>
+        <div class="description">
+          <p>The Broker Order Recovery Tester returns exit code 1 for this batch because one case needs review.
+          Running the corrected case alone returns 0.</p>
+          <h3>Paired snapshots</h3>
+          <a hidden download="reconnect.json" href="#reconnect-input">Download input JSON</a>
+          <pre id="reconnect-input">{
+  "schema": 1,
+  "cases": [
+    {
+      "case_id": "reconnect",
+      "ordered_quantity": 10,
+      "expected": {
+        "broker_order_id": "QA7",
+        "state": "FILLED",
+        "fills": [
+          { "execution_id": "A", "quantity": 5 },
+          { "execution_id": "B", "quantity": 5 }
+        ]
+      },
+      "observed": {
+        "broker_order_id": "QA7",
+        "state": "FILLED",
+        "fills": [
+          { "execution_id": "A", "quantity": 5 },
+          { "execution_id": "A", "quantity": 5 }
+        ]
+      },
+      "resubmitted": false
+    },
+    {
+      "case_id": "corrected",
+      "ordered_quantity": 10,
+      "expected": {
+        "broker_order_id": "QA7",
+        "state": "FILLED",
+        "fills": [
+          { "execution_id": "A", "quantity": 5 },
+          { "execution_id": "B", "quantity": 5 }
+        ]
+      },
+      "observed": {
+        "broker_order_id": "QA7",
+        "state": "FILLED",
+        "fills": [
+          { "execution_id": "B", "quantity": 5 },
+          { "execution_id": "A", "quantity": 5 }
+        ]
+      },
+      "resubmitted": false
+    }
+  ]
+}</pre>
+          <h3>Tester report</h3>
+          <a hidden download="reconnect-report.json" href="#reconnect-report">Download report JSON</a>
+          <pre id="reconnect-report">{
+  "schema": 1,
+  "result": "REVIEW",
+  "passed": 1,
+  "review": 1,
+  "cases": [
+    {
+      "case_id": "reconnect",
+      "result": "REVIEW",
+      "ordered_quantity": 10,
+      "expected_fill_quantity": 10,
+      "observed_fill_quantity": 10,
+      "findings": [
+        "observed records execution A 2 times",
+        "execution A quantities or record counts differ",
+        "observed snapshot is missing execution B"
+      ]
+    },
+    {
+      "case_id": "corrected",
+      "result": "PASS",
+      "ordered_quantity": 10,
+      "expected_fill_quantity": 10,
+      "observed_fill_quantity": 10,
+      "findings": []
+    }
+  ]
+}</pre>
+        </div>
+      </details>
+      <a href="#review-scope">See the $249 offline tester and team license</a>
+    </aside>
     <aside aria-labelledby="review-scope">
-      <h2 id="review-scope">Review one broker integration</h2>
+      <h2 id="review-scope">Choose a broker integration review</h2>
+      <h3>Run a check in your own test suite</h3>
+      <p>Use two snapshots of the same order at the same cutoff, stable execution IDs and positive whole quantities in a common unit. Your team verifies the source records and decides whether to release.</p>
+      <p><a href="https://order-reliability-sprint-shop.fourthwall.com/products/broker-order-recovery-tester?utm_source=github&amp;utm_medium=walkthrough&amp;utm_campaign=broker-order-recovery-tester">Buy the Broker Order Recovery Tester for $249</a>.
+      The one-team offline download compares paired order records and gives CI a pass or review result. Requires Python 3.10 or later.
+      See the <a href="https://github.com/robbzzilla/order-reliability-sprint/blob/main/README.md#broker-order-recovery-tester">tester guide and fictional results</a>.</p>
+      <p>Need an invoice? <a href="mailto:orderreliabilitysprint@gmail.com?subject=Broker%20Order%20Recovery%20Tester%20order&amp;body=Hi%20Robert%2C%0D%0A%0D%0AI%20would%20like%20to%20request%20the%20%24249%20Broker%20Order%20Recovery%20Tester%20for%20one%20team.%0D%0A%0D%0APurchasing%20organization%3A%0D%0AInvoice%20contact%20or%20purchasing%20process%3A%0D%0AApproved%20private%20ZIP%20delivery%20email%3A%0D%0AUse%20case%20at%20a%20high%20level%20%28optional%29%3A">Request the tester by email</a> or <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=orderreliabilitysprint%40gmail.com&amp;su=Broker%20Order%20Recovery%20Tester%20order&amp;body=Hi%20Robert%2C%0D%0A%0D%0AI%20would%20like%20to%20request%20the%20%24249%20Broker%20Order%20Recovery%20Tester%20for%20one%20team.%0D%0A%0D%0APurchasing%20organization%3A%0D%0AInvoice%20contact%20or%20purchasing%20process%3A%0D%0AApproved%20private%20ZIP%20delivery%20email%3A%0D%0AUse%20case%20at%20a%20high%20level%20%28optional%29%3A">open the order inquiry in Gmail</a>.</p>
+      <h3>Plan a rehearsal with your team</h3>
+      <p>The <a href="https://github.com/robbzzilla/order-reliability-sprint#broker-adapter-rehearsal-kit">$99 Broker Adapter Rehearsal Kit</a> includes fictional cases, a blank evidence log and a release decision template. <a href="https://order-reliability-sprint-shop.fourthwall.com/products/broker-adapter-rehearsal-kit?utm_source=github_pages&amp;utm_medium=walkthrough&amp;utm_campaign=broker-adapter-rehearsal-kit">Buy the kit on Fourthwall</a>.</p>
+      <h3>Commission a written engineering review</h3>
       <p>The $2,500 introductory sprint covers one adapter and takes ten business
       days from written scope approval and receipt of agreed evidence. Your team
       can supply sandbox results or redacted broker and application exports.</p>
-      <p><a href="mailto:orderreliabilitysprint@gmail.com?subject=Broker%20order%20reliability%20pilot&amp;body=Hi%20Robert%2C%0D%0A%0D%0AI'd%20like%20a%20written%20scope%20for%20the%20one-adapter%20Order%20Reliability%20Sprint.%0D%0A%0D%0AOrganization%20and%20role%3A%0D%0ABroker%20or%20adapter%3A%0D%0AOrder%20behavior%20to%20verify%3A%0D%0ASandbox%20or%20redacted%20evidence%20available%20(brief%20description)%3A%0D%0ATarget%20date%20and%20time%20zone%3A%0D%0AScope%20and%20payment%20approver%3A">Ask for a written scope</a></p>
+      <p><a href="mailto:orderreliabilitysprint@gmail.com?subject=Broker%20order%20reliability%20pilot&amp;body=Hi%20Robert%2C%0D%0A%0D%0AI'd%20like%20a%20written%20scope%20for%20the%20one-adapter%20Order%20Reliability%20Sprint.%0D%0A%0D%0AOrganization%20and%20role%3A%0D%0ABroker%20or%20adapter%3A%0D%0AOrder%20behavior%20to%20verify%3A%0D%0ASandbox%20or%20redacted%20evidence%20available%20(brief%20description)%3A%0D%0ATarget%20date%20and%20time%20zone%3A%0D%0AScope%20and%20payment%20approver%3A">Ask for a written scope</a> · <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=orderreliabilitysprint%40gmail.com&amp;su=Broker%20order%20reliability%20pilot&amp;body=Hi%20Robert%2C%0D%0A%0D%0AI%27d%20like%20a%20written%20scope%20for%20the%20one-adapter%20Order%20Reliability%20Sprint.%0D%0A%0D%0AOrganization%20and%20role%3A%0D%0ABroker%20or%20adapter%3A%0D%0AOrder%20behavior%20to%20verify%3A%0D%0ASandbox%20or%20redacted%20evidence%20available%20%28brief%20description%29%3A%0D%0ATarget%20date%20and%20time%20zone%3A%0D%0AScope%20and%20payment%20approver%3A">Request scope in Gmail</a></p>
       <p>Keep credentials, raw traces and customer data out of the first message.</p>
       <details>
         <summary>Copy the intake for webmail</summary>
@@ -291,16 +407,29 @@ Scope and payment approver:</textarea>
         </div>
       </details>
     </aside>
+    <p>For a subscription evaluation, component license or asset purchase, see the <a href="https://github.com/robbzzilla/order-reliability-sprint/blob/main/PLATFORM-TECHNOLOGY.md">trading platform evaluation brief</a>.</p>
+      <p><a href="mailto:orderreliabilitysprint@gmail.com?subject=Trading%20platform%20evaluation&amp;body=Hi%20Robert%2C%0D%0A%0D%0AI&#39;d%20like%20to%20discuss%20an%20evaluation%20of%20one%20trading-platform%20workflow.%0D%0A%0D%0ACommercial%20path%20%28subscription%20evaluation%2C%20component%20license%2C%20or%20asset%20purchase%29%3A%0D%0ADeliverable%2C%20required%20rights%20and%20approver%20role%20%28license%20or%20purchase%29%3A%0D%0ABroker%20or%20adapter%3A%0D%0AWorkflow%20to%20evaluate%3A%0D%0AEngineering%20owner%20and%20target%20date%3A%0D%0AEvidence%20available%20for%20evaluation%20%28field%20names%20only%29%3A%0D%0AWho%20would%20commission%20and%20accept%20the%20evaluation%20%28roles%2C%20if%20known%29%3A%0D%0AEvaluation%20budget%2C%20if%20known%3A">Request a written platform evaluation</a> or <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=orderreliabilitysprint%40gmail.com&amp;su=Trading%20platform%20evaluation&amp;body=Hi%20Robert%2C%0D%0A%0D%0AI%27d%20like%20to%20discuss%20an%20evaluation%20of%20one%20trading-platform%20workflow.%0D%0A%0D%0ACommercial%20path%20%28subscription%20evaluation%2C%20component%20license%2C%20or%20asset%20purchase%29%3A%0D%0ADeliverable%2C%20required%20rights%20and%20approver%20role%20%28license%20or%20purchase%29%3A%0D%0ABroker%20or%20adapter%3A%0D%0AWorkflow%20to%20evaluate%3A%0D%0AEngineering%20owner%20and%20target%20date%3A%0D%0AEvidence%20available%20for%20evaluation%20%28field%20names%20only%29%3A%0D%0AWho%20would%20commission%20and%20accept%20the%20evaluation%20%28roles%2C%20if%20known%29%3A%0D%0AEvaluation%20budget%2C%20if%20known%3A">send an evaluation inquiry in Gmail</a>.</p>
+    <p>For one Node.js service, see the <a href="https://github.com/robbzzilla/order-reliability-sprint#fixed-price-development">$250 TypeScript startup validation scope</a>.</p>
+    <nav aria-label="Other tools">
+      <p><a href="https://robbzzilla.github.io/order-reliability-sprint/trading-journal-import.html">Preview the $299 Trade Import Verifier</a> with a fictional broker and journal CSV comparison.</p>
+      <p><a href="https://robbzzilla.github.io/order-reliability-sprint/shopify-csv-preflight.html">Compare Shopify product CSV exports</a></p>
+      <p><a href="https://robbzzilla.github.io/order-reliability-sprint/field-service-worklist.html">Preview the field-service estimate worklist</a></p>
+    </nav>
   </main>
   <script>
     const comparison = document.getElementById("fill-comparison");
     const brokerShares = document.getElementById("broker-shares");
     const applicationShares = document.getElementById("application-shares");
     const fillResult = document.getElementById("fill-result");
+    const fillEvidence = document.getElementById("fill-evidence");
 
-    comparison.addEventListener("input", () => { fillResult.textContent = ""; });
+    comparison.addEventListener("input", () => {
+      fillResult.textContent = "";
+      fillEvidence.hidden = true;
+    });
     comparison.addEventListener("submit", (event) => {
       event.preventDefault();
+      fillEvidence.hidden = true;
 
       const broker = brokerShares.valueAsNumber;
       const application = applicationShares.valueAsNumber;
@@ -310,6 +439,11 @@ Scope and payment approver:</textarea>
       }
 
       const difference = application - broker;
+      const csv = "scenario,broker_shares,application_shares,application_minus_broker_shares\r\n"
+        + ["fictional_same_cutoff", broker, application, difference].join(",") + "\r\n";
+      fillEvidence.href = "data:text/csv;charset=utf-8," + encodeURIComponent(csv);
+      fillEvidence.hidden = false;
+
       if (difference === 0) {
         fillResult.textContent = "The totals match. Verify execution IDs and order status separately.";
         return;
@@ -321,6 +455,12 @@ Scope and payment approver:</textarea>
     });
 
     comparison.hidden = false;
+
+    for (const link of document.querySelectorAll("#execution-check a[download]")) {
+      const sample = document.querySelector(link.hash).textContent;
+      link.href = "data:application/json;charset=utf-8," + encodeURIComponent(sample);
+      link.hidden = false;
+    }
   </script>
 </body>
 </html>
