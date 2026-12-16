@@ -32,22 +32,27 @@ expected results, evidence gaps and written retest steps.
 
 For a version-specific rehearsal, see the [IBKR overnight routing example](BROKER-REVIEW-EXAMPLE.md#ibkr-overnight-routing-transition).
 
-[Open the interactive order recovery walkthrough](https://robbzzilla.github.io/order-reliability-sprint/).
-It shows how the same four cases look when records match, when fills are
-missing or repeated, and when a retry is flagged.
-[Download the HTML for offline use](order-recovery-walkthrough.html).
+[Open the order recovery walkthrough](https://robbzzilla.github.io/order-reliability-sprint/) and choose
+**Save this free walkthrough for offline use**. The [standalone HTML](order-recovery-walkthrough.html)
+includes the same fictional examples and two downloadable JSON files
+for the ten-share test.
+
+The **mixed sample** corresponds to the tester’s `example.json`.
+Three cases need review and one matches.
 
 | Scenario | Broker filled shares | Application filled shares | Finding |
 | --- | ---: | ---: | --- |
 | Duplicate delivery | 10 | 20 | Review. The application counted execution F101 twice. |
 | Fill missed on reconnect | 10 | 4 | Review. Execution F202 accounts for the missing six shares. |
 | Partial fill during cancellation | 3 | 3 | Matched. Both records show three shares filled and the balance canceled. |
-| Submission timed out | 0 | 0 | Matched. The client order ID resolved to an open broker order. |
+| Submission timed out | Unknown | Unknown | Review. Both snapshots and the resubmission history are missing. |
 
-These are fictional orders. Each finding in the pilot cites the records
-that support it or identifies the evidence still needed. In the timeout
-case, a missing or ambiguous broker match leaves the result unverified,
-even when the application reports zero fills.
+**Unknown and zero mean different things.** In the clean walkthrough,
+the original client order ID resolves to an open order, both records
+show zero fills and the retry history rules out a second submission.
+In the [written example](BROKER-REVIEW-EXAMPLE.md), the open order is
+verified but the retry history is still missing. A reviewer can confirm
+the order match while leaving the retry question open.
 
 A separate synthetic check used broker fills of four and six shares.
 The application recorded five shares for each fill. Both totals were
