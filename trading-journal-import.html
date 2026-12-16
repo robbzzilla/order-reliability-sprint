@@ -44,6 +44,11 @@
     .buy { display: inline-block; padding: .6rem 1rem; border-radius: .4rem; background: #174e45; color: white; font-weight: 650; text-decoration: none; }
     .buy:hover { background: #103e37; }
     #license { scroll-margin-top: 1rem; }
+    .fit-grid { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+    .fit-grid label { font-weight: 650; }
+    .fit-grid select { display: block; width: 100%; min-width: 0; margin-top: .35rem; padding: .55rem .3rem; border: 1px solid #658781; border-radius: .4rem; color: inherit; background: white; font: 400 1rem system-ui, sans-serif; }
+    #fit-result { margin: .9rem 0 0; border-left: .25rem solid #20695d; padding-left: .8rem; }
+    #fit-result.hold { border-color: #a65000; color: #743700; }
     .schema { display: block; margin: .15rem 0 .6rem; white-space: pre-wrap; overflow-wrap: anywhere; user-select: all; }
     @media (max-width: 38rem) {
       .choices button { flex: 1 0 100%; }
@@ -108,6 +113,37 @@
     <footer>
       <h2 id="license">Will it work with your CSVs?</h2>
       <p>Use one row per execution and the same account and fill IDs in both exports. If your journal groups several fills into one trade, ask about fit before buying.</p>
+      <section id="fit" class="report" aria-label="CSV fit check" hidden>
+        <p style="margin-top:0">No files needed. For precision, count the digits after the seconds in your most precise timestamp, including the cutoff.</p>
+        <div class="fit-grid">
+          <label>Rows in both files
+            <select id="fit-rows">
+              <option value="">Choose row type</option>
+              <option value="ok">One row per fill</option>
+              <option value="grouped">Grouped orders or trades</option>
+              <option value="unknown">Unsure</option>
+            </select>
+          </label>
+          <label>Account and fill IDs
+            <select id="fit-keys">
+              <option value="">Choose ID coverage</option>
+              <option value="ok">Same IDs in both files</option>
+              <option value="missing">Missing or different IDs</option>
+              <option value="unknown">Unsure</option>
+            </select>
+          </label>
+          <label>Times and cutoff
+            <select id="fit-time">
+              <option value="">Choose precision</option>
+              <option value="ok">0–6 fractional digits</option>
+              <option value="precise">7+ fractional digits</option>
+              <option value="unknown">Unsure</option>
+            </select>
+          </label>
+        </div>
+        <p id="fit-result" role="status" aria-atomic="true">Choose all three answers for a preliminary fit check.</p>
+        <a id="fit-contact" href="#fit-help" hidden>Ask about your export format</a>
+      </section>
       <p>Map each UTF-8 file to exactly these five columns, in any order. Select a header and copy it as a template.</p>
       <strong>Broker export</strong>
       <code class="schema">account,<wbr>fill_id,<wbr>executed_at,<wbr>quantity,<wbr>fee_cents</code>
@@ -116,11 +152,12 @@
       <p>Use redacted account and fill IDs of 1 to 80 characters. Start with a letter (A–Z or a–z) or digit. After that, periods, underscores, colons and hyphens are also allowed. Match capitalization exactly.</p>
       <p>Use positive whole quantities without leading zeros and integer USD cents. A blank fee means unknown. A recorded zero means $0.00. Include a UTC offset on each execution time and on the cutoff. Use a <span style="white-space:nowrap">YYYY-MM-DD</span> journal date.</p>
       <p><strong>Check timestamp precision before buying.</strong> The original Trade Import Verifier.zip can drop digits beyond six decimal places or reject the timestamp. This can put a fill on the wrong side of the cutoff. If your timestamps have seven or more fractional digits, keep them intact and ask for the exact-cutoff version before ordering.</p>
+      <p>On Python 3.10, use whole seconds or exactly three or six fractional digits. For shorter fractions, append zeros on the right to reach six digits. For example, <code>18:30:00.12Z</code> becomes <code>18:30:00.120000Z</code>. Never round or trim a longer fraction to fit.</p>
       <p>Compare one window at a fixed UTC offset with dates changing at midnight. Split the window if the offset changes. Exchange-session dates require a separate mapping.</p>
       <h2>Offline team license</h2>
       <p>Run the full Python app locally with Python 3.10 or later. It returns a JSON report and an exit code for automated checks. The $299 one-time license covers internal use by one team.</p>
-      <p><a href="https://order-reliability-sprint-shop.fourthwall.com/products/trade-import-verifier?utm_source=github&amp;utm_medium=demo&amp;utm_campaign=trade-import-verifier" class="buy">Buy on Fourthwall for $299</a></p>
-      <p>For a fit check, send the export names only. Keep account details and trade records private.</p>
+      <p id="fit-checkout"><a href="https://order-reliability-sprint-shop.fourthwall.com/products/trade-import-verifier?utm_source=github&amp;utm_medium=demo&amp;utm_campaign=trade-import-verifier" class="buy">Buy on Fourthwall for $299</a></p>
+      <p id="fit-help">For a written fit check, send the export names only. If your journal combines fills, you can also ask about testing the importer with fictional records. Keep account details and trade records private.</p>
       <ul>
         <li><a href="mailto:orderreliabilitysprint@gmail.com?subject=Trade%20Import%20Verifier%20team%20license&amp;body=Request%20%28fit%20check%20or%20written%20invoice%29%3A%20%0D%0ABroker%20export%20name%20%28for%20a%20fit%20check%29%3A%20%0D%0AJournal%20export%20name%20%28for%20a%20fit%20check%29%3A%20">Ask about a team license by email</a></li>
         <li><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=orderreliabilitysprint%40gmail.com&amp;su=Trade%20Import%20Verifier%20team%20license&amp;body=Request%20%28fit%20check%20or%20written%20invoice%29%3A%20%0D%0ABroker%20export%20name%20%28for%20a%20fit%20check%29%3A%20%0D%0AJournal%20export%20name%20%28for%20a%20fit%20check%29%3A%20">Open the same inquiry in Gmail</a></li>
@@ -234,6 +271,31 @@
       document.getElementById(name).addEventListener('click', () => show(name));
     }
     show('mixed');
+
+    const fit = document.getElementById('fit');
+    const result = document.getElementById('fit-result');
+    const instructions = result.textContent;
+    function updateFit() {
+      const rows = document.getElementById('fit-rows').value;
+      const keys = document.getElementById('fit-keys').value;
+      const time = document.getElementById('fit-time').value;
+      const limits = [];
+      if (rows === 'grouped') limits.push('A combined trade can hide a repeated or missing fill. Look for an execution-level export.');
+      if (keys === 'missing') limits.push('Map both files to the same account and fill IDs. An order ID can cover several fills.');
+      if (time === 'precise') limits.push('Keep all digits and ask for the exact-cutoff version. The original ZIP can miss a late fill.');
+      if ([rows, keys, time].includes('unknown')) limits.push('Confirm the export details before ordering.');
+      const hold = limits.length > 0;
+      result.classList.toggle('hold', hold);
+      result.textContent = hold ? 'Wait before buying. ' + limits.join(' ')
+        : rows && keys && time ? 'These three details fit. Check the column formats, date rules and Python version below before ordering.'
+        : instructions;
+      document.getElementById('fit-contact').hidden = !hold;
+      document.getElementById('fit-checkout').hidden = hold;
+    }
+    fit.addEventListener('change', updateFit);
+    window.addEventListener('pageshow', updateFit);
+    updateFit();
+    fit.hidden = false;
   </script>
 </body>
 </html>
