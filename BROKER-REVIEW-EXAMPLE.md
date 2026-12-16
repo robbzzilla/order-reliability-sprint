@@ -9,7 +9,8 @@ period begins after written approval and receipt of the complete agreed
 inputs. The buyer runs credentialed sandbox checks and owns certification
 and go-live. [Request a written scope](README.md#request-a-written-scope).
 
-For your own adapter review, see the [$99 Broker Adapter Rehearsal Kit](README.md#broker-adapter-rehearsal-kit).
+For a team-led review, see the [$99 Broker Adapter Rehearsal Kit](README.md#broker-adapter-rehearsal-kit).
+For a runnable example, [compare two orders after a batch timeout](#two-orders-after-a-batch-timeout).
 
 | Case | Expected result | Evidence in the example | Finding |
 | --- | --- | --- | --- |
@@ -34,6 +35,73 @@ unverified. Check the original ID and the broker order state.
   redacted send journal. Check the number of submissions separately
   from order matching.
 
+## Two orders after a batch timeout
+
+**A single timeout can leave two orders in different states.** In its
+[December 11 incident report](https://24xnationalexchange.statuspage.io/incidents/xz15bypvmwwn),
+24X reported that on-book trading remained available while it disabled
+routing to other venues. On December 14 the exchange reported that routing
+had resumed. Those notices describe service availability. Only matched
+order records can establish what happened to a specific request.
+
+In this fictional sandbox replay, a batch of two orders times out.
+The reviewer checks each client reference separately. Each row pairs
+the broker and application records at the same cutoff.
+
+| Check | Evidence available | Written finding |
+| --- | --- | --- |
+| First check, A | Both records show A17 open with zero fills. The send log shows one submission. | **Pass.** The application recovered the open order. |
+| First check, B | Neither record is available and the send log has a gap. | **Review.** The outcome and any retry are unverified. Ask for the order records and a complete send log. |
+| Later check, B | Both records now show B18 rejected with zero fills. The complete log shows one submission. | **Pass.** The application agrees with the rejection. Keep the earlier gap in the report. |
+
+<details>
+<summary>Reproduce the three checks with fictional JSON</summary>
+
+Save the block as `batch.json` beside the offline checker. Run
+`python check_recovery.py batch.json`. The report shows two passes and
+one review, with exit code 1. The second case has three findings
+covering the missing broker snapshot, missing application snapshot
+and missing resubmission evidence.
+
+```json
+{
+  "schema": 1,
+  "cases": [
+    {
+      "case_id": "first-A",
+      "ordered_quantity": 5,
+      "expected": {"broker_order_id":"A17","state":"OPEN","fills":[]},
+      "observed": {"broker_order_id":"A17","state":"OPEN","fills":[]},
+      "resubmitted": false
+    },
+    {
+      "case_id": "first-B",
+      "ordered_quantity": 5,
+      "expected": null,
+      "observed": null,
+      "resubmitted": null
+    },
+    {
+      "case_id": "later-B",
+      "ordered_quantity": 5,
+      "expected": {"broker_order_id":"B18","state":"REJECTED","fills":[]},
+      "observed": {"broker_order_id":"B18","state":"REJECTED","fills":[]},
+      "resubmitted": false
+    }
+  ]
+}
+```
+
+For a second check, change only the last `resubmitted` value to
+`true`. The last case now also requires review, even though the two
+snapshots still agree.
+
+</details>
+
+The team verifies the client references, cutoffs and log coverage before
+running the comparison. The tester reads the prepared file offline.
+[See the $249 one-team tester and input requirements](README.md#broker-order-recovery-tester).
+
 ## Optional launch rehearsal for a new routing connection
 
 For a member moving to a new routing connection, agree the build,
@@ -48,11 +116,11 @@ time-in-force, and a matched readback across the transition.
 | A readback shows the same client order ID on a different connection. The agreed records lack a mapping that relates the two. | The original order is still unverified. Confirm the mapping before reconciling quantities or status. |
 | The adapter passes a market order to the test connection, which rejects it. The agreed test rule requires the adapter to block that order type before transmission. | The downstream rejection is verified. The expected adapter control failed in this case. |
 
-These evidence checks are relevant to the planned 24X Switch, which calls
-for a separate member connection and excludes market orders. The
-exchange lists January 8, 2027 as a target subject to approval and readiness.
-Confirm current rules and the member's own test scope before applying
-the example. [24X implementation FAQ](https://equities.24exchange.com/overnight-trading-faqs).
+24X [announced the start of 23/5 exchange trading on December 6, 2026](https://www.prnewswire.com/news-releases/24x-national-exchange-launches-235-trading-delivering-on-its-vision-for-around-the-clock-us-equities-302958666.html).
+The [24/7 Switch](https://equities.24exchange.com/overnight-trading-faqs)
+requires a separate member connection and excludes market orders.
+January 8, 2027 is a production target subject to SEC approval and
+operational readiness. Confirm the member's own configuration and test scope.
 
 ## Pegged-order evidence for the 24X Overnight Session
 
@@ -60,26 +128,8 @@ the example. [24X implementation FAQ](https://equities.24exchange.com/overnight-
 describes the Overnight Session name and permits Pegged Orders with
 limit prices during that session. Under the filing, Pegged Orders
 without a limit price are restricted to Core. The notice made this rule
-change operative upon filing. The exchange lists December 6, 2026 as
-its overnight launch target and December 4 as a scheduled industry test.
-Confirm the member's configuration and release status.
-[24X overnight FAQ](https://equities.24exchange.com/overnight-trading-faqs).
-
-### Overnight price-band evidence
-
-The December 4 SEC notice makes the filing operative on filing. It
-describes how passive orders can appear on the 24X book outside the
-applicable overnight price band and remain ineligible for execution.
-The published December 6 launch date is a target. Confirm the member's
-session, configuration and approved sandbox evidence for the review.
-[SEC release 34-107059, pages 4 and 7](https://www.sec.gov/files/rules/sro/24x/2026/34-107059.pdf#page=5).
-
-| Fictional member-side evidence | Written finding |
-| --- | --- |
-| A passive limit buy at $89 appears on the 24X book with a documented overnight band of $90–$110. | The display record supports visibility. The price is outside the applicable execution band. |
-| A later band update records $88–$110 for the same symbol, with the order still resting at $89. | The order price is within the updated band. A matched execution record would be needed to record a fill. |
-| A quote shows $89 and the adapter labels it executable, with no time-aligned band record. | Execution eligibility remains unverified. Request the effective band version and correlated order record. |
-
+change operative upon filing. Check the member's configuration for
+the session under review. [24X overnight FAQ](https://equities.24exchange.com/overnight-trading-faqs).
 
 | Fictional member-side sandbox evidence | Written finding |
 | --- | --- |
@@ -93,6 +143,20 @@ Use client-run sandbox evidence or approved redacted records and preserve
 the identity used to correlate local and venue events. The member runs the
 tests and retains responsibility for certification and go-live.
 
+### Overnight price-band evidence
+
+The December 4 SEC notice makes the filing operative on filing. It
+describes how passive orders can appear on the 24X book outside the
+applicable overnight price band and remain ineligible for execution.
+Confirm the session and configuration in the member's sandbox records.
+[SEC release 34-107059, pages 4 and 7](https://www.sec.gov/files/rules/sro/24x/2026/34-107059.pdf#page=5).
+
+| Fictional member-side evidence | Written finding |
+| --- | --- |
+| A passive limit buy at $89 appears on the 24X book with a documented overnight band of $90–$110. | The display record supports visibility. The price is outside the applicable execution band. |
+| A later band update records $88–$110 for the same symbol, with the order still resting at $89. | The order price is within the updated band. A matched execution record would be needed to record a fill. |
+| A quote shows $89 and the adapter labels it executable, with no time-aligned band record. | Execution eligibility remains unverified. Request the effective band version and correlated order record. |
+
 For a broker API integration, confirm how far the report identifies the
 order route. A matched execution-partner record can support the fill
 without identifying the underlying exchange. In a fictional example,
@@ -104,11 +168,11 @@ changes for the December 6 transition.
 
 ## Closed-order responses in MIAX Sapphire
 
-MIAX Sapphire plans to change the FIX Order Interface response to a
-cancel, cancel/replace or order-status request on a closed order from
-December 9 through December 14, 2026. The new response can report an
-unknown order. Check how the adapter records the response and how it
-reconciles any earlier evidence for the same order.
+MIAX Sapphire [scheduled the FIX Order Interface change for December 9–14, 2026](https://www.miaxglobal.com/alert/2026/12/07/miax-sapphire-options-exchange-reminder-roll-out-schedule-and-updated).
+Confirm the deployed version before interpreting a cancel, cancel/replace
+or order-status response for a closed order. The new response can report
+an unknown order. Check how the adapter reconciles that response with
+earlier evidence for the same order.
 [MIAX rollout notice](https://www.miaxglobal.com/alert/2026/11/24/miax-sapphire-options-exchange-roll-out-schedule-and-updated-interface).
 
 | Fictional evidence | Written finding |
