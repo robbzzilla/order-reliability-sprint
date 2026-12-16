@@ -3,7 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Order Recovery Walkthrough | Order Reliability Sprint</title>
+  <title>Broker order recovery tests | Order Reliability Sprint</title>
+  <meta name="description" content="Compare fictional broker fills after a retry, reconnect or cancellation. Try the free examples, run the $249 offline tester or request a written adapter review.">
+  <link rel="canonical" href="https://robbzzilla.github.io/order-reliability-sprint/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Broker order recovery tests | Order Reliability Sprint">
+  <meta property="og:description" content="Compare fictional broker fills after a retry, reconnect or cancellation. Try the free examples, run the $249 offline tester or request a written adapter review.">
+  <meta property="og:url" content="https://robbzzilla.github.io/order-reliability-sprint/">
   <style>
     :root { color-scheme: light; font: 100%/1.55 system-ui, sans-serif;
             color: #17282d; background: #f1f5f4; }
@@ -15,7 +21,8 @@
     h1 { font-size: clamp(1.9rem, 6vw, 3.2rem); line-height: 1.08; letter-spacing: -.035em; }
     h2 { font-size: 1.2rem; }
     h3 { font-size: 1.02rem; margin: 0; }
-    header p { max-width: 68ch; }
+    header p, aside > p { max-width: 72ch; }
+    #review-scope ~ h3 { margin: 1.1rem 0 .4rem; }
     details, aside { background: white; border: 1px solid #cbd9d6; border-radius: .65rem; }
     details { margin: .6rem 0; }
     summary { padding: .85rem 1rem; cursor: pointer; }
@@ -51,16 +58,17 @@
 <body>
   <main>
     <header>
-      <h1>Order recovery walkthrough</h1>
-      <p>Compare fictional broker executions with what the application recorded.
-      A matched case has agreeing records and the fixture records no resubmission.</p>
-      <p><a href="#execution-check">See why matching totals can hide a missing fill</a> · <a href="#review-scope">See the tester and review pricing</a></p>
+      <h1>Broker order recovery walkthrough</h1>
+      <p>Can your application lose a fill and still show the right total? Compare the
+      broker’s executions with the records saved after reconnecting. All examples are fictional.</p>
+      <p><a href="#execution-check">Try the ten-share test</a> · <a href="#review-scope">Compare the tester and the written review</a></p>
+      <p><a href="https://robbzzilla.github.io/order-reliability-sprint/" download="order-recovery-walkthrough.html">Save this free walkthrough for offline use</a></p>
     </header>
     <h2>Choose a scenario set</h2>
 
     <details name="profile" id="sample" open>
       <summary><strong>Mixed sample</strong><span>3 of 4 flagged</span></summary>
-      <p class="description">The shipped mixed fixture flags three cases for review and matches one.</p>
+      <p class="description">The tester’s <code>example.json</code> flags three cases. Only the cancellation case matches.</p>
       <p><a href="#review-scope">See the $2,500 written review for one adapter</a> if you have an order-state problem to verify.</p>
       <div class="cases">
       <article>
@@ -128,7 +136,7 @@
     </details>
     <details name="profile" id="clean" >
       <summary><strong>Clean comparison</strong><span>0 of 4 flagged</span></summary>
-      <p class="description">All four records match in this fixture.</p>
+      <p class="description">These four walkthrough cases have matching records and no resubmission. The tester’s separate <code>clean-example.json</code> contains two passing cases.</p>
       <div class="cases">
       <article>
         <div class="case-title">
@@ -193,7 +201,7 @@
     </details>
     <details name="profile" id="regressions" >
       <summary><strong>Injected regressions</strong><span>4 of 4 flagged</span></summary>
-      <p class="description">All four fixtures contain one issue to review.</p>
+      <p class="description">Each of these four walkthrough cases shows a different failure.</p>
       <div class="cases">
       <article>
         <div class="case-title">
@@ -365,13 +373,16 @@
       <a href="#review-scope">See the $249 offline tester and team license</a>
     </aside>
     <aside aria-labelledby="review-scope">
-      <h2 id="review-scope">Review one broker integration</h2>
-      <p><a href="trading-journal-import.html">Preview the $299 Trade Import Verifier</a> with a fictional broker and journal CSV comparison.</p>
+      <h2 id="review-scope">Choose a broker integration review</h2>
+      <h3>Run a check in your own test suite</h3>
+      <p>Use two snapshots of the same order at the same cutoff, stable execution IDs and positive whole quantities in a common unit. Your team verifies the source records and decides whether to release.</p>
       <p><a href="https://order-reliability-sprint-shop.fourthwall.com/products/broker-order-recovery-tester?utm_source=github&amp;utm_medium=walkthrough&amp;utm_campaign=broker-order-recovery-tester">Buy the Broker Order Recovery Tester for $249</a>.
       The one-team offline download compares paired order records and gives CI a pass or review result. Requires Python 3.10 or later.
       See the <a href="https://github.com/robbzzilla/order-reliability-sprint/blob/main/README.md#broker-order-recovery-tester">tester guide and fictional results</a>.</p>
       <p>Need an invoice? <a href="mailto:orderreliabilitysprint@gmail.com?subject=Broker%20Order%20Recovery%20Tester%20order&amp;body=Hi%20Robert%2C%0D%0A%0D%0AI%20would%20like%20to%20request%20the%20%24249%20Broker%20Order%20Recovery%20Tester%20for%20one%20team.%0D%0A%0D%0APurchasing%20organization%3A%0D%0AInvoice%20contact%20or%20purchasing%20process%3A%0D%0AApproved%20private%20ZIP%20delivery%20email%3A%0D%0AUse%20case%20at%20a%20high%20level%20%28optional%29%3A">Request the tester by email</a> or <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=orderreliabilitysprint%40gmail.com&amp;su=Broker%20Order%20Recovery%20Tester%20order&amp;body=Hi%20Robert%2C%0D%0A%0D%0AI%20would%20like%20to%20request%20the%20%24249%20Broker%20Order%20Recovery%20Tester%20for%20one%20team.%0D%0A%0D%0APurchasing%20organization%3A%0D%0AInvoice%20contact%20or%20purchasing%20process%3A%0D%0AApproved%20private%20ZIP%20delivery%20email%3A%0D%0AUse%20case%20at%20a%20high%20level%20%28optional%29%3A">open the order inquiry in Gmail</a>.</p>
-      <p>For a review your team runs, the <a href="https://github.com/robbzzilla/order-reliability-sprint#broker-adapter-rehearsal-kit">$99 Broker Adapter Rehearsal Kit</a> includes fictional cases, a blank evidence log and a release decision template. <a href="https://order-reliability-sprint-shop.fourthwall.com/products/broker-adapter-rehearsal-kit?utm_source=github_pages&amp;utm_medium=walkthrough&amp;utm_campaign=broker-adapter-rehearsal-kit">Buy the kit on Fourthwall</a>.</p>
+      <h3>Plan a rehearsal with your team</h3>
+      <p>The <a href="https://github.com/robbzzilla/order-reliability-sprint#broker-adapter-rehearsal-kit">$99 Broker Adapter Rehearsal Kit</a> includes fictional cases, a blank evidence log and a release decision template. <a href="https://order-reliability-sprint-shop.fourthwall.com/products/broker-adapter-rehearsal-kit?utm_source=github_pages&amp;utm_medium=walkthrough&amp;utm_campaign=broker-adapter-rehearsal-kit">Buy the kit on Fourthwall</a>.</p>
+      <h3>Commission a written engineering review</h3>
       <p>The $2,500 introductory sprint covers one adapter and takes ten business
       days from written scope approval and receipt of agreed evidence. Your team
       can supply sandbox results or redacted broker and application exports.</p>
@@ -400,8 +411,9 @@ Scope and payment approver:</textarea>
       <p><a href="mailto:orderreliabilitysprint@gmail.com?subject=Trading%20platform%20evaluation&amp;body=Hi%20Robert%2C%0D%0A%0D%0AI&#39;d%20like%20to%20discuss%20an%20evaluation%20of%20one%20trading-platform%20workflow.%0D%0A%0D%0ACommercial%20path%20%28subscription%20evaluation%2C%20component%20license%2C%20or%20asset%20purchase%29%3A%0D%0ADeliverable%2C%20required%20rights%20and%20approver%20role%20%28license%20or%20purchase%29%3A%0D%0ABroker%20or%20adapter%3A%0D%0AWorkflow%20to%20evaluate%3A%0D%0AEngineering%20owner%20and%20target%20date%3A%0D%0AEvidence%20available%20for%20evaluation%20%28field%20names%20only%29%3A%0D%0AWho%20would%20commission%20and%20accept%20the%20evaluation%20%28roles%2C%20if%20known%29%3A%0D%0AEvaluation%20budget%2C%20if%20known%3A">Request a written platform evaluation</a> or <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=orderreliabilitysprint%40gmail.com&amp;su=Trading%20platform%20evaluation&amp;body=Hi%20Robert%2C%0D%0A%0D%0AI%27d%20like%20to%20discuss%20an%20evaluation%20of%20one%20trading-platform%20workflow.%0D%0A%0D%0ACommercial%20path%20%28subscription%20evaluation%2C%20component%20license%2C%20or%20asset%20purchase%29%3A%0D%0ADeliverable%2C%20required%20rights%20and%20approver%20role%20%28license%20or%20purchase%29%3A%0D%0ABroker%20or%20adapter%3A%0D%0AWorkflow%20to%20evaluate%3A%0D%0AEngineering%20owner%20and%20target%20date%3A%0D%0AEvidence%20available%20for%20evaluation%20%28field%20names%20only%29%3A%0D%0AWho%20would%20commission%20and%20accept%20the%20evaluation%20%28roles%2C%20if%20known%29%3A%0D%0AEvaluation%20budget%2C%20if%20known%3A">send an evaluation inquiry in Gmail</a>.</p>
     <p>For one Node.js service, see the <a href="https://github.com/robbzzilla/order-reliability-sprint#fixed-price-development">$250 TypeScript startup validation scope</a>.</p>
     <nav aria-label="Other tools">
-      <p><a href="shopify-csv-preflight.html">Compare Shopify product CSV exports</a></p>
-      <p><a href="field-service-worklist.html">Preview the field-service estimate worklist</a></p>
+      <p><a href="https://robbzzilla.github.io/order-reliability-sprint/trading-journal-import.html">Preview the $299 Trade Import Verifier</a> with a fictional broker and journal CSV comparison.</p>
+      <p><a href="https://robbzzilla.github.io/order-reliability-sprint/shopify-csv-preflight.html">Compare Shopify product CSV exports</a></p>
+      <p><a href="https://robbzzilla.github.io/order-reliability-sprint/field-service-worklist.html">Preview the field-service estimate worklist</a></p>
     </nav>
   </main>
   <script>
