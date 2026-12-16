@@ -41,6 +41,33 @@
     section { margin-top: 1.3rem; }
     .order { background: #fff; border: 1px solid #cbd9d6; border-radius: .75rem; padding: clamp(.9rem, 4vw, 1.5rem); overflow-wrap: anywhere; }
     .request { display: inline-block; background: #174e45; color: #fff; padding: .55rem .85rem; border-radius: .4rem; font-weight: 650; }
+    .jump { font-weight: 650; text-underline-offset: .2em; }
+    .example { margin-top: 1.5rem; }
+    .example h2 { font-size: clamp(1.35rem, 4vw, 1.65rem); line-height: 1.18; letter-spacing: -.025em; }
+    .example fieldset { border: 0; margin: 1.15rem 0 0; min-width: 0; padding: 0; }
+    .example legend { padding: 0; font-weight: 650; margin-bottom: .45rem; }
+    .example input { position: absolute; inline-size: 1px; block-size: 1px; opacity: 0; }
+    .example label { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; margin: 0 .1rem .35rem 0; padding: .45rem .85rem; background: white; border: 1px solid #9bafac; border-radius: .55rem; cursor: pointer; font-weight: 600; }
+    .example label:hover { border-color: #174e45; }
+    .example input:focus-visible + label { outline: 3px solid #1c7060; outline-offset: 2px; }
+    .example input:checked + label { background: #174e45; border-color: #174e45; color: white; }
+    .example input:checked + label { text-decoration: underline; text-underline-offset: .2em; }
+    .report { padding: .9rem clamp(.85rem, 4vw, 1.25rem); margin-top: .35rem; background: white; border-radius: .75rem; border: 1px solid #cbd9d6; }
+    .result { display: none; }
+    #blank:checked ~ .report .blank, #omit:checked ~ .report .omit, #keep:checked ~ .report .keep { display: block; }
+    .result strong { display: block; color: #145b50; font-size: 1.1rem; }
+    .blank strong { color: #8e4519; }
+    .report p { margin: .18rem 0 0; }
+    .row { border-top: 1px solid #dbe5e3; margin-top: .75rem; padding-top: .75rem; display: grid; gap: .25rem 1rem; grid-template-columns: 1fr 1fr; }
+    .row span { font-size: .92rem; color: #455e60; }
+    .row b { font-variant-numeric: tabular-nums; }
+    .row p { grid-column: 1 / -1; }
+    .row b i { color: #52716a; font-style: normal; }
+    .example .note { font-size: .9rem; color: #455e60; }
+    #order-title { scroll-margin-top: 2rem; }
+    @media (max-width: 34rem) { .row { grid-template-columns: 1fr; } .example label { display: flex; margin-right: 0; } }
+    @media (forced-colors: active) { .example input:checked + label { border: 3px solid Highlight; } }
+    summary { cursor: pointer; color: #145b50; text-decoration: underline; padding: .5rem 0; }
   </style>
 </head>
 <body>
@@ -49,25 +76,57 @@
       <a href="./">Order Reliability Sprint</a>
       <h1>Shopify Product CSV Preflight</h1>
       <p>Compare your current Shopify Products export with a proposed bulk overwrite. Review blank Vendor fields, changed variant options, and SKU changes before import.</p>
+      <a class="jump" href="#order-title">See the $39 offline download ↓</a>
     </header>
 
-    <section class="order" aria-labelledby="order-title">
-      <h2 id="order-title">$39 one-time download</h2>
-      <p>Get a ZIP with one HTML file that compares your CSVs in a local browser and exports a review CSV. Your catalog files stay on your device.</p>
-      <p><strong>Before you buy:</strong> Both CSVs need <code>URL handle</code> and <code>Title</code>. For SKU comparisons, both files need <code>SKU</code> and the applicable option name and value columns. Use matching option values for each variant you want to compare. Each file supports up to 10 MB and 20,000 data rows. If either file uses the older <code>Handle</code> header, email the header names before buying.</p>
-      <p><a class="request" href="https://order-reliability-sprint-shop.fourthwall.com/products/shopify-product-csv-preflight?utm_source=github&amp;utm_medium=demo&amp;utm_campaign=shopify-csv-preflight">Buy on Fourthwall</a></p>
-      <p><a href="mailto:orderreliabilitysprint@gmail.com?subject=Shopify%20Product%20CSV%20Preflight%20inquiry&amp;body=Hi%20Robert%2C%20I%27d%20like%20to%20request%20the%20%2439%20Shopify%20Product%20CSV%20Preflight%20download.%0A%0ADo%20both%20files%20use%20Shopify%20Products%20CSV%20headers%3F%0AApproximate%20number%20of%20data%20rows%20in%20each%20file%3A%0ADoes%20the%20planned%20import%20use%20overwrite%3F%0A">Request purchase by email</a> or <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=orderreliabilitysprint%40gmail.com&amp;su=Shopify%20Product%20CSV%20Preflight%20inquiry&amp;body=Hi%20Robert%2C%20I%27d%20like%20to%20request%20the%20%2439%20Shopify%20Product%20CSV%20Preflight%20download.%0A%0ADo%20both%20files%20use%20Shopify%20Products%20CSV%20headers%3F%0AApproximate%20number%20of%20data%20rows%20in%20each%20file%3A%0ADoes%20the%20planned%20import%20use%20overwrite%3F%0A">open a prefilled Gmail message</a>.</p>
-      <p>Use <a href="mailto:orderreliabilitysprint@gmail.com?subject=Shopify%20Product%20CSV%20Preflight%20inquiry&amp;body=Hi%20Robert%2C%20I%27d%20like%20to%20request%20the%20%2439%20Shopify%20Product%20CSV%20Preflight%20download.%0A%0ADo%20both%20files%20use%20Shopify%20Products%20CSV%20headers%3F%0AApproximate%20number%20of%20data%20rows%20in%20each%20file%3A%0ADoes%20the%20planned%20import%20use%20overwrite%3F%0A">orderreliabilitysprint@gmail.com</a> and the subject <strong>Shopify Product CSV Preflight inquiry</strong>. Include your approximate row counts and whether your import uses overwrite. Keep CSVs and store credentials out of the first email. We confirm file fit, purchase terms and private delivery in writing.</p>
+    <section class="example" aria-labelledby="example-title">
+      <h2 id="example-title">What if you leave Vendor blank?</h2>
+      <p>In this fictional store, Ridge Supply makes the Trail bottle. Try three ways to prepare the Vendor field for a bulk overwrite.</p>
+      <fieldset>
+        <legend>In the proposed CSV</legend>
+        <input type="radio" name="vendor" id="blank" checked><label for="blank">Leave the cell blank</label>
+        <input type="radio" name="vendor" id="omit"><label for="omit">Omit the column</label>
+        <input type="radio" name="vendor" id="keep"><label for="keep">Keep Ridge Supply</label>
+        <div class="report">
+          <div role="status" aria-atomic="true">
+            <div class="result blank">
+              <strong>3 findings · Vendor can clear</strong>
+              <p>Record 2 includes an empty Vendor cell. Overwriting this handle can erase Ridge Supply. Restore the value if you want to keep it.</p>
+            </div>
+            <div class="result omit">
+              <strong>2 findings · Vendor outside the comparison</strong>
+              <p>With no Vendor column, Shopify keeps the current vendor for matching products. The checker skips that field for the entire file.</p>
+            </div>
+            <div class="result keep">
+              <strong>2 findings · Vendor matches</strong>
+              <p>Record 2 still says Ridge Supply. The checker compared both values and found no change.</p>
+            </div>
+          </div>
+          <div class="row">
+            <span>Trail bottle · Record 2</span>
+            <b>750 mL <i>→</i> 800 mL</b>
+            <p>Changing a size can recreate the variant ID. Check integrations that rely on it.</p>
+          </div>
+          <div class="row">
+            <span>Trail mug · Record 5</span>
+            <b>MUG-01 <i>→</i> MUG-02</b>
+            <p>The same variant has a different SKU. Confirm the change with fulfillment.</p>
+          </div>
+        </div>
+      </fieldset>
+      <p class="note">The two variant changes appear in all three cases. The header counts as record 1. This preview uses fixed examples and reads no files.</p>
+      <p><a download="shopify-product-csv-preflight-sample.csv" href="data:text/csv;charset=utf-8;base64,77u/IlVSTCBoYW5kbGUiLCJQcm9wb3NlZCBDU1YgcmVjb3JkIiwiRmluZGluZyIsIkZpZWxkIiwiQ3VycmVudCIsIlByb3Bvc2VkIiwiUmV2aWV3Ig0KInRyYWlsLWJvdHRsZSIsIjIiLCJWZW5kb3IgY2FuIGNsZWFyIiwiVmVuZG9yIiwiUmlkZ2UgU3VwcGx5IiwiIiwiQW4gZXhwbGljaXRseSBlbXB0eSBWZW5kb3IgY2FuIGNsZWFyIHRoZSBleGlzdGluZyB2YWx1ZSBkdXJpbmcgYW4gb3ZlcndyaXRlLiINCiJ0cmFpbC1ib3R0bGUiLCIyIiwiT3B0aW9uIHZhbHVlcyBkaWZmZXIiLCJWYXJpYW50IG9wdGlvbnMiLCI3NTAgbUwiLCI4MDAgbUwiLCJDaGVjayBvcHRpb24gY29tYmluYXRpb25zIGFuZCB2YXJpYW50IElEcy4gQ2hhbmdpbmcgb3B0aW9uIHZhbHVlcyBjYW4gcmVjcmVhdGUgSURzLiINCiJ0cmFpbC1tdWciLCI1IiwiU0tVIGRpZmZlcnMiLCJTS1UiLCJNVUctMDEiLCJNVUctMDIiLCJSZXZpZXcgdGhlIFNLVSBmb3IgRGVmYXVsdCBUaXRsZSBiZWZvcmUgYXBwbHlpbmcgdGhlIG92ZXJ3cml0ZS4iDQo=">Download the blank-cell report (CSV, 3 findings)</a></p>
     </section>
 
-    <section aria-labelledby="example-title">
-      <h2 id="example-title">What a comparison flags</h2>
-      <ul>
-        <li><strong>Blank Vendor.</strong> For the fictional Trail bottle, a Vendor column with an empty cell can clear the existing value on overwrite. An omitted column is handled separately.</li>
-        <li><strong>Changed option.</strong> Changing the Trail bottle from 750 mL to 800 mL can recreate a variant ID.</li>
-        <li><strong>Changed SKU.</strong> The matched Trail mug variant changes from MUG-01 to MUG-02.</li>
-      </ul>
-      <p><a download="shopify-product-csv-preflight-sample.csv" href="data:text/csv;charset=utf-8;base64,77u/IlVSTCBoYW5kbGUiLCJQcm9wb3NlZCBDU1YgcmVjb3JkIiwiRmluZGluZyIsIkZpZWxkIiwiQ3VycmVudCIsIlByb3Bvc2VkIiwiUmV2aWV3Ig0KInRyYWlsLWJvdHRsZSIsIjIiLCJWZW5kb3IgY2FuIGNsZWFyIiwiVmVuZG9yIiwiUmlkZ2UgU3VwcGx5IiwiIiwiQW4gZXhwbGljaXRseSBlbXB0eSBWZW5kb3IgY2FuIGNsZWFyIHRoZSBleGlzdGluZyB2YWx1ZSBkdXJpbmcgYW4gb3ZlcndyaXRlLiINCiJ0cmFpbC1ib3R0bGUiLCIyIiwiT3B0aW9uIHZhbHVlcyBkaWZmZXIiLCJWYXJpYW50IG9wdGlvbnMiLCI3NTAgbUwiLCI4MDAgbUwiLCJDaGVjayBvcHRpb24gY29tYmluYXRpb25zIGFuZCB2YXJpYW50IElEcy4gQ2hhbmdpbmcgb3B0aW9uIHZhbHVlcyBjYW4gcmVjcmVhdGUgSURzLiINCiJ0cmFpbC1tdWciLCI1IiwiU0tVIGRpZmZlcnMiLCJTS1UiLCJNVUctMDEiLCJNVUctMDIiLCJSZXZpZXcgdGhlIFNLVSBmb3IgRGVmYXVsdCBUaXRsZSBiZWZvcmUgYXBwbHlpbmcgdGhlIG92ZXJ3cml0ZS4iDQo=">Download the fictional review CSV</a>.</p>
+    <section class="order" aria-labelledby="order-title">
+      <h2 id="order-title">Check your own files for $39</h2>
+      <p>A one-time purchase for internal use by one organization. The ZIP contains one HTML file that compares your CSVs in a local browser and exports a review CSV. Your catalog files stay on your device.</p>
+      <p><strong>Before you buy:</strong> Both CSVs need <code>URL handle</code> and <code>Title</code>. For SKU comparisons, both files need <code>SKU</code> and the applicable option name and value columns. Use matching option values for each variant you want to compare. Each file supports up to 10 MB and 20,000 data rows. If either file uses the older <code>Handle</code> header, email the header names before buying.</p>
+      <p><a class="request" href="https://order-reliability-sprint-shop.fourthwall.com/products/shopify-product-csv-preflight?utm_source=github&amp;utm_medium=demo&amp;utm_campaign=shopify-csv-preflight">Buy on Fourthwall · $39</a></p>
+      <details><summary>Contact Robert about file compatibility or purchase</summary>
+      <p><a href="mailto:orderreliabilitysprint@gmail.com?subject=Shopify%20Product%20CSV%20Preflight%20inquiry&amp;body=Hi%20Robert%2C%20I%27d%20like%20to%20request%20the%20%2439%20Shopify%20Product%20CSV%20Preflight%20download.%0A%0ADo%20both%20files%20use%20Shopify%20Products%20CSV%20headers%3F%0AApproximate%20number%20of%20data%20rows%20in%20each%20file%3A%0ADoes%20the%20planned%20import%20use%20overwrite%3F%0A">Request purchase by email</a> or <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=orderreliabilitysprint%40gmail.com&amp;su=Shopify%20Product%20CSV%20Preflight%20inquiry&amp;body=Hi%20Robert%2C%20I%27d%20like%20to%20request%20the%20%2439%20Shopify%20Product%20CSV%20Preflight%20download.%0A%0ADo%20both%20files%20use%20Shopify%20Products%20CSV%20headers%3F%0AApproximate%20number%20of%20data%20rows%20in%20each%20file%3A%0ADoes%20the%20planned%20import%20use%20overwrite%3F%0A">open a prefilled Gmail message</a>.</p>
+      <p>Write to <a href="mailto:orderreliabilitysprint@gmail.com?subject=Shopify%20Product%20CSV%20Preflight%20inquiry&amp;body=Hi%20Robert%2C%20I%27d%20like%20to%20request%20the%20%2439%20Shopify%20Product%20CSV%20Preflight%20download.%0A%0ADo%20both%20files%20use%20Shopify%20Products%20CSV%20headers%3F%0AApproximate%20number%20of%20data%20rows%20in%20each%20file%3A%0ADoes%20the%20planned%20import%20use%20overwrite%3F%0A">orderreliabilitysprint@gmail.com</a>. Include your approximate row counts and whether your import uses overwrite. Keep CSVs and store credentials out of the first email. We confirm file fit, purchase terms and private delivery in writing.</p>
+      </details>
     </section>
 
     <section aria-labelledby="files-title">
