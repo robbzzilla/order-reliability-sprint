@@ -113,7 +113,9 @@
       <code class="schema">account,<wbr>fill_id,<wbr>executed_at,<wbr>quantity,<wbr>fee_cents</code>
       <strong>Saved journal</strong>
       <code class="schema">account,<wbr>fill_id,<wbr>trade_day,<wbr>quantity,<wbr>fee_cents</code>
-      <p>Use positive whole quantities and integer USD cents. A blank fee means unknown. A recorded zero means $0.00. Use a timestamp with an explicit UTC offset and a <span style="white-space:nowrap">YYYY-MM-DD</span> journal date.</p>
+      <p>Use redacted account and fill IDs of 1 to 80 characters. Start with a letter (A–Z or a–z) or digit. After that, periods, underscores, colons and hyphens are also allowed. Match capitalization exactly.</p>
+      <p>Use positive whole quantities without leading zeros and integer USD cents. A blank fee means unknown. A recorded zero means $0.00. Include a UTC offset on each execution time and on the cutoff. Use a <span style="white-space:nowrap">YYYY-MM-DD</span> journal date.</p>
+      <p><strong>Check timestamp precision before buying.</strong> The original Trade Import Verifier.zip can drop digits beyond six decimal places or reject the timestamp. This can put a fill on the wrong side of the cutoff. If your timestamps have seven or more fractional digits, keep them intact and ask for the exact-cutoff version before ordering.</p>
       <p>Compare one window at a fixed UTC offset with dates changing at midnight. Split the window if the offset changes. Exchange-session dates require a separate mapping.</p>
       <h2>Offline team license</h2>
       <p>Run the full Python app locally with Python 3.10 or later. It returns a JSON report and an exit code for automated checks. The $299 one-time license covers internal use by one team.</p>
