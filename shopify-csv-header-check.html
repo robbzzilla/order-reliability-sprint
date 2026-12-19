@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-AY6icaYhbHsh1/5TIRLlke0CBOT+nnzYDhbuaOHo7cE='; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Free Shopify CSV Header Check | Order Reliability Sprint</title>
+<link rel="canonical" href="https://robbzzilla.github.io/order-reliability-sprint/shopify-csv-header-check.html">
+<meta name="description" content="Check one Shopify product CSV header for missing columns, duplicates and variant option pairs. Free browser worksheet. No signup, uploads or product rows.">
+<style>
+:root{font:100%/1.55 system-ui,sans-serif;color:#172c30;background:#f3f7f6;--green:#105b4c;--line:#ceddd9}
+*{box-sizing:border-box}
+body{margin:0}
+main{max-width:64rem;margin:auto;padding:1.25rem clamp(1rem,4vw,2.2rem) 3rem}
+nav, .line{display:flex;align-items:center;gap:.7rem;justify-content:space-between;flex-wrap:wrap}
+nav{font-weight:680;border-bottom:1px solid var(--line);padding-bottom:1rem}
+nav a{display:flex;gap:.65rem;align-items:center;color:inherit;text-decoration:none}
+nav span,small{color:#475d60;font-size:.9rem}
+a{color:var(--green);text-underline-offset:.17em}
+header{margin:clamp(1.5rem,4vw,2.6rem) 0 1.5rem}
+h1{margin:0;font-size:clamp(2rem,5vw,3.35rem);line-height:1.12;letter-spacing:-.045em}
+h2{font-size:1.23rem;line-height:1.35;margin:0 0 1rem}
+p{margin:.55rem 0}
+header p{font-size:1.08rem;color:#3b5658}
+.workspace{display:grid;grid-template-columns:1.03fr 1fr;gap:1.2rem;align-items:start}
+.panel{background:white;border:1px solid var(--line);border-radius:1rem;padding:clamp(1rem,3vw,1.6rem);min-width:0}
+legend,label{font-size:.93rem;font-weight:670}
+fieldset{padding:0;margin:0 0 1.25rem;border:0;min-width:0}
+legend{padding:0 0 .4rem}
+.choices,.actions{display:flex;gap:.45rem;flex-wrap:wrap}
+.choices label,button{display:inline-flex;align-items:center;cursor:pointer;border:1px solid #a8bfba;padding:.6rem .75rem;border-radius:.48rem;background:white;color:var(--green);font:600 .9rem/1.25 system-ui,sans-serif;min-height:2.7rem}
+button:hover,.choices label:hover{background:#edf7f4}
+.choices input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.choices label:has(:checked){background:var(--green);color:white;border-color:var(--green)}
+.choices label:has(:focus-visible),:focus-visible{outline:3px solid #137685;outline-offset:3px}
+textarea{display:block;width:100%;resize:vertical;border-radius:.55rem;padding:.9rem;border:1px solid #829e99;min-height:7.4rem;font:1rem/1.5 ui-monospace,monospace;color:inherit;overflow-wrap:anywhere;background:#fafcfb}
+.line button{border:0;padding:.4rem 0;min-height:2rem;text-decoration:underline}
+.actions{margin:.65rem 0 1.1rem}
+.actions button{font-size:.88rem}
+.privacy{border-top:1px solid var(--line);padding-top:.9rem;font-size:.91rem;color:#465c5d}
+#result{border-top:4px solid var(--green);overflow-wrap:anywhere}
+#result[data-state=review]{border-top-color:#b77110}
+#result[data-state=review] h2{color:#864806}
+#result h2{color:var(--green);font-size:1.45rem;margin-top:.22rem}
+ul{padding:0 0 0 1.25rem}
+li+li{margin-top:.55rem}
+#findings li::marker{color:#b77110}
+#reminders{border-top:1px solid var(--line);padding-top:.45rem;margin-top:.5rem}
+#reminders p{font-size:.97rem}
+#copy{margin-top:.75rem}
+#copied{font-size:.9rem}
+[hidden]{display:none!important}
+details{margin:1.25rem 0 0;border-block:1px solid var(--line);padding:1rem 0}
+summary{cursor:pointer;font-weight:650}
+footer{font-size:.93rem;color:#40565a;margin-top:1rem}
+@media(max-width:46rem){.workspace{grid-template-columns:1fr}.panel{border-radius:.75rem}nav span{font-size:.85rem}header p{font-size:1rem}.choices label{padding:.45rem .6rem}}
+</style>
+</head>
+<body><main>
+<nav aria-label="Guide"><a href="./"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#105b4c"/><path stroke="white" stroke-width="2" fill="none" d="M7 8h18M7 14h9M7 20h7m3 0 3 3 6-8"/></svg>Order Reliability Sprint</a><span>Free worksheet</span></nav>
+<header><h1>Shopify CSV header check</h1>
+<p>Paste the first row of a product CSV to see which columns need attention.</p></header>
+<div class="workspace">
+<section class="panel" aria-label="Header input">
+<fieldset><legend>What are you importing?</legend>
+<div class="choices">
+<label><input type="radio" name="mode" value="update" checked>Updates</label>
+<label><input type="radio" name="mode" value="new">New products</label>
+<label><input type="radio" name="mode" value="variants">New variants</label>
+</div></fieldset>
+<div class="line"><label for="row">Column names only</label><button id="clear" type="button">Clear</button></div>
+<textarea id="row" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="hint" placeholder="URL handle,Title,Vendor,SKU">URL handle,Title,Vendor,SKU</textarea>
+<small id="hint">Use commas or paste one row from a spreadsheet. Results update as you type.</small>
+<div class="actions"><button type="button" id="gaps">Try missing options</button><button type="button" id="paired">Try paired options</button></div>
+<p class="privacy">Your input stays in this tab. There is no upload, storage or store connection. Leave out all product rows and private information.</p>
+</section>
+<section id="result" class="panel" aria-label="Header review">
+<div aria-live="polite" aria-atomic="true"><small id="count"></small><h2 id="status">Checking the example</h2></div>
+<ul id="findings" hidden></ul>
+<div id="reminders"></div>
+<button id="copy" type="button" hidden>Copy review</button> <span id="copied" role="status"></span>
+<noscript>Turn on JavaScript to use this worksheet.</noscript>
+</section></div>
+<details><summary>What does the worksheet check?</summary>
+<p>It checks Title, URL handle, Vendor, SKU, Weight value (grams) and up to three option name and value pairs. It also flags repeated or empty labels, spacing and a few older names. It uses current English headers and a conservative checklist for variant fields. A flagged column may still be supported by Shopify.</p>
+<p>Use one row with up to 300 columns and 16,384 characters. This tool cannot inspect values or predict a successful import. Back up the catalog, review the <a href="https://help.shopify.com/en/manual/products/import-export/using-csv">Shopify CSV rules</a> and check the import preview before making changes.</p>
+</details>
+<footer>
+<p>Need to compare actual rows? See the <a href="shopify-csv-preflight.html#example-title">blank versus omitted Vendor example</a> in the separate offline guide.</p>
+<p>Free to use without an account. Built by Robert Hampton with AI assistance. Independent of Shopify. <a href="mailto:orderreliabilitysprint@gmail.com?subject=CSV%20header%20worksheet">Email Robert for support</a>.</p>
+</footer>
+</main>
+<script>
+'use strict';
+function readHeader(input) {
+  const line = input.replace(/^\uFEFF/, '').replace(/\r?\n$/, '');
+  if (!line.trim()) throw Error('Paste one header row or choose an example.');
+  if (/[\r\n]/.test(line)) throw Error('Use only the first row. Remove every product row.');
+  if (line.length > 16384) throw Error('Use a header up to 16,384 characters long.');
+  const separator = line.includes('\t') ? '\t' : ',';
+  if (separator === ',' && !line.includes(',') && line.includes(';'))
+    throw Error('Use commas or paste one row of spreadsheet cells.');
+  const cells = [];
+  let cell = '', quoted = false, closed = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (quoted) {
+      if (ch !== '"') cell += ch;
+      else if (line[i + 1] === '"') { cell += '"'; i++; }
+      else { quoted = false; closed = true; }
+    } else if (ch === separator) {
+      cells.push(cell); cell = ''; closed = false;
+    } else if (closed || (ch === '"' && cell)) {
+      throw Error('Check the quotation marks in column ' + (cells.length + 1) + '.');
+    } else if (ch === '"') quoted = true;
+    else cell += ch;
+  }
+  if (quoted) throw Error('Close the quoted header in column ' + (cells.length + 1) + '.');
+  cells.push(cell);
+  if (cells.length > 300) throw Error('This worksheet covers up to 300 columns.');
+  return cells;
+}
+
+function review(input, mode) {
+  const cells = readHeader(input);
+  const notes = [], seen = new Map();
+  const options = [1,2,3].flatMap(n => ['Option' + n + ' name','Option' + n + ' value']);
+  const current = ['Title','URL handle','Vendor','SKU','Weight value (grams)', ...options];
+  const old = {handle:'URL handle','variant sku':'SKU','variant grams':'Weight value (grams)'};
+  const missing = [], blank = [], outside = [], spaces = [];
+  cells.forEach((value, n) => {
+    const key = value.trim().toLowerCase();
+    if (!key) { blank.push(n + 1); return; }
+    if (value !== value.trim()) spaces.push(n + 1);
+    const legacy = Object.hasOwn(old, key) && old[key];
+    const field = legacy || current.find(h => h.toLowerCase() === key);
+    const id = field || key;
+    if (seen.has(id)) notes.push('Columns ' + seen.get(id) + ' and ' + (n + 1) +
+      ' repeat the same field. Keep one after checking both.');
+    else seen.set(id, n + 1);
+    if (!field) outside.push(n + 1);
+    else if (legacy) notes.push('Column ' + (n + 1) + ' uses an older label. Compare it with ' + field + ' in a fresh export.');
+    else if (value.trim() !== field) notes.push('Check capitalization in column ' + (n + 1) + ' against ' + field + '.');
+  });
+  const positions = nums => nums.slice(0, 10).join(', ') + (nums.length > 10 ? ' and ' + (nums.length - 10) + ' more' : '');
+  if (blank.length) notes.push('Empty header at position ' + positions(blank) + '. Name or remove unused columns.');
+  if (spaces.length) notes.push('Check extra spaces at position ' + positions(spaces) + '.');
+  const requireField = label => { if (!seen.has(label)) missing.push(label); };
+  requireField('Title');
+  const has = label => seen.has(label);
+  const pair = n => has('Option' + n + ' name') || has('Option' + n + ' value');
+  const variant = mode === 'variants' || options.some(has) || has('SKU') || has('Weight value (grams)');
+  if (mode !== 'new' || options.some(has)) requireField('URL handle');
+  if (variant) {
+    const last = pair(3) ? 3 : pair(2) ? 2 : 1;
+    options.slice(0, last * 2).forEach(requireField);
+  }
+  if (missing.length) notes.unshift('Check for missing columns. Look for ' + missing.join(', ') + '.');
+  const scope = [];
+  if (variant) scope.push('Check each option pair against a fresh export. Changing option values can recreate variants and change their IDs.');
+  if (mode === 'update') scope.push(has('Vendor')
+    ? 'Vendor is present. With overwrite on, an empty Vendor cell on a product’s first row can erase its saved vendor.'
+    : 'Vendor is absent. Omitting this column keeps the existing vendor when overwriting matching handles.');
+  if (outside.length) scope.push('Outside this worksheet at position ' + positions(outside) + '. Check these labels in Shopify’s template.');
+  if (input.includes('\t')) scope.push('The pasted cells use tabs. Export the final CSV with commas.');
+  return { count: cells.length, notes, scope };
+}
+const el = id => document.getElementById(id);
+const row = el('row');
+let summary = '';
+function render() {
+  el('findings').replaceChildren();
+  el('reminders').replaceChildren();
+  el('copied').textContent = '';
+  summary = '';
+  try {
+    const result = review(row.value, document.querySelector('input:checked').value);
+    el('count').textContent = result.count + (result.count === 1 ? ' column' : ' columns');
+    el('status').textContent = result.notes.length ? 'Review the header' : 'No issues in the checks run';
+    el('result').dataset.state = result.notes.length ? 'review' : 'ok';
+    for (const note of result.notes) {
+      const item = document.createElement('li');
+      item.textContent = note;
+      el('findings').append(item);
+    }
+    for (const point of [...result.scope, 'Check row values separately in Shopify’s import preview.']) {
+      const item = document.createElement('p');
+      item.textContent = point;
+      el('reminders').append(item);
+    }
+    const mode = document.querySelector('input:checked').parentElement.textContent;
+    summary = ['Shopify CSV header check | ' + mode, el('count').textContent, el('status').textContent,
+      ...result.notes, ...result.scope, 'Header review only. Check all row values separately.'].join('\n');
+    row.removeAttribute('aria-invalid');
+  } catch (e) {
+    el('count').textContent = 'Waiting for one header';
+    el('status').textContent = e.message;
+    el('result').dataset.state = 'review';
+    row.setAttribute('aria-invalid', 'true');
+  }
+  el('findings').hidden = !el('findings').childElementCount;
+  el('reminders').hidden = !summary;
+  el('copy').hidden = !summary;
+}
+row.addEventListener('input', render);
+for (const input of document.querySelectorAll('input')) input.addEventListener('change', render);
+function example(text) { row.value = text; render(); row.focus(); }
+el('clear').onclick = () => example('');
+el('gaps').onclick = () => example('URL handle,Title,Vendor,SKU');
+el('paired').onclick = () => example('URL handle,Title,Option1 name,Option1 value,SKU');
+el('copy').onclick = async () => {
+  const report = summary;
+  try {
+    await navigator.clipboard.writeText(report);
+    if (report === summary) el('copied').textContent = 'Copied';
+  } catch {
+    el('copied').textContent = 'Select the review text to copy it manually.';
+  }
+};
+render();
+</script></body></html>
