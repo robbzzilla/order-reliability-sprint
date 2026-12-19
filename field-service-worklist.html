@@ -49,6 +49,10 @@
     summary { cursor: pointer; font-weight: 650; }
     .scope { padding: 1.15rem; border-left: .3rem solid var(--accent); }
     .scope a { display: inline-block; margin-top: .65rem; font-weight: 650; }
+    #pilot { scroll-margin-top: 1rem; overflow-wrap: anywhere; }
+    .pilot-links { margin-bottom: .75rem; }
+    #pilot textarea { display: block; width: 100%; margin-top: .75rem; padding: .75rem; font: inherit; color: inherit; border: 1px solid var(--muted); border-radius: .4rem; resize: vertical; }
+    #pilot textarea:focus-visible { outline: 3px solid #207856; outline-offset: 3px; }
     @media (max-width: 34rem) {
       header .wrap { padding-block: 1.65rem; }
       dl { grid-template-columns: repeat(2, 1fr); }
@@ -78,6 +82,7 @@
       <p>The Open Estimate Queue Checker runs offline on a prepared, redacted USD CSV and exports a worklist for one office.</p>
       <p>See the required columns before ordering. <a download="estimate-input-template.csv" href="data:text/csv;charset=utf-8;base64,ZXN0aW1hdGVfa2V5LGN1cnJlbnRfZXN0aW1hdGVfa2V5LHF1b3RlX3ZhbHVlLGN1cnJlbmN5LHF1b3RlX3N0YXR1cyxmb2xsb3d1cF9zdGF0dXMsY29udGFjdF9hbGxvd2VkLGpvYl9tYXRjaCxqb2Jfa2V5LHZpc2l0X3N0YXR1cw0K">Download the blank estimate CSV</a>.</p>
       <p><a href="https://order-reliability-sprint-shop.fourthwall.com/products/open-estimate-queue-checker?utm_source=github&amp;utm_medium=demo&amp;utm_campaign=open-estimate-queue-checker">Buy the Open Estimate Queue Checker on Fourthwall for $99 per location</a>.</p>
+      <p>Prefer a written review of one queue? <a href="#pilot">See the $1,500 pilot scope</a>.</p>
       <details>
         <summary>Prepared CSV requirements</summary>
         <p>Keep the template headers in their exact order. Use anonymous estimate and job IDs. Enter <code>USD</code> on every row and use a nonnegative amount without a currency symbol, or leave an unverified amount blank.</p>
@@ -158,16 +163,36 @@
       <p><strong>Q121 · $1,200.</strong> The office verified a matching job with a dated visit. No action.</p>
     </details>
 
-    <section class="scope">
-      <h2>Request the written pilot scope</h2>
+    <section class="scope" id="pilot" aria-labelledby="pilot-title">
+      <h2 id="pilot-title">Request the written pilot scope</h2>
       <p>$1,500 fixed for one office and up to 60 days of estimates. The office receives a worklist, two templates and a setup checklist. Delivery takes five business days after written scope approval and receipt of the agreed inputs.</p>
-      <a href="mailto:orderreliabilitysprint@gmail.com?subject=Open%20estimate%20review%20pilot">Email orderreliabilitysprint@gmail.com</a> · <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=orderreliabilitysprint%40gmail.com&amp;su=Open%20estimate%20review%20pilot">Request scope in Gmail</a>
+      <p>Tell us which step needs attention and who can approve the work. Leave anything unknown blank. Please keep customer details, files and login information out of this first message.</p>
+      <nav class="pilot-links" aria-label="Request a written pilot scope">
+        <a href="mailto:orderreliabilitysprint@gmail.com?subject=Open%20estimate%20review%20pilot&amp;body=Hi%20Robert%2C%0D%0A%0D%0APlease%20send%20a%20written%20scope%20for%20the%20%241%2C500%20open%20estimate%20pilot.%0D%0A%0D%0AOur%20office%20and%20CRM%20are%20%5Bone%20location%20and%20system%5D.%0D%0AWe%20want%20to%20review%20%5Bopen%20estimates%2C%20approved%20work%20awaiting%20a%20job%20or%20visit%2C%20or%20both%5D.%0D%0AOur%20date%20range%20is%20%5Bup%20to%2060%20days%20of%20sent%20or%20approved%20estimates%5D.%0D%0AWe%20can%20provide%20%5Btypes%20of%20redacted%20reports%2C%20if%20known%5D.%0D%0AThe%20person%20who%20approves%20the%20scope%20and%20payment%20is%20%5Brole%5D.%0D%0AThe%20person%20who%20would%20check%20the%20worklist%20is%20%5Brole%5D.%0D%0AWe%20need%20the%20worklist%20by%20%5Bdate%2C%20if%20known%5D.%0D%0A%0D%0AThank%20you.">Open a draft in your email app</a>
+        <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=orderreliabilitysprint%40gmail.com&amp;su=Open%20estimate%20review%20pilot&amp;body=Hi%20Robert%2C%0D%0A%0D%0APlease%20send%20a%20written%20scope%20for%20the%20%241%2C500%20open%20estimate%20pilot.%0D%0A%0D%0AOur%20office%20and%20CRM%20are%20%5Bone%20location%20and%20system%5D.%0D%0AWe%20want%20to%20review%20%5Bopen%20estimates%2C%20approved%20work%20awaiting%20a%20job%20or%20visit%2C%20or%20both%5D.%0D%0AOur%20date%20range%20is%20%5Bup%20to%2060%20days%20of%20sent%20or%20approved%20estimates%5D.%0D%0AWe%20can%20provide%20%5Btypes%20of%20redacted%20reports%2C%20if%20known%5D.%0D%0AThe%20person%20who%20approves%20the%20scope%20and%20payment%20is%20%5Brole%5D.%0D%0AThe%20person%20who%20would%20check%20the%20worklist%20is%20%5Brole%5D.%0D%0AWe%20need%20the%20worklist%20by%20%5Bdate%2C%20if%20known%5D.%0D%0A%0D%0AThank%20you.">Open a draft in Gmail</a>
+      </nav>
+      <details>
+        <summary>Copy the request into another email app</summary>
+        <p>Send to <strong>orderreliabilitysprint@gmail.com</strong> with the subject <strong>Open estimate review pilot</strong>. Edit the bracketed text before sending.</p>
+        <textarea readonly aria-label="Pilot request to copy" rows="12" spellcheck="false">Hi Robert,
+
+Please send a written scope for the $1,500 open estimate pilot.
+
+Our office and CRM are [one location and system].
+We want to review [open estimates, approved work awaiting a job or visit, or both].
+Our date range is [up to 60 days of sent or approved estimates].
+We can provide [types of redacted reports, if known].
+The person who approves the scope and payment is [role].
+The person who would check the worklist is [role].
+We need the worklist by [date, if known].
+
+Thank you.</textarea>
+      </details>
       <details>
         <summary>ServiceTitan pilot example</summary>
         <p>Before moving one business unit to the Virtual Agent, compare the unsold-estimate audience with Marketing Pro and the office&rsquo;s record of the last customer contact. <a href="https://help.servicetitan.com/docs/recover-unsold-estimates-automatically-with-your-virtual-agent">ServiceTitan documents duplicate outreach</a> when both campaigns cover the same customer. For an overlap, the worklist flags office review so staff can assign one campaign owner before approving another contact.</p>
         <p>If the customer approves, Notify &amp; Handoff moves the estimate to Sold Estimates for the office to pick up. Convert &amp; Book creates a job and appointment. In either case, confirm the matching job and visit status before closing the worklist item.</p>
       </details>
-      <p>Include your CRM, the gap you want to review, and who would approve the pilot. Keep customer information and credentials out of the first inquiry.</p>
       <p>For your own review, see the <a href="https://github.com/robbzzilla/order-reliability-sprint/blob/main/FIELD-SERVICE.md#open-estimate-review-playbook">$29 Open Estimate Review Playbook</a>.</p>
     </section>
   </main>
