@@ -36,6 +36,33 @@ unverified. Check the original ID and the broker order state.
   redacted send journal. Check the number of submissions separately
   from order matching.
 
+## Can one approval create two orders?
+
+**A ten-share fill matches on both sides. Was there only one send?**
+In these four independent fictional runs, approval AP7 allows one
+submission. The response to C4 is lost. A lookup finds order B2 filled
+by executions E1 for four and E2 for six. E1 also appears on an
+overlapping history page. Keep those raw receipts separate from the
+two fills recorded against B2.
+
+| Run | Evidence at the cutoff | App total | Tester result |
+| --- | --- | ---: | --- |
+| One send | Complete journal, C4 only. | 10 | PASS |
+| Extra send | C5 created a second order B3 under AP7. B3 was canceled without a fill. | 10 | REVIEW for resubmission |
+| Send log gap | Logging stopped after C4. | 10 | REVIEW for unavailable evidence |
+| Fill counted twice | One send. The app booked E1 twice. | 14 | REVIEW for duplicate execution and inconsistent totals |
+
+[View the four fictional JSON inputs](one-approval-replay.json).
+Each pair compares B2 at one cutoff. The reviewer checks the separate
+send journal and supplies `resubmitted` as `false`, `true`, or `null` for
+incomplete evidence. The tester cannot infer B3 from the fills on B2.
+
+With the [offline tester](README.md#broker-order-recovery-tester), save
+the raw JSON next to the checker and run
+`python check_recovery.py one-approval-replay.json`. Expect one pass,
+three reviews and exit code 1. The extra send violates the sample rule.
+The gap stays unverified until the missing log is available.
+
 ## A weekend fill missing from the open orders list
 
 **A ten-share order disappears after a reconnect. How many shares filled?**

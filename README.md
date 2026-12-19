@@ -176,6 +176,11 @@ snapshots at the same cutoff and stable execution IDs. Use positive integer
 order and fill quantities in the same units. Convert fractional quantities
 to a common exact integer unit before preparing the inputs.
 
+[Preview a complete input file](one-approval-replay.json) and
+[compare four outcomes after a lost acknowledgment](BROKER-REVIEW-EXAMPLE.md#can-one-approval-create-two-orders).
+Three runs show ten shares filled. Only one verifies a single send
+and the correct fills.
+
 **[$249 one-team download on Fourthwall](https://order-reliability-sprint-shop.fourthwall.com/products/broker-order-recovery-tester?utm_source=github&utm_medium=readme&utm_campaign=broker-order-recovery-tester).** Run a local check
 before releasing a broker adapter. Compare an independently verified broker
 snapshot with the application's recovered order and fills at the same cutoff.

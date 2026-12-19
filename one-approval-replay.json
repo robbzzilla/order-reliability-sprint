@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "cases": [
+    {
+      "case_id": "one-send",
+      "ordered_quantity": 10,
+      "expected": {
+        "broker_order_id": "B2",
+        "state": "FILLED",
+        "fills": [
+          {"execution_id": "E1", "quantity": 4},
+          {"execution_id": "E2", "quantity": 6}
+        ]
+      },
+      "observed": {
+        "broker_order_id": "B2",
+        "state": "FILLED",
+        "fills": [
+          {"execution_id": "E1", "quantity": 4},
+          {"execution_id": "E2", "quantity": 6}
+        ]
+      },
+      "resubmitted": false
+    },
+    {
+      "case_id": "extra-send",
+      "ordered_quantity": 10,
+      "expected": {
+        "broker_order_id": "B2",
+        "state": "FILLED",
+        "fills": [
+          {"execution_id": "E1", "quantity": 4},
+          {"execution_id": "E2", "quantity": 6}
+        ]
+      },
+      "observed": {
+        "broker_order_id": "B2",
+        "state": "FILLED",
+        "fills": [
+          {"execution_id": "E1", "quantity": 4},
+          {"execution_id": "E2", "quantity": 6}
+        ]
+      },
+      "resubmitted": true
+    },
+    {
+      "case_id": "send-log-gap",
+      "ordered_quantity": 10,
+      "expected": {
+        "broker_order_id": "B2",
+        "state": "FILLED",
+        "fills": [
+          {"execution_id": "E1", "quantity": 4},
+          {"execution_id": "E2", "quantity": 6}
+        ]
+      },
+      "observed": {
+        "broker_order_id": "B2",
+        "state": "FILLED",
+        "fills": [
+          {"execution_id": "E1", "quantity": 4},
+          {"execution_id": "E2", "quantity": 6}
+        ]
+      },
+      "resubmitted": null
+    },
+    {
+      "case_id": "fill-counted-twice",
+      "ordered_quantity": 10,
+      "expected": {
+        "broker_order_id": "B2",
+        "state": "FILLED",
+        "fills": [
+          {"execution_id": "E1", "quantity": 4},
+          {"execution_id": "E2", "quantity": 6}
+        ]
+      },
+      "observed": {
+        "broker_order_id": "B2",
+        "state": "FILLED",
+        "fills": [
+          {"execution_id": "E1", "quantity": 4},
+          {"execution_id": "E1", "quantity": 4},
+          {"execution_id": "E2", "quantity": 6}
+        ]
+      },
+      "resubmitted": false
+    }
+  ]
+}
