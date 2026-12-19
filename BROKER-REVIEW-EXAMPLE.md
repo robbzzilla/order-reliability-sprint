@@ -10,7 +10,8 @@ inputs. The buyer runs credentialed sandbox checks and owns certification
 and go-live. [Request a written scope](README.md#request-a-written-scope).
 
 For a team-led review, see the [$99 Broker Adapter Rehearsal Kit](README.md#broker-adapter-rehearsal-kit).
-For a runnable example, [compare two orders after a batch timeout](#two-orders-after-a-batch-timeout).
+Try a fictional [weekend reconnect](#a-weekend-fill-missing-from-the-open-orders-list)
+or [compare two orders after a batch timeout](#two-orders-after-a-batch-timeout).
 
 | Case | Expected result | Evidence in the example | Finding |
 | --- | --- | --- | --- |
@@ -34,6 +35,91 @@ unverified. Check the original ID and the broker order state.
 - For R4, retain the original client order ID, broker lookup result and
   redacted send journal. Check the number of submissions separately
   from order matching.
+
+## A weekend fill missing from the open orders list
+
+**A ten-share order disappears after a reconnect. How many shares filled?**
+An empty list of open orders cannot answer that question. In this fictional
+replay, the final order record shows a fill for all ten shares. Two overlapping
+history queries return four rows for three executions.
+
+Clear Street [announced weekend trading and its WebSocket API](https://www.clearstreet.com/changelog)
+in December 2026. Its [reconnect guide](https://docs.clearstreet.com/guides/websocket/#reconnecting)
+explains how to recover closed orders and missed executions separately.
+The [execution history endpoint](https://docs.clearstreet.com/api/resources/v1/subresources/orders/methods/get_executions)
+includes both ends of a requested time range. The records below are invented
+to exercise an adapter. They describe no incident at Clear Street.
+
+### Reconstruct the order
+
+The connection drops at 23:59:55 Eastern on Friday, December 18. At
+00:00:05 Saturday, the application has a complete snapshot of open orders.
+Order W17 is absent. The reviewer matches W17 to its original client reference
+in [order history](https://docs.clearstreet.com/api/resources/v1/subresources/orders/methods/get_orders)
+and checks all pages of execution history in the same account. A complete
+send log shows one submission.
+
+| Execution | Eastern time | UTC on December 19 | Shares | History window |
+| --- | --- | --- | ---: | --- |
+| E1 | Fri 23:59:58 | 04:59:58 | 3 | First |
+| E2 | Sat 00:00:00 | 05:00:00 | 3 | Both |
+| E3 | Sat 00:00:02 | 05:00:02 | 4 | Second |
+
+The first window runs from 04:59:55 through 05:00:00 UTC. The second
+runs from 05:00:00 through 05:00:05 UTC. Keep both raw receipts for E2.
+Book E2 once after matching the account, order, execution ID and terms.
+E1 and E2 have the same size and different identities. Both count.
+If two reports with one identity disagree, check for corrections before
+drawing a conclusion.
+
+| Application evidence at the agreed cutoff | Finding |
+| --- | --- |
+| Only the open-order snapshot is available. | **Review.** Application recovery is unverified. Leave the fill quantity unknown. |
+| The application books each history row. | **Review.** It records 13 shares, including E2 twice. |
+| The application books E3, E1 and E2 once each and retains the filled state. | **Pass.** All three executions and the ten-share total agree with the reference. |
+
+<details>
+<summary>Reproduce the three outcomes with a fictional input file</summary>
+
+Save this as `weekend.json` beside the [offline tester](README.md#broker-order-recovery-tester).
+Run `python check_recovery.py weekend.json`. Expect two reviews, one pass
+and exit code 1. Run just the last case for exit code 0.
+
+```json
+{
+  "schema": 1,
+  "cases": [
+    {
+      "case_id": "open-snapshot-only",
+      "ordered_quantity": 10,
+      "expected": {"broker_order_id":"W17","state":"FILLED","fills":[{"execution_id":"E1","quantity":3},{"execution_id":"E2","quantity":3},{"execution_id":"E3","quantity":4}]},
+      "observed": null,
+      "resubmitted": false
+    },
+    {
+      "case_id": "boundary-booked-twice",
+      "ordered_quantity": 10,
+      "expected": {"broker_order_id":"W17","state":"FILLED","fills":[{"execution_id":"E1","quantity":3},{"execution_id":"E2","quantity":3},{"execution_id":"E3","quantity":4}]},
+      "observed": {"broker_order_id":"W17","state":"FILLED","fills":[{"execution_id":"E1","quantity":3},{"execution_id":"E2","quantity":3},{"execution_id":"E2","quantity":3},{"execution_id":"E3","quantity":4}]},
+      "resubmitted": false
+    },
+    {
+      "case_id": "matched-history",
+      "ordered_quantity": 10,
+      "expected": {"broker_order_id":"W17","state":"FILLED","fills":[{"execution_id":"E1","quantity":3},{"execution_id":"E2","quantity":3},{"execution_id":"E3","quantity":4}]},
+      "observed": {"broker_order_id":"W17","state":"FILLED","fills":[{"execution_id":"E3","quantity":4},{"execution_id":"E1","quantity":3},{"execution_id":"E2","quantity":3}]},
+      "resubmitted": false
+    }
+  ]
+}
+```
+
+Each case represents a different replay of the same order. The IDs are
+short labels for this example. Your team verifies the account mapping,
+history coverage, time windows and any corrections before preparing the
+paired snapshots. The tester compares those snapshots offline.
+
+</details>
 
 ## Two orders after a batch timeout
 
