@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Meet Robert Hampton and try five fictional checks for estimating, mailbox moves, Shopify imports, trading journals and broker order recovery.">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <link rel="canonical" href="https://robbzzilla.github.io/order-reliability-sprint/about.html">
+  <title>About Order Reliability Sprint | Robert Hampton</title>
+  <style>
+    :root { font: 100%/1.55 system-ui,sans-serif; color: #162f2c; background: #f3f7f5; --green: #105b4c; --line: #c6d8d3; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { width: min(100% - 2rem, 52rem); margin: clamp(1.4rem,5vw,3.5rem) auto; }
+    a { color: var(--green); text-underline-offset: .19em; overflow-wrap: anywhere; }
+    a:hover { text-decoration-thickness: 2px; }
+    a:focus-visible { outline: 3px solid #925413; outline-offset: 4px; border-radius: 2px; }
+    nav, .brand { display: flex; align-items: center; flex-wrap: wrap; gap: .7rem; font-weight: 680; }
+    nav { justify-content: space-between; border-bottom: 1px solid var(--line); padding-bottom: 1rem; }
+    .brand { text-decoration: none; }
+    h1, h2 { line-height: 1.16; text-wrap: balance; letter-spacing: -.03em; }
+    h1 { font-size: clamp(2rem,5vw,3.2rem); margin: 1.75rem 0 .85rem; }
+    h2 { font-size: clamp(1.35rem,3vw,1.65rem); margin: 0 0 .8rem; }
+    p { margin: .6rem 0; max-width: 68ch; }
+    header p { font-size: 1.12rem; }
+    section { margin-top: 2rem; }
+    .case { background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--green); border-radius: .65rem; padding: clamp(1rem,4vw,1.6rem); }
+    .tag { color: var(--green); margin: 0 0 .6rem; font-size: .81rem; font-weight: 720; text-transform: uppercase; letter-spacing: .09em; }
+    dl { margin: 0; }
+    dl div { display: grid; grid-template-columns: 11.5rem 1fr; gap: 1rem; border-top: 1px solid var(--line); padding: .82rem 0; }
+    dt { font-weight: 680; }
+    dd { margin: 0; }
+    .case dl { margin-top: 1rem; }
+    .case dl div { grid-template-columns: 5.5rem 1fr; }
+    .case dt { color: var(--green); font-variant-numeric: tabular-nums; }
+    footer { border-top: 2px solid var(--green); margin-top: 1.75rem; padding-top: 1.35rem; }
+    @media (max-width: 36rem) {
+      dl div, .case dl div { grid-template-columns: 1fr; gap: .25rem; }
+    }
+    @media print {
+      body { background: white; }
+      main { margin: 0; width: 100%; }
+      nav { display: none; }
+      .case, dl div, footer { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <nav aria-label="Project">
+    <a class="brand" href="./">
+      <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#105b4c"/><path d="M7 8h18M7 14h9M7 20h7m3 0 3 3 6-8" stroke="white" stroke-width="2" fill="none"/></svg>
+      Order Reliability Sprint
+    </a>
+    <a href="#contact">Contact Robert</a>
+  </nav>
+  <header>
+    <h1>About the project</h1>
+    <p>I’m Robert Hampton, an independent developer. I build tools that compare records across systems so you can see what needs a second look. I use AI assistance for development, testing and documentation.</p>
+    <p>The examples here use fictional records. You can check the reasoning before you try a tool with your own data.</p>
+  </header>
+  <section class="case" aria-labelledby="case-title">
+    <p class="tag">Field service · Fictional example</p>
+    <h2 id="case-title">Three estimates. Who acts next?</h2>
+    <p>Check for an existing job and a scheduled visit before anyone sends a reminder.</p>
+    <dl>
+      <div><dt>Q109</dt><dd><strong>Open a job.</strong> The office confirmed there is no matching job.</dd></div>
+      <div><dt>Q122</dt><dd><strong>Book a visit.</strong> Job J122 already exists. Scheduling can use it without creating a duplicate.</dd></div>
+      <div><dt>Q121</dt><dd><strong>Close the review.</strong> The office verified the job and dated visit. No customer follow-up is needed.</dd></div>
+    </dl>
+    <a href="field-service-worklist.html#handoff">Check these decisions against the worklist</a>
+  </section>
+  <section aria-labelledby="examples">
+    <h2 id="examples">Try another check</h2>
+    <dl>
+      <div><dt><a href="../mailbox-evidence-checker-demo/#example-report">Mailbox migration</a></dt><dd>Two counts agree at 98. See why a skipped message or an older report can still hold up sign-off.</dd></div>
+      <div><dt><a href="shopify-csv-preflight.html#example-title">Shopify catalog</a></dt><dd>Compare a blank Vendor field with a missing column, then <a href="shopify-csv-header-check.html">try a sample header</a>.</dd></div>
+      <div><dt><a href="./#execution-check">Broker orders</a></dt><dd>Two replays each total ten shares. One repeats fill A and loses fill B. The other records both fills.</dd></div>
+      <div><dt><a href="trading-journal-import.html#swapped">Trading journal</a></dt><dd>Choose “Same total, swapped fees” to see why individual fees still need to match the correct fills.</dd></div>
+    </dl>
+  </section>
+  <section aria-labelledby="source">
+    <h2 id="source">A public code review</h2>
+    <p>In the CommonGrants Hono API template, I contributed startup settings validation and documentation for the optional database connection. The <a href="https://github.com/common-grants/cg-api-template-hono/pull/4">merged pull request</a> includes the code, tests and review discussion.</p>
+  </section>
+  <footer id="contact">
+    <h2>Ask a technical question</h2>
+    <p>Email <a href="mailto:orderreliabilitysprint@gmail.com?subject=Example%20question">orderreliabilitysprint@gmail.com</a> with the tool name, the result you expected and what you saw. I handle questions in writing. Please use invented values and leave out customer records, account numbers and credentials.</p>
+    <p>Missing a download email? Use <a href="https://order-reliability-sprint-shop.fourthwall.com/contact">Fourthwall order support</a>.</p>
+  </footer>
+</main>
+</body>
+</html>
