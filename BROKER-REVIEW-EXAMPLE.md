@@ -12,6 +12,7 @@ and go-live. [Request a written scope](README.md#request-a-written-scope).
 For a team-led review, see the [$99 Broker Adapter Rehearsal Kit](README.md#broker-adapter-rehearsal-kit).
 Try a fictional [weekend reconnect](#a-weekend-fill-missing-from-the-open-orders-list)
 or [compare two orders after a batch timeout](#two-orders-after-a-batch-timeout).
+For TWS adapters, see [two IBKR clients with the same order number](#two-ibkr-clients-with-the-same-order-number).
 
 | Case | Expected result | Evidence in the example | Finding |
 | --- | --- | --- | --- |
@@ -401,6 +402,90 @@ downstream APIs publish their own timestamp format.
 Agree on the adapter's actual event identity before testing the replay.
 Keep acknowledgments and fills in their own evidence records. Use one
 sandbox or redacted capture around the restart and one written recheck.
+
+## Two IBKR clients with the same order number
+
+**Both orders show five shares filled. Both fills are on the wrong order.**
+
+In this fictional replay, two TWS API clients in account QA each use
+order number 41. Each buys five shares of the same stock. An independent
+broker export and the recovered app ledger agree on the total, the two
+execution IDs and both final states. Check which execution belongs to
+each order at the same cutoff.
+
+| API client | API order ID | Account and permanent ID | Broker fill | Recovered fill |
+| --- | --- | --- | --- | --- |
+| 7 | 41 | QA-7001 | X, 5 shares | Y, 5 shares |
+| 12 | 41 | QA-7002 | Y, 5 shares | X, 5 shares |
+
+**Finding.** The app assigned X to QA-7002 and Y to QA-7001. The fill
+count, quantity per order and total of ten shares all pass. The cause
+of the mismatch remains open.
+
+IBKR documents [separate order number sequences for each API client](https://www.interactivebrokers.com/campus/ibkr-quant-news/order-states-and-partial-fills-on-the-ibkr-api-keeping-your-systems-view-of-each-order-in-step-with-the-account/).
+For this comparison we used the [account and permanent order ID](https://www.interactivebrokers.com/docs/tws-api/doc/orders/modify-order)
+to pair orders, then compared execution IDs within each pair. Preserve
+the original client and order numbers for investigation. If the
+[permanent ID is zero](https://www.interactivebrokers.com/docs/tws-api/ref/execution)
+or the mapping is missing, leave the match unverified until independent
+evidence links the records.
+
+<details>
+<summary>Try the two cases with the Broker Order Recovery Tester</summary>
+
+Save this fictional example as `two-clients.json`. The two IDs beginning
+with QA are aliases for the account and permanent ID pairs above.
+The example assumes one documented submission per order.
+
+```json
+{
+  "schema": 1,
+  "cases": [
+    {
+      "case_id": "client-7",
+      "ordered_quantity": 5,
+      "expected": {
+        "broker_order_id": "QA-7001",
+        "state": "FILLED",
+        "fills": [{"execution_id": "X", "quantity": 5}]
+      },
+      "observed": {
+        "broker_order_id": "QA-7001",
+        "state": "FILLED",
+        "fills": [{"execution_id": "Y", "quantity": 5}]
+      },
+      "resubmitted": false
+    },
+    {
+      "case_id": "client-12",
+      "ordered_quantity": 5,
+      "expected": {
+        "broker_order_id": "QA-7002",
+        "state": "FILLED",
+        "fills": [{"execution_id": "Y", "quantity": 5}]
+      },
+      "observed": {
+        "broker_order_id": "QA-7002",
+        "state": "FILLED",
+        "fills": [{"execution_id": "X", "quantity": 5}]
+      },
+      "resubmitted": false
+    }
+  ]
+}
+```
+
+Run `python check_recovery.py two-clients.json` with the
+[offline checker](README.md#broker-order-recovery-tester).
+Expect two cases marked `REVIEW` and exit code 1. For a clean control,
+change only the observed execution IDs to X for client 7 and Y for
+client 12. Both cases should pass with exit code 0.
+
+The checker compares the pairs you supply. It cannot verify the original
+mapping. In a separate test we used the same incorrect export on both
+sides. Both cases passed. Keep the broker reference independent.
+
+</details>
 
 ## IBKR overnight routing transition
 
