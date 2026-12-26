@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; connect-src 'none'">
+<title>Work order migration test · Practice CSVs and answer key</title>
+<meta name="description" content="Test a fictional CRM migration. Compare 48 field service jobs, flag errors that preserve account totals and check your list. Includes a downloadable CSV exercise.">
+<link rel="canonical" href="https://robbzzilla.github.io/order-reliability-sprint/work-order-rehearsal.html">
+<style>
+:root{--ink:#102f3a;--muted:#45606c;--green:#006951;--navy:#102d38;--mint:#dff2e9;--line:#d0ddda;--sand:#fff1de;--rust:#894316;--mono:Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:#f6f7f3;color:var(--ink);font:16px/1.5 "Segoe UI",Arial,sans-serif}
+main,header>div,footer{width:min(1110px,92vw);margin:auto}
+header{background:var(--navy);color:white;border-bottom:4px solid #6bc9a5}
+header>div,.row,.actions,.group{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header>div{min-height:60px;padding:13px 0}
+header a{font-size:.9rem;color:#e0f4eb}
+header strong{display:flex;align-items:center;gap:12px}
+header strong::before{content:"";width:23px;height:19px;display:inline-block;border:solid #74d4b1;border-width:4px 0;background:linear-gradient(transparent 33%,#74d4b1 33%,#74d4b1 67%,transparent 67%)}
+main{padding:34px 0 0}
+h1,h2,p{margin:0}
+h1{font-size:clamp(1.9rem,4.2vw,3.1rem);font-weight:680;line-height:1.12;letter-spacing:-.04em}
+h2{font-size:1.28rem;letter-spacing:-.024em;line-height:1.3}
+p,footer{color:var(--muted)}
+p{max-width:77ch}
+.lede{margin:12px 0 0;font-size:1.06rem}
+.eyebrow{color:var(--green);font-weight:750;text-transform:uppercase;letter-spacing:.15em;font-size:.75rem;margin:0 0 8px}
+.metrics{display:grid;grid-template-columns:1fr 1fr 1.35fr 1.22fr;border:1px solid var(--line);background:white;border-radius:12px;margin:23px 0 18px;overflow:hidden}
+.metrics div{padding:16px 20px;border-left:1px solid var(--line)}
+.metrics div:first-child{border:0}
+.metrics b{display:block;font-size:1.55rem;line-height:1.3;font-variant-numeric:tabular-nums;letter-spacing:-.025em}
+.metrics span,.note,footer{font-size:.875rem;color:var(--muted)}
+.metrics div:last-child{background:var(--mint)}
+.metrics div:last-child b{color:var(--green)}
+.panel,.guide{border:1px solid var(--line);background:white;border-radius:12px;margin:0 0 18px;overflow:hidden}
+.pad,.guide{padding:20px 22px}
+.guide>p,.guide li{margin-top:10px}
+button,.button{font:600 .94rem/1.32 "Segoe UI",Arial,sans-serif;border:1px solid var(--green);border-radius:7px;min-height:42px;background:var(--green);color:white;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;padding:10px 15px;cursor:pointer}
+button:hover,.button:hover{background:#004f40}
+button.secondary,.button.secondary{border-color:#aec5bd;color:var(--ink);background:white}
+button.secondary:hover,.button.secondary:hover{background:#edf7f1}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #c9721d;outline-offset:2px}
+a{color:var(--green);text-underline-offset:3px}
+header a{color:#dbf4ed}
+summary{cursor:pointer;font-weight:650}
+#task{margin:6px 0 0}
+.group{justify-content:flex-start;gap:9px}
+.actions{background:#f1f6f4;padding:13px 22px;border-block:1px solid var(--line)}
+.actions strong{font-variant-numeric:tabular-nums}
+#msg{background:var(--sand);color:#753d11;padding:15px 22px}
+#msg:empty{display:none}
+#msg.ok{color:#075c48;background:var(--mint)}
+#msg a{display:inline-block;font-weight:650;margin-left:10px}
+table{width:100%;border-collapse:collapse;text-align:left;line-height:1.35}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line)}
+th{background:#f8faf9;font-size:.8rem;color:#46616a;font-weight:650}
+th:first-child,td:first-child{padding-left:22px}
+td:last-child,th:last-child{padding-right:22px}
+td:first-child,td:nth-child(2),td:last-child,code{font-family:var(--mono);font-size:.915rem}
+td:first-child{font-weight:600}
+td:last-child,th:last-child{text-align:right}
+td small{display:block;color:var(--muted);font: .76rem "Segoe UI",Arial,sans-serif}
+td label{display:flex;gap:10px;align-items:center;min-height:32px;cursor:pointer}
+input[type=checkbox]{margin:0;width:19px;height:19px;accent-color:var(--green)}
+tr:has(input:checked){background:#e9f7f0}
+tbody tr:focus-within{box-shadow:inset 3px 0 #649281}
+.step{display:block;white-space:nowrap}
+.step.end{font-weight:600}
+.pager{padding:14px 22px}
+#findings td:nth-child(2){font:inherit}
+#findings td:nth-child(3){font:.91rem var(--mono)}
+#findings td:last-child{color:var(--rust)}
+#findings{margin-top:15px}
+.sample{font-size:.89rem;background:#f0f5f3;border-radius:6px;display:block;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere;user-select:all;line-height:1.55}
+details[open] summary{margin-bottom:12px}
+footer{padding:5px 0 30px}
+[hidden]{display:none!important}
+@media(max-width:940px){body{font-size:15px}th,td{padding:10px 7px}td:first-child,td:nth-child(2),td:last-child{font-size:.84rem}.metrics div{padding:14px}.metrics b{font-size:1.27rem}}
+@media(max-width:780px){.metrics{grid-template-columns:1fr 1fr}.metrics div:nth-child(3){border-left:0}.metrics div:nth-child(n+3){border-top:1px solid var(--line)}.metrics span{font-size:.8rem}.metrics b{font-size:clamp(1rem,3.95vw,1.3rem)}main{padding-top:24px}.group{flex-wrap:wrap}.pad,.actions,.pager,.guide{padding:15px}.pad,#task+.group{gap:12px}table,tbody{display:block}thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(100%)}tr{display:grid;grid-template-columns:1fr 1fr;gap:7px 12px;padding:13px 15px 15px;border-bottom:1px solid var(--line)}td,td:first-child,td:last-child{display:block;border:0;padding:0;text-align:left;overflow-wrap:anywhere}td::before{display:block;content:attr(data-label);font:400 .78rem/1.6 "Segoe UI",Arial,sans-serif;color:var(--muted)}td:first-child{font-size:1rem;grid-column:1/-1}td:first-child::before{display:none}td small{font-size:.78rem}.step{white-space:normal}#jobs td:nth-child(2){grid-column:1/-1}#jobs td:nth-child(3){grid-column:1/-1}#jobs td:nth-child(3)::before{display:inline-block;margin-right:8px}#jobs td label{min-height:36px}input[type=checkbox]{width:24px;height:24px}.pager .note{font-size:.82rem}#msg{padding:12px 15px}#msg a{margin:5px 0 0;display:block}.button{padding-inline:12px}.actions .group{gap:7px}.metrics div{padding:12px 10px}}
+@media print{body{background:white;font-size:10pt}header,#exercise,.button,footer,.noprint{display:none}.metrics{display:none}main{width:100%;padding:0}h1{font-size:18pt}tr{break-inside:avoid}.guide{padding:6px 0;border:0}#answerZone{display:block}td,th{padding-block:5px}}
+</style>
+</head>
+<body>
+<header><div><strong>Field service practice</strong><a href="field-service-worklist.html">Open estimate example</a></div></header>
+<main>
+<p class="eyebrow">CRM migration &nbsp; / &nbsp; Fictional records</p>
+<div class="row"><h1>Can you trust the import?</h1><a class="button" id="download" href="data:application/zip;base64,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" download="WO1-48-000513-exercise.zip">Download practice CSVs (.zip)</a></div>
+<p class="lede">An office moved 48 work orders to a new system. Each customer’s job count and total still match, even when grouped by status. Check whether every job made it across correctly.</p>
+<div class="metrics" aria-label="Control totals">
+<div><span>Original jobs</span><b>48</b></div><div><span>Rows imported</span><b>48</b></div>
+<div><span>Value in each file</span><b>$181,395.44</b></div><div><span>Totals by account</span><b>Match</b></div>
+</div>
+<noscript><p>Download the exercise ZIP above. Enable JavaScript to compare records and check your answers here.</p></noscript>
+<section class="panel" id="exercise" aria-labelledby="title" hidden>
+<div class="pad"><h2 id="title">Flag every job that needs review</h2>
+<p id="task">Read each pair from source to import. Check the customer ID, service, status, amount and number of copies. Use the same job ID once, even for repeated rows.</p></div>
+<div class="actions"><strong id="counter" aria-live="polite"></strong><div class="group"><button id="score">Check flags</button><button class="secondary" id="restart">Start over</button></div><a href="#answerZone" id="reveal">Reveal key</a></div>
+<div role="status" id="msg" aria-live="polite"></div>
+<table id="jobs" aria-label="Work orders matched on job ID"><thead><tr><th scope="col">Flag job</th><th scope="col">Customer ID</th><th scope="col">Service</th><th scope="col">Status</th><th scope="col">Value (USD)</th></tr></thead><tbody></tbody></table>
+<div class="row pager"><span class="note" id="range" aria-live="polite"></span><div class="group"><button id="prev" class="secondary">Previous</button><button id="next" class="secondary">Next</button><button id="finish">Check flags</button></div></div>
+</section>
+<details class="guide noprint"><summary>Try this in a spreadsheet</summary>
+<p>The ZIP contains the assignment and three UTF-8 CSVs. Open the job files as separate sheets named <code>source_jobs</code> and <code>imported_jobs</code>. Keep the originals. Use the customer file to look up display names, which may repeat.</p>
+<p>In the source sheet, put the first formula in F2 to count each imported ID. In G2, use the second formula to check all five fields. Fill down through row 49.</p>
+<pre class="sample">=COUNTIF(imported_jobs!$A$2:$A$49,A2)</pre>
+<pre class="sample">=IF(F2&lt;&gt;1,"CHECK COUNT",IF(COUNTIFS(imported_jobs!$A$2:$A$49,A2,imported_jobs!$B$2:$B$49,B2,imported_jobs!$C$2:$C$49,C2,imported_jobs!$D$2:$D$49,D2,imported_jobs!$E$2:$E$49,E2)=1,"MATCH","REVIEW"))</pre>
+<p>Check the other direction too. In the imported sheet, use <code>=COUNTIF(source_jobs!$A$2:$A$49,A2)</code> and fill down. A zero means a new ID has appeared. These formulas use English function names and commas. The files store USD as whole cents.</p>
+</details>
+<details id="answerZone" class="guide" hidden><summary>Answer key and next steps</summary>
+<p id="solution"></p>
+<table id="findings" aria-label="Affected jobs and expected corrections"><thead><tr><th scope="col">Job ID</th><th scope="col">Finding</th><th scope="col">Field</th><th scope="col">Source</th><th scope="col">Imported</th></tr></thead><tbody></tbody></table>
+<p>Check the link between each job and its account before contacting anyone. Use the stable ID even if names match. Restore missing jobs, remove extra copies in a test workspace, and correct status and amount differences. Rerun the comparison before approval.</p>
+</details>
+<section class="guide noprint"><h2>Planning your own migration?</h2>
+<p>Ask the office which identifiers survive an import and who can confirm a changed link. Agree on a cutoff before comparing the exports. This exercise uses fictional records only and cannot check a live CRM.</p>
+<p>For a separate written review, <a href="mailto:orderreliabilitysprint@gmail.com?subject=Work%20order%20migration%20review&amp;body=Source%20and%20target%20systems%3A%0AApproximate%20job%20count%3A%0AWhich%20IDs%20stay%20the%20same%3A%0A">request a scope by email</a>. Send the two system names, rough job count and which IDs stay the same. Leave out customer details, files and passwords.</p>
+<p>For approved estimates that still need a job or visit, <a href="field-service-worklist.html#after-approval">try the separate estimate handoff example</a>.</p>
+</section>
+</main>
+<footer>Order Reliability Sprint &nbsp; · &nbsp; Exercise WO1-48-000513 &nbsp; · &nbsp; No uploads or sign-in. Your flags clear on reload.</footer>
+<script id="example" type="application/json">{"source":[["WO-126311","AC-00013","Leak check","Canceled","371093"],["WO-834025","AC-00013","Heat pump","Scheduled","658589"],["WO-194870","AC-00004","Flashing","Scheduled","229900"],["WO-449323","AC-00011","Duct work","Canceled","590495"],["WO-152173","AC-00005","Heat pump","Canceled","451124"],["WO-885808","AC-00010","Roof repair","On hold","160931"],["WO-363659","AC-00003","Flashing","On hold","97276"],["WO-526957","AC-00011","Roof repair","Scheduled","321551"],["WO-234635","AC-00013","Air handler","Scheduled","242928"],["WO-101561","AC-00003","Heat pump","Canceled","368397"],["WO-115132","AC-00004","Leak check","Scheduled","238731"],["WO-864066","AC-00004","Air handler","Scheduled","614093"],["WO-569213","AC-00010","Roof repair","Scheduled","415969"],["WO-657329","AC-00001","Leak check","Canceled","293976"],["WO-473740","AC-00013","Heat pump","On hold","700118"],["WO-530368","AC-00013","Roof repair","Canceled","658589"],["WO-871492","AC-00007","Flashing","On hold","222150"],["WO-425268","AC-00011","Heat pump","Scheduled","24950"],["WO-571556","AC-00013","Leak check","Scheduled","360679"],["WO-113241","AC-00004","Roof repair","Canceled","221357"],["WO-930770","AC-00001","Air handler","Canceled","302426"],["WO-929877","AC-00002","Heat pump","On hold","522891"],["WO-889214","AC-00012","Roof repair","On hold","735757"],["WO-249139","AC-00016","Air handler","Scheduled","605141"],["WO-623713","AC-00008","Flashing","Canceled","167257"],["WO-512416","AC-00006","Air handler","Scheduled","215650"],["WO-268458","AC-00003","Roof repair","On hold","245490"],["WO-595489","AC-00007","Heat pump","Canceled","745053"],["WO-153803","AC-00010","Duct work","Completed","270591"],["WO-992895","AC-00001","Heat pump","On hold","128428"],["WO-533801","AC-00016","Roof repair","Scheduled","415969"],["WO-118690","AC-00009","Duct work","Completed","602123"],["WO-435896","AC-00013","Duct work","Scheduled","239162"],["WO-225429","AC-00011","Duct work","Scheduled","167863"],["WO-173684","AC-00001","Flashing","Canceled","558160"],["WO-800548","AC-00002","Duct work","Scheduled","554029"],["WO-527854","AC-00004","Roof repair","Scheduled","614124"],["WO-915382","AC-00011","Heat pump","Scheduled","24950"],["WO-372403","AC-00001","Roof repair","On hold","298399"],["WO-197687","AC-00004","Heat pump","On hold","593427"],["WO-824142","AC-00009","Flashing","Canceled","221793"],["WO-581577","AC-00014","Duct work","Canceled","288104"],["WO-110971","AC-00001","Roof repair","Completed","430981"],["WO-995957","AC-00002","Leak check","Completed","13117"],["WO-510302","AC-00002","Leak check","Completed","507880"],["WO-928485","AC-00006","Duct work","Scheduled","670531"],["WO-220206","AC-00001","Air handler","On hold","561505"],["WO-957881","AC-00003","Leak check","Scheduled","195847"]],"imported":[["WO-194870","AC-00004","Flashing","Scheduled","229900"],["WO-928485","AC-00006","Duct work","Scheduled","670531"],["WO-889214","AC-00012","Roof repair","On hold","735757"],["WO-115132","AC-00004","Leak check","Scheduled","238731"],["WO-449323","AC-00011","Duct work","Canceled","590495"],["WO-435896","AC-00013","Duct work","Scheduled","239162"],["WO-657329","AC-00001","Leak check","Canceled","293976"],["WO-530368","AC-00013","Roof repair","Scheduled","658589"],["WO-915382","AC-00011","Heat pump","Scheduled","24950"],["WO-623713","AC-00008","Flashing","Canceled","167257"],["WO-800548","AC-00002","Duct work","Scheduled","554029"],["WO-126311","AC-00013","Leak check","Canceled","371093"],["WO-101561","AC-00003","Heat pump","Canceled","368397"],["WO-220206","AC-00001","Air handler","On hold","561505"],["WO-957881","AC-00003","Leak check","Scheduled","195847"],["WO-581577","AC-00014","Duct work","Canceled","288104"],["WO-885808","AC-00010","Roof repair","On hold","160931"],["WO-113241","AC-00004","Roof repair","Canceled","221357"],["WO-834025","AC-00013","Heat pump","Canceled","658589"],["WO-595489","AC-00007","Heat pump","Canceled","745053"],["WO-510302","AC-00002","Leak check","Completed","507880"],["WO-473740","AC-00013","Heat pump","On hold","700118"],["WO-372403","AC-00001","Roof repair","On hold","298399"],["WO-915382","AC-00011","Heat pump","Scheduled","24950"],["WO-929877","AC-00002","Heat pump","On hold","522891"],["WO-864066","AC-00004","Air handler","Scheduled","614094"],["WO-526957","AC-00011","Roof repair","Scheduled","321551"],["WO-152173","AC-00005","Heat pump","Canceled","451124"],["WO-871492","AC-00007","Flashing","On hold","222150"],["WO-118690","AC-00009","Duct work","Completed","602123"],["WO-992895","AC-00001","Heat pump","On hold","128428"],["WO-824142","AC-00009","Flashing","Canceled","221793"],["WO-533801","AC-00010","Roof repair","Scheduled","415969"],["WO-995957","AC-00002","Leak check","Completed","13117"],["WO-268458","AC-00003","Roof repair","On hold","245490"],["WO-153803","AC-00010","Duct work","Completed","270591"],["WO-512416","AC-00006","Air handler","Scheduled","215650"],["WO-363659","AC-00003","Flashing","On hold","97276"],["WO-173684","AC-00001","Flashing","Canceled","558160"],["WO-249139","AC-00016","Air handler","Scheduled","605141"],["WO-527854","AC-00004","Roof repair","Scheduled","614123"],["WO-569213","AC-00016","Roof repair","Scheduled","415969"],["WO-234635","AC-00013","Air handler","Scheduled","242928"],["WO-930770","AC-00001","Air handler","Canceled","302426"],["WO-225429","AC-00011","Duct work","Scheduled","167863"],["WO-197687","AC-00004","Heat pump","On hold","593427"],["WO-571556","AC-00013","Leak check","Scheduled","360679"],["WO-110971","AC-00001","Roof repair","Completed","430981"]]}</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const {source,imported}=JSON.parse($("example").textContent);
+const usd=new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"});
+const money=x=>usd.format(Number(x)/100);
+const byId=new Map();
+for(const r of imported){
+ if(!byId.has(r[0]))byId.set(r[0],[]);
+ byId.get(r[0]).push(r);
+}
+const cols=["Flag job","Customer ID","Service","Status","Value (USD)"];
+const legend=["Job ID","Finding","Field","Source","Imported"];
+const issues=[];
+function addRow(table,values,labels,style){
+ const row=document.querySelector("#"+table+" tbody").insertRow();
+ values.forEach((v,i)=>{const el=row.insertCell();el.dataset.label=labels[i];style(el,v,i)});
+}
+function line(el,text,cls="step"){
+ const s=document.createElement("span");s.textContent=text;s.className=cls;el.append(s);
+}
+function diagnose(r){
+ const id=r[0],group=byId.get(id)||[];
+ if(group.length!==1){
+  issues.push([id,group.length?"Repeated job":"Missing job","row_count","1",String(group.length)]);
+  return;
+ }
+ for(let i=1;i<r.length;i++){
+  if(r[i]===group[0][i])continue;
+  const title=["","Wrong account","Service changed","Wrong status","Wrong amount"][i];
+  const field=["","customer_id","service","status","amount_cents"][i];
+  issues.push([id,title,field,r[i],group[0][i]]);
+ }
+}
+source.forEach(diagnose);
+issues.sort((a,b)=>a[0].localeCompare(b[0]));
+const affected=new Set(issues.map(t=>t[0]));
+const flagged=new Set();
+const pageSize=8;
+let offset=0;
+function update(){
+ $("counter").textContent=flagged.size+" flagged across "+source.length+" jobs";
+ $("msg").replaceChildren();
+}
+function paint(){
+ document.querySelector("#jobs tbody").replaceChildren();
+ const rows=source.slice(offset,offset+pageSize);
+ for(const job of rows){
+  const id=job[0],matches=byId.get(id)||[],other=matches[0];
+  addRow("jobs",job,cols,(el,v,i)=>{
+   if(i===0){
+    const label=document.createElement("label"),box=document.createElement("input");
+    box.type="checkbox";box.value=id;box.checked=flagged.has(id);box.autocomplete="off";box.setAttribute("aria-label","Flag "+id);
+    box.onchange=()=>{if(box.checked)flagged.add(id);else flagged.delete(id);update()};
+    label.append(box,document.createTextNode(id));el.append(label);
+    const note=document.createElement("small");note.textContent=matches.length+" imported "+(matches.length===1?"row":"rows");el.append(note);
+   }else{
+    const display=x=>i===4?money(x):x;
+    if(other&&other[i]===v)line(el,display(v));
+    else{
+     line(el,display(v));
+     line(el,"→ "+(other?display(other[i]):"missing"),"step end");
+    }
+   }
+  });
+ }
+ $("range").textContent="Jobs "+(offset+1)+"–"+(offset+rows.length)+" of "+source.length;
+ $("prev").disabled=offset===0;
+ $("next").disabled=offset+pageSize>=source.length;
+}
+function move(delta){
+ offset+=delta;paint();
+ const first=document.querySelector("#jobs input");
+ first.focus({preventScroll:true});
+ $("exercise").scrollIntoView({block:"start"});
+}
+function reveal(){
+ $("answerZone").open=true;
+ $("answerZone").querySelector("summary").focus({preventScroll:true});
+ $("answerZone").scrollIntoView({block:"start"});
+}
+function score(){
+ const hits=[...flagged].filter(x=>affected.has(x)).length,extra=flagged.size-hits,missed=affected.size-hits;
+ const complete=hits===affected.size&&extra===0;
+ const m=$("msg");
+ m.className=complete?"ok":"";
+ const result=document.createElement("strong");result.textContent=hits+" of "+affected.size+" found · "+missed+" missed · "+extra+" extra";
+ const link=document.createElement("a");link.href="#answerZone";link.textContent=complete?"Review the corrections":"Check the answer key";
+ link.onclick=e=>{e.preventDefault();reveal()};
+ m.replaceChildren(result,link);m.scrollIntoView({block:"nearest"});
+}
+$("prev").onclick=()=>move(-pageSize);
+$("next").onclick=()=>move(pageSize);
+$("restart").onclick=()=>{flagged.clear();offset=0;$("answerZone").open=false;update();paint()};
+$("reveal").onclick=e=>{e.preventDefault();reveal()};
+$("score").onclick=$("finish").onclick=score;
+$("solution").textContent="Hold the import. "+affected.size+" jobs need attention. The account swap preserves the value assigned to both customers. The two status changes also cancel out, as do the one-cent errors. A repeated row hides a missing job. Amounts below are in cents.";
+for(const finding of issues)addRow("findings",finding,legend,(e,v)=>{e.textContent=v});
+let open=false;
+window.addEventListener("beforeprint",()=>{open=$("answerZone").open;$("answerZone").open=true});
+window.addEventListener("afterprint",()=>{$("answerZone").open=open});
+$("exercise").hidden=false;
+$("answerZone").hidden=false;
+paint();update();
+</script>
+</body>
+</html>
