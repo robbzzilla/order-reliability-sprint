@@ -54,6 +54,15 @@
     .pilot-links { margin-bottom: .75rem; }
     #pilot textarea { display: block; width: 100%; margin-top: .75rem; padding: .75rem; font: inherit; color: inherit; border: 1px solid var(--muted); border-radius: .4rem; resize: vertical; }
     #pilot textarea:focus-visible { outline: 3px solid #207856; outline-offset: 3px; }
+    #after-approval, #checker-option { scroll-margin-top: 1rem; }
+    #after-approval details { padding: 0; }
+    #after-approval summary { padding: .75rem; border-radius: .7rem; }
+    #after-approval summary span { margin-inline-end: .35rem; font-variant-numeric: tabular-nums; color: var(--accent); }
+    #after-approval details[open] { background: #f1f7f2; border-color: #a7c5b0; }
+    #after-approval details p { margin: 0; padding: 0 .85rem .85rem; }
+    #after-approval nav { margin: .4rem 0 .7rem; gap: 0 1.25rem; }
+    #after-approval a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+    #after-approval .return-link { font-weight: 650; }
     @media (max-width: 34rem) {
       header .wrap { padding-block: 1.65rem; }
       dl { grid-template-columns: repeat(2, 1fr); }
@@ -81,6 +90,7 @@
     <section class="scope" aria-labelledby="checker-option">
       <h2 id="checker-option">Review your own estimate queue</h2>
       <p>The Open Estimate Queue Checker runs offline on a prepared, redacted USD CSV and exports a worklist for one office.</p>
+      <p><a href="#after-approval">See four approved estimates and download the results</a>.</p>
       <p>See the required columns before ordering. <a download="estimate-input-template.csv" href="data:text/csv;charset=utf-8;base64,ZXN0aW1hdGVfa2V5LGN1cnJlbnRfZXN0aW1hdGVfa2V5LHF1b3RlX3ZhbHVlLGN1cnJlbmN5LHF1b3RlX3N0YXR1cyxmb2xsb3d1cF9zdGF0dXMsY29udGFjdF9hbGxvd2VkLGpvYl9tYXRjaCxqb2Jfa2V5LHZpc2l0X3N0YXR1cw0K">Download the blank estimate CSV</a>.</p>
       <p><a href="https://order-reliability-sprint-shop.fourthwall.com/products/open-estimate-queue-checker?utm_source=github&amp;utm_medium=demo&amp;utm_campaign=open-estimate-queue-checker">Buy the Open Estimate Queue Checker on Fourthwall for $99 per location</a>.</p>
       <p>Prefer a written review of one queue? <a href="#pilot">See the $1,500 pilot scope</a>.</p>
@@ -164,6 +174,33 @@
       <summary>Verified closure · 1 estimate</summary>
       <p><strong>Q121 · $1,200.</strong> The office verified a matching job with a dated visit. No action.</p>
     </details>
+
+    <section id="after-approval" aria-labelledby="approval-title">
+      <h2 id="approval-title">Does an approved estimate need a new job?</h2>
+      <p>These four fictional estimates are separate from the worklist above. All four are approved. Open each row to see who acts next.</p>
+      <details open>
+        <summary><span>Q201</span> The job field is blank</summary>
+        <p><strong>Office</strong> &middot; Check the job list and schedule. A blank field alone cannot tell you whether someone already opened a job.</p>
+      </details>
+      <details>
+        <summary><span>Q202</span> Office confirmed no job</summary>
+        <p><strong>Job creation</strong> &middot; Open a job for Q202. This is the only estimate in this example that needs one.</p>
+      </details>
+      <details>
+        <summary><span>Q203</span> J203 has no visit date</summary>
+        <p><strong>Scheduling</strong> &middot; Book a visit on the existing job J203. Keep the original job number.</p>
+      </details>
+      <details>
+        <summary><span>Q204</span> J204 has a visit date</summary>
+        <p><strong>No action</strong> &middot; Keep the closed review row for your records. The job and visit already match.</p>
+      </details>
+      <p>Compare the four input rows with the worklist the checker exported.</p>
+      <nav aria-label="Approved estimate CSV examples">
+        <a download="approved-estimates.csv" href="data:text/csv;charset=utf-8;base64,ZXN0aW1hdGVfa2V5LGN1cnJlbnRfZXN0aW1hdGVfa2V5LHF1b3RlX3ZhbHVlLGN1cnJlbmN5LHF1b3RlX3N0YXR1cyxmb2xsb3d1cF9zdGF0dXMsY29udGFjdF9hbGxvd2VkLGpvYl9tYXRjaCxqb2Jfa2V5LHZpc2l0X3N0YXR1cw0KUTIwMSxRMjAxLDMyMDAsVVNELGFwcHJvdmVkLHVua25vd24sdW5rbm93bix1bmtub3duLCx1bmtub3duDQpRMjAyLFEyMDIsMzIwMCxVU0QsYXBwcm92ZWQsdW5rbm93bix1bmtub3duLG5vbmUsLHVua25vd24NClEyMDMsUTIwMywzMjAwLFVTRCxhcHByb3ZlZCx1bmtub3duLHVua25vd24sdmVyaWZpZWQsSjIwMyx1bnNjaGVkdWxlZA0KUTIwNCxRMjA0LDMyMDAsVVNELGFwcHJvdmVkLHVua25vd24sdW5rbm93bix2ZXJpZmllZCxKMjA0LHNjaGVkdWxlZA0K">Download the prepared CSV</a>
+        <a download="approved-worklist.csv" href="data:text/csv;charset=utf-8;base64,ZXN0aW1hdGVfa2V5LGN1cnJlbnRfZXN0aW1hdGVfa2V5LHF1b3RlX3ZhbHVlLGN1cnJlbmN5LGRpc3Bvc2l0aW9uLG93bmVyLHJlYXNvbixqb2Jfa2V5DQpRMjAxLFEyMDEsMzIwMC4wMCxVU0QsdmVyaWZ5LE9mZmljZSxDb25maXJtIHRoZSBtYXRjaGluZyBqb2IgYW5kIHZpc2l0IGV2aWRlbmNlLiwNClEyMDIsUTIwMiwzMjAwLjAwLFVTRCxjcmVhdGVfam9iLEpvYiBjcmVhdGlvbixUaGUgb2ZmaWNlIGNvbmZpcm1lZCB0aGF0IG5vIG1hdGNoaW5nIGpvYiBleGlzdHMuLA0KUTIwMyxRMjAzLDMyMDAuMDAsVVNELHNjaGVkdWxlX3Zpc2l0LFNjaGVkdWxpbmcsVGhlIHZlcmlmaWVkIG1hdGNoaW5nIGpvYiBoYXMgbm8gZGF0ZWQgdmlzaXQuLEoyMDMNClEyMDQsUTIwNCwzMjAwLjAwLFVTRCxhdWRpdF9jbG9zZWQsTm9uZSxBIG1hdGNoaW5nIGpvYiBhbmQgZGF0ZWQgdmlzaXQgYXJlIHZlcmlmaWVkLixKMjA0DQo=">Download the worklist CSV</a>
+      </nav>
+      <a class="return-link" href="#checker-option">See the $99 checker and CSV format</a>
+    </section>
 
     <section class="scope" id="pilot" aria-labelledby="pilot-title">
       <h2 id="pilot-title">Request the written pilot scope</h2>
