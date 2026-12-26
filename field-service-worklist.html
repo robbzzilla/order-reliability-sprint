@@ -83,6 +83,27 @@
     #review-change { display: block; margin-top: .95rem; padding: .7rem 1rem; border-radius: .55rem; background: #16382e; color: white; font-weight: 650; font-variant-numeric: tabular-nums; }
     #before-reminders nav { margin: .9rem 0 0; }
     @media (max-width: 25rem) { .quote-card { padding: .65rem; } .quote-card select { font-size: 1rem; } }
+    #day-14 { scroll-margin-top: 1rem; }
+    #day-14 .period { margin: 0 0 .35rem; color: var(--accent); font-size: .85rem; font-weight: 700; }
+    #day-14 .examples { display: grid; gap: .85rem; margin: 1rem 0; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
+    #day-14 .slip { color: white; background: #162d26; border-radius: .65rem; padding: 1rem; }
+    #day-14 dl { grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr)); gap: .35rem .9rem; margin: 0; }
+    #day-14 dl div { grid-column: auto; border: 0; padding: 0; background: transparent; }
+    #day-14 dt { color: #d1e6d6; font-size: .9rem; }
+    #day-14 dd { font-size: clamp(1.25rem, 3vw, 1.65rem); margin-top: 0; }
+    #day-14 .slip p { color: #f5f9f5; padding-top: .7rem; margin-top: .7rem; border-top: 1px dashed #779087; }
+    #day-14 nav { margin: .9rem 0 0; align-items: center; }
+    #day-14 nav a { display: inline-flex; min-height: 2.75rem; align-items: center; font-weight: 650; }
+    @media (max-width: 32rem) {
+      #day-14 dl { grid-template-columns: 1fr; }
+      #day-14 dl div { display: flex; align-items: baseline; gap: .2rem .8rem; flex-wrap: wrap; justify-content: space-between; }
+    }
+    @media print {
+      #day-14 { break-inside: avoid; }
+      #day-14 .slip, #day-14 dt, #day-14 .slip p { color: #111; background: white; }
+      #day-14 .slip { border: 1px solid; }
+      #day-14 nav { display: none; }
+    }
   </style>
 </head>
 <body>
@@ -128,6 +149,7 @@
     <nav aria-label="Worklist sections">
       <a href="#office">Office review</a>
       <a href="#before-reminders">Try a reply or booking</a>
+      <a href="#day-14">Count jobs and payments</a>
       <a href="#handoff">Internal handoffs</a>
       <a href="#verification">Verification</a>
       <a href="#deferred">Deferred and excluded</a>
@@ -286,6 +308,95 @@
       <p>Just switched CRMs? <a href="work-order-rehearsal.html">Try the free 48-job import exercise</a>. See how a missing job and a duplicate can leave the row count unchanged.</p>
       <a class="return-link" href="#checker-option">See the $99 checker and CSV format</a>
     </section>
+
+    <section id="day-14" aria-labelledby="recap-title">
+      <p class="period">Fictional follow-up &nbsp; / &nbsp; Dec 1–15, 2026 &nbsp; / &nbsp; USD</p>
+      <h2 id="recap-title">Two estimates point to one job. What can you count?</h2>
+      <p>Q104 and Q107 total $10,400 in quotes. Both link to job J61 for $6,000. The office followed up on Dec 1 and Dec 4. Its review closes at the end of Dec 15 local time, 14 days after the first action.</p>
+      <noscript><p>For a new job, the office counts J61 once. The same $1,500 receipt appears twice. A separate $500 payment posted on Dec 15 brings the verified total to $2,000. A Dec 16 posting would leave $1,500 in this period.</p></noscript>
+      <div id="recap-demo" hidden>
+        <p>Change the booking date or payment status to see how the totals change.</p>
+        <div class="examples">
+          <div class="quote-card">
+            <label for="job-proof">Job J61 <span>$6,000</span></label>
+            <select id="job-proof" aria-describedby="job-expl">
+              <option value="new">Booked Dec 10</option>
+              <option value="existing">Already booked Nov 30</option>
+              <option value="unknown">Booking date missing</option>
+            </select>
+            <p id="job-expl">Count only jobs first booked during the review period. Check the job history against the starting list.</p>
+          </div>
+          <div class="quote-card">
+            <label for="receipt-proof">Receipt R18 <span>$500</span></label>
+            <select id="receipt-proof" aria-describedby="receipt-expl">
+              <option value="posted">Posted Dec 15</option>
+              <option value="pending">Pending Dec 15</option>
+              <option value="late">Posted Dec 16</option>
+            </select>
+            <p id="receipt-expl">An earlier $1,500 payment posted Dec 11. Its receipt R17 appears twice in the export.</p>
+          </div>
+        </div>
+        <div class="slip" role="status" aria-live="polite" aria-atomic="true">
+          <dl>
+            <div><dt>New jobs</dt><dd id="new-count"></dd></div>
+            <div><dt>Booked value</dt><dd id="new-value"></dd></div>
+            <div><dt>Collected on new jobs</dt><dd id="new-paid"></dd></div>
+          </dl>
+          <p id="recap-note"></p>
+        </div>
+        <nav aria-label="Day 14 results">
+          <a id="recap-csv" download="fictional-day-14.csv">Download the decision record (CSV)</a>
+          <a href="#pilot">Ask about a written review</a>
+        </nav>
+      </div>
+      <p>These figures describe the office’s records. They do not show that follow-up caused the booking. The office confirms all dates and amounts.</p>
+    </section>
+    <script>
+      (() => {
+        const panel = document.getElementById('recap-demo');
+        const job = document.getElementById('job-proof');
+        const receipt = document.getElementById('receipt-proof');
+        function showRecap() {
+          const dated = job.value !== 'unknown';
+          const eligible = job.value === 'new';
+          const posted = receipt.value === 'posted';
+          const cash = 1500 + (posted ? 500 : 0);
+          const money = n => '$' + n.toLocaleString('en-US');
+          const jobNote = {
+            new: 'Both quotes link to J61, so count one new job.',
+            existing: 'J61 was already booked. Exclude the job and its receipts from new work.',
+            unknown: 'Verify the booking date before counting J61 or its receipts as new work.'
+          }[job.value];
+          const paidNote = {
+            posted: 'Count R17 once and R18 once.',
+            pending: 'Count R17 once. R18 is still pending.',
+            late: 'Count R17 once. R18 posted after the cutoff.'
+          }[receipt.value];
+          const totals = dated ? (eligible ? [1, 6000, cash] : [0, 0, 0]) : ['Unverified', 'Unverified', 'Unverified'];
+          document.getElementById('new-count').textContent = totals[0];
+          document.getElementById('new-value').textContent = dated ? money(totals[1]) : totals[1];
+          document.getElementById('new-paid').textContent = dated ? money(totals[2]) : totals[2];
+          document.getElementById('recap-note').textContent = jobNote + ' ' + paidNote + ' By Dec 15 the office collected ' + money(cash) + ' on J61.';
+          const rows = [
+            ['fictional_record', 'id', 'job_id', 'date_local', 'amount_usd', 'evidence'],
+            ['office_action', 'Q104', 'J61', '2026-12-01', 4100, 'quote only'],
+            ['office_action', 'Q107', 'J61', '2026-12-04', 6300, 'quote only'],
+            ['booking', 'J61', 'J61', {new:'2026-12-10', existing:'2026-11-30', unknown:''}[job.value], 6000, jobNote],
+            ['receipt', 'R17', 'J61', '2026-12-11', 1500, 'posted'],
+            ['receipt', 'R17', 'J61', '2026-12-11', 1500, 'duplicate row excluded'],
+            ['receipt', 'R18', 'J61', receipt.value === 'late' ? '2026-12-16' : '2026-12-15', 500, receipt.selectedOptions[0].textContent],
+            ['cutoff', '', 'J61', '2026-12-15', cash, 'office receipts on J61 through end of day'],
+            ['new_jobs', '', '', '2026-12-15', totals[1], 'new jobs counted = ' + totals[0]],
+            ['new_job_receipts', '', '', '2026-12-15', totals[2], 'posted on new jobs within the period']
+          ];
+          const csv = rows.map(row => row.map(x => '"' + String(x).replaceAll('"','""') + '"').join(',')).join('\r\n');
+          document.getElementById('recap-csv').href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv + '\r\n');
+        }
+        panel.addEventListener('change', showRecap);
+        showRecap();
+        panel.hidden = false;
+      })();
+    </script>
 
     <section class="scope" id="pilot" aria-labelledby="pilot-title">
       <h2 id="pilot-title">Request the written pilot scope</h2>
