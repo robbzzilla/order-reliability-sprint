@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Check two fictional Shopify returns against the refund transactions and warehouse postings. Spot a duplicate row, a pending refund and a location mismatch. No uploads.">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<title>Shopify returns reconciliation example · Order Reliability Sprint</title>
+<style>
+*{box-sizing:border-box}
+:root{background:#f3f3eb;color:#182e2c;font:100%/1.5 system-ui,sans-serif;--edge:#cbd5cd;--ink:#103c34;--green:#07624d;--soft:#dff3e8;--orange:#8c3818;--warn:#fff0d8}
+body{margin:0}
+a{color:var(--green);text-underline-offset:.19em}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #a53b00;outline-offset:4px}
+main,.brand,footer{width:min(1080px,92%);margin:auto}
+.brand,footer,.line,.figures,.tabs{display:flex;align-items:center;justify-content:space-between;gap:.85rem;flex-wrap:wrap}
+.brand{padding:1.25rem 0;border-bottom:1px solid var(--edge);font-size:.88rem}
+.brand b{display:flex;align-items:center;gap:.7rem}
+.logo{display:inline-block;width:1.3rem;height:1.3rem;border:3px solid var(--ink);border-radius:50%;position:relative}
+.logo:after{content:"";position:absolute;left:.22rem;top:.22rem;width:.45rem;height:.45rem;border-radius:50%;background:#db561e}
+h1,h2,h3,p,dl,dd{margin:0}
+h1,h2,h3{color:var(--ink);text-wrap:balance}
+h1{font:normal clamp(2.35rem,5.2vw,4.5rem)/1.04 Georgia,serif;letter-spacing:-.046em;margin:.54rem 0 .95rem}
+h2{font:normal clamp(1.7rem,3.1vw,2.35rem)/1.08 Georgia,serif;letter-spacing:-.035em}
+h3{font-size:1.03rem}
+main>header{padding:clamp(1.65rem,4vw,3rem) 0 1.5rem}
+main>header p:last-child{max-width:65ch;font-size:1.1rem}
+.k,dt,.id,.amount,.verdict{font-family:ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums}
+.k,dt{font-size:.8rem;font-weight:bold;text-transform:uppercase;letter-spacing:.07em;color:#3e635c}
+.sheet{background:#fff;box-shadow:0 8px 20px #183b3008;border:1px solid var(--edge);border-radius:1.15rem;overflow:hidden}
+.figures{align-items:stretch;background:var(--ink);color:white;gap:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.figures div{padding:1.2rem 1.55rem;border-left:1px solid #42665e;min-width:0}
+.figures div:first-child{border:none}
+dt{color:#b7e7d5}
+dd{font-weight:560;font-size:.9rem}
+.amount{font-size:clamp(1.85rem,3vw,2.3rem);display:block;font-weight:600;letter-spacing:-.05em;line-height:1.24;margin:.22rem 0}
+.flag{color:#ffd08e}
+.controls{background:#eef5ee;padding:1rem 1.5rem;border-bottom:1px solid var(--edge)}
+fieldset{margin:0;padding:0;border:0;min-inline-size:0}
+legend{padding:0;font-weight:650;margin-bottom:.52rem}
+label,button,.cta,summary{cursor:pointer}
+label,.action,button{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;padding:.62rem .78rem;border:1px solid #aebfb4;background:white;border-radius:.55rem;font:600 .9rem/1.3 system-ui,sans-serif;color:var(--ink);min-height:44px}
+label:has(:checked){background:#d4ecdf;border-color:var(--green)}
+label:hover,button:hover{border-color:var(--green);text-decoration:underline;text-underline-offset:.2em}
+input{margin:0;flex:0 0 auto;width:18px;height:18px;accent-color:var(--green)}
+.tabs{justify-content:flex-start;gap:.55rem}
+button{min-width:5.3rem}
+#reset{margin-left:auto;color:#30534b;background:transparent;border:0;text-decoration:underline}
+#jump{display:inline-block;font-size:.94rem;font-weight:650;margin-top:.6rem}
+.pad{padding:1.5rem}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
+.note{color:#4b625d;font-size:.93rem}
+.row{padding:.85rem 0;display:grid;grid-template-columns:1fr auto;align-items:start;gap:.18rem .55rem;border-bottom:1px dashed var(--edge)}
+.row .note{grid-column:1/-1}
+.id{font-weight:650;letter-spacing:-.03em}
+.verdict{font-size:.84rem;line-height:1.35;font-weight:bold;padding:.24rem .5rem;background:var(--soft);color:var(--green);border-radius:.35rem;max-width:100%}
+.review{color:var(--orange);background:var(--warn)}
+.alt{color:#474c69;background:#eff0f6}
+#decision{border-radius:.65rem;padding:1.3rem 1.5rem;margin-top:1.25rem;background:#f7f7f2;border-left:4px solid var(--ink)}
+#decision p{margin-top:.6rem}
+#decision h2{margin:.3rem 0 .65rem}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:1rem;margin-top:1.2rem}
+details{padding:1.25rem 0;border-bottom:1px solid var(--edge)}
+summary{font-weight:700}
+details p{margin:.68rem 0 0;max-width:82ch}
+.offer{padding:2rem 0;display:grid;grid-template-columns:1fr minmax(15rem,32%);gap:1rem 2rem;align-items:center}
+.offer p{margin-top:.7rem}
+.action{color:white;background:var(--green);border:0;text-decoration:none;padding:1rem 1.2rem;font-size:1rem}
+.action:hover{background:var(--ink)}
+footer{border-top:1px solid var(--edge);padding:1.25rem 0 2rem;color:#475851;font-size:.9rem;align-items:baseline;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+@media(max-width:860px){#reset{margin-left:0}.offer{grid-template-columns:1fr}.figures div{padding:.95rem}.pad{padding:1.2rem}.tabs{display:grid;grid-template-columns:1fr 1fr}.tabs label{justify-content:flex-start}}
+@media(max-width:680px){.pair{grid-template-columns:1fr}.brand{gap:.35rem;padding:1rem 0}.figures div{padding:.94rem .78rem}.figures div:first-child{grid-column:1/-1;border-bottom:1px solid #42665e;display:flex;align-items:baseline;gap:.25rem .7rem;flex-wrap:wrap}.figures div:first-child .amount{display:inline;font-size:1.15rem;letter-spacing:0;margin-right:.34rem}.figures{grid-template-columns:1fr 1fr}.figures div:nth-child(2){border:0}.controls,.pad,#decision{padding:1rem}dt{font-size:.73rem}.tools{align-items:flex-start;gap:.68rem}h1{font-size:2.5rem}#decision{border-left-width:3px}}
+@media(max-width:510px){.tabs{display:flex;flex-direction:column;align-items:stretch;gap:.35rem}.tabs label{width:100%}#reset{align-self:flex-start;min-height:38px;padding:.3rem}.row{font-size:.95rem}.amount{font-size:1.7rem}.offer,.brand{overflow-wrap:anywhere}}
+@media(max-width:365px){.row{grid-template-columns:1fr}.verdict{justify-self:start}.figures{grid-template-columns:1fr}.figures div{padding:.7rem 1rem}.figures div:last-child{border:0;border-top:1px solid #42665e}.figures div dd .amount{font-size:1.24rem;display:inline;margin-right:.5rem}}
+@media print{body,html{font-size:10pt;background:white}main,.brand,footer{width:100%}.controls,.tools,.offer,.brand a,footer{display:none}main>header{padding:1rem 0}h1{font-size:28pt}.figures,.figures dt,.flag{background:#fff;color:#132e28}.figures{border-bottom:1px solid var(--edge)}.row,#decision{break-inside:avoid}.sheet{box-shadow:none}.pad,.figures div{padding:1rem}details{padding:.5rem 0}}
+</style>
+</head>
+<body>
+<div class="brand"><b><span aria-hidden="true" class="logo"></span>Order Reliability Sprint</b><a href="shopify-csv-preflight.html">Product CSV checks</a></div>
+<main>
+<header>
+<p class="k">Shopify returns / Fictional order O901</p>
+<h1>Two returns. Did both clear?</h1>
+<p>Two identical lamps came back in separate shipments. The store approved a $20 refund for each. Both passed inspection. The store expects both on its Resale shelf by noon.</p>
+</header>
+<section class="sheet" aria-label="Returns at the noon cutoff">
+<dl class="figures">
+<div><dt>Approved</dt><dd><span class="amount">$40</span>Two lamps · USD</dd></div>
+<div><dt>Refunds succeeded</dt><dd><span id="paid" class="amount flag">$20</span><span id="payDetail">$20 pending</span></dd></div>
+<div><dt>Posted to Resale</dt><dd><span id="place" class="amount flag">1 of 2</span><span id="placeDetail">1 posted to Hold</span></dd></div>
+</dl>
+<div id="controls" class="controls" hidden>
+<fieldset>
+<legend>Try a different noon snapshot</legend>
+<div class="tabs">
+<label><input type="checkbox" id="done">Refund B1 succeeds</label>
+<label><input type="checkbox" id="restock">P2 posts to Resale</label>
+<label><input type="checkbox" id="missing">Remove the return links</label>
+<button type="button" id="reset">Reset</button>
+</div>
+</fieldset>
+<a href="#decision" id="jump">Review R901-B · 2 checks open ↓</a>
+</div>
+<div class="pad">
+<noscript><p>The original case is shown below. Enable JavaScript to try other outcomes or save the rows.</p></noscript>
+<div class="pair">
+<section>
+<h3>Refund transactions</h3>
+<div class="row"><span class="id">A1 · $20</span><span class="verdict">Success</span><p class="note" data-ref="A">R901-A · shipment 7</p></div>
+<div class="row"><span class="id">A1 · $20</span><span class="verdict alt">Repeat row</span><p class="note">Same ID and details as row 1. Count once.</p></div>
+<div class="row"><span class="id">B1 · $20</span><span id="badgeB" class="verdict review">Pending</span><p class="note" data-ref="B">R901-B · shipment 8</p></div>
+</section>
+<section>
+<h3>Warehouse postings</h3>
+<div class="row"><span class="id">P1 · 1 unit</span><span class="verdict">Resale</span><p class="note" data-ref="A">R901-A · shipment 7</p></div>
+<div class="row"><span class="id">P2 · 1 unit</span><span id="badgeP" class="verdict review">Hold</span><p class="note" data-ref="B">R901-B · shipment 8</p></div>
+<div class="row"><span class="id">Shelf rule</span><span class="verdict alt">By noon</span><p class="note">The warehouse records both lamps as fit for resale.</p></div>
+</section>
+</div>
+<section tabindex="-1" id="decision" role="status" aria-atomic="true">
+<div class="k" id="status">Review · R901-B</div>
+<h2 id="headline">Two checks are still open.</h2>
+<p id="links">R901-A matches. The second return links to B1 and P2.</p>
+<p id="payments">Payments should verify the final status of B1 before any retry. The pending $20 stays open.</p>
+<p id="inventory">Inventory should check why P2 posted to Hold before changing any stock. Two postings alone would miss this.</p>
+</section>
+<div class="tools">
+<button hidden id="download" type="button">Save five evidence rows · CSV</button>
+<span class="note">Fictional data only. No uploads or account access.</span>
+</div>
+</div>
+</section>
+<details>
+<summary>How can both totals look right and a return still be open?</summary>
+<p>Try “Refund B1 succeeds” and leave P2 on Hold. The two distinct successful transactions add up to $40. The warehouse posted two units. Yet one was recorded on the wrong shelf. A successful refund says nothing about that shelf.</p>
+<p>Next, change P2 to Resale and remove the return links. The order totals still match. Without a return key or an approved mapping, identical items and equal amounts cannot tell you which shipment each row belongs to.</p>
+</details>
+<details>
+<summary>What would I need to verify this in a real export?</summary>
+<p>Agree on one cutoff, currency, coverage and restocking policy. The fictional store has two one-unit returns on one order line, one warehouse and two shelf aliases. It uses only refunds to the original payment method. Both export sources cover the full period. The five rows use simplified labels.</p>
+<p>Check return and fulfillment keys, approved allocations, transaction IDs and status, posting IDs, units and location. Treat conflicting rows for one ID as a question for the owner. Check store credit, taxes, fees and exchanges separately. No conclusion here verifies bank settlement or physical placement.</p>
+<p>Shopify references for <a href="https://shopify.dev/docs/api/admin-graphql/latest/objects/Refund">refund status</a>, <a href="https://shopify.dev/docs/api/admin-graphql/latest/objects/ReturnLineItem">return lines</a> and <a href="https://help.shopify.com/en/manual/fulfillment/managing-orders/returns/processing-returns">processing and restocking</a>.</p>
+</details>
+<section class="offer">
+<div><h2>Changing a returns system?</h2><p>For <strong>$1,250 USD</strong>, I compare redacted exports from one Shopify store and one warehouse, up to 30 days or 500 returns, whichever comes first. You get a written list of exceptions with the rows behind each one. Your team controls refunds, stock and customer contact.</p></div>
+<div><a class="action" href="mailto:orderreliabilitysprint@gmail.com?subject=Shopify%20returns%20review%20-%20O901&amp;body=Approximate%20number%20of%20returns%3A%20%0AReview%20window%3A%20%0AWhich%20records%20can%20be%20linked%3F%20%0A">Ask about a written review ↗</a><p class="note">Start with the date range, approximate count and available keys. Please leave out files, customer details and credentials.</p></div>
+</section>
+</main>
+<footer><span>Robert Hampton · Independent service · No Shopify affiliation</span><a href="mailto:orderreliabilitysprint@gmail.com">orderreliabilitysprint@gmail.com</a></footer>
+<script>
+"use strict";
+const byId=id=>document.getElementById(id);
+const ref=key=>byId("missing").checked?"No return link":"R901-"+key+" · shipment "+(key==="A"?"7":"8");
+function show(id,label,ok) {
+  const el=byId(id);
+  el.textContent=label;
+  if(ok!==undefined) el.classList.toggle(el.classList.contains("amount")?"flag":"review",!ok);
+}
+function draw(){
+  const paid=byId("done").checked,stock=byId("restock").checked,missing=byId("missing").checked;
+  show("paid",paid?"$40":"$20",paid);
+  show("payDetail",paid?"Two distinct successes":"$20 pending");
+  show("place",stock?"2 of 2":"1 of 2",stock);
+  show("placeDetail",stock?"Both posted to Resale":"1 posted to Hold");
+  show("badgeB",paid?"Success":"Pending",paid);
+  show("badgeP",stock?"Resale":"Hold",stock);
+  for(const el of document.querySelectorAll("[data-ref]")) el.textContent=ref(el.dataset.ref);
+  show("jump",missing?"Both returns unverified · see why ↓":paid&&stock?"Both returns matched · see how ↓":paid?"Review R901-B · check the shelf ↓":stock?"Review R901-B · check the refund ↓":"Review R901-B · 2 checks open ↓");
+  show("status",missing?"Unverified · Both returns":paid&&stock?"Matched · R901-A and R901-B":"Review · R901-B");
+  show("headline",missing?"The rows lost their link to each return.":paid&&stock?"Both returns match at noon.":paid?"The money matches. One shelf doesn’t.":stock?"Both shelf entries match. One refund is pending.":"Two checks are still open.");
+  show("links",missing?"Keep R901-A and R901-B unverified. Ask for the return-to-shipment mapping and the approved allocation of transaction and posting IDs. The totals apply only to the order.":"R901-A matches. The second return links to B1 and P2.");
+  show("payments",paid?"A1 and B1 succeeded for $40 in all. The repeated A1 row contributes nothing extra.":"Payments should verify the final status of B1 before any retry. The pending $20 stays open.");
+  show("inventory",stock?"Both posting records point to Resale.":"Inventory should check why P2 posted to Hold before changing any stock. Two postings alone would miss this.");
+}
+function download(){
+  const link=key=>byId("missing").checked?["",""]:["R901-"+key,key==="A"?"7":"8"];
+  const a=["refund","A1",...link("A"),"20.00","SUCCESS","",""];
+  const rows=[
+    ["type","record_id","return_id","shipment","amount_usd","status","units","shelf"],
+    a,a,["refund","B1",...link("B"),"20.00",byId("done").checked?"SUCCESS":"PENDING","",""],
+    ["posting","P1",...link("A"),"","","1","Resale"],
+    ["posting","P2",...link("B"),"","","1",byId("restock").checked?"Resale":"Hold"]
+  ];
+  const csv=rows.map((r,i)=>[...(i===0?["fictional_order","cutoff_local"]:["O901","12:00"]),...r].join(",")).join("\r\n")+"\r\n";
+  const aTag=document.createElement("a");
+  aTag.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
+  aTag.download="O901-"+["done","restock","missing"].map(key=>Number(byId(key).checked)).join("")+"-fictional.csv";
+  document.body.append(aTag);aTag.click();aTag.remove();
+  setTimeout(()=>URL.revokeObjectURL(aTag.href),3000);
+}
+byId("controls").addEventListener("change",draw);
+byId("reset").addEventListener("click",()=>{
+  for(const e of document.querySelectorAll("input")) e.checked=false;
+  draw();
+});
+byId("download").addEventListener("click",download);
+window.addEventListener("pageshow",draw);
+draw();
+byId("controls").hidden=byId("download").hidden=false;
+</script>
+</body>
+</html>
