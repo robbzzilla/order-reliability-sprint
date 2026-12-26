@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-AY6icaYhbHsh1/5TIRLlke0CBOT+nnzYDhbuaOHo7cE='; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-lixqIpjwV0Cl/GKKU/R6pdLvtd2K4M7GSfaQ9iA7+Ho='; base-uri 'none'; form-action 'none'; connect-src 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Free Shopify CSV Header Check | Order Reliability Sprint</title>
 <link rel="canonical" href="https://robbzzilla.github.io/order-reliability-sprint/shopify-csv-header-check.html">
@@ -72,7 +72,7 @@ footer{font-size:.93rem;color:#40565a;margin-top:1rem}
 <div class="line"><label for="row">Column names only</label><button id="clear" type="button">Clear</button></div>
 <textarea id="row" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="hint" placeholder="URL handle,Title,Vendor,SKU">URL handle,Title,Vendor,SKU</textarea>
 <small id="hint">Use commas or paste one row from a spreadsheet. Results update as you type.</small>
-<div class="actions"><button type="button" id="gaps">Try missing options</button><button type="button" id="paired">Try paired options</button></div>
+<div class="actions"><button type="button" id="gaps">Try missing options</button><button type="button" id="paired">Try paired options</button><button type="button" id="size">Try incomplete dimensions</button></div>
 <p class="privacy">Your input stays in this tab. There is no upload, storage or store connection. Leave out all product rows and private information.</p>
 </section>
 <section id="result" class="panel" aria-label="Header review">
@@ -83,7 +83,7 @@ footer{font-size:.93rem;color:#40565a;margin-top:1rem}
 <noscript>Turn on JavaScript to use this worksheet.</noscript>
 </section></div>
 <details><summary>What does the worksheet check?</summary>
-<p>It checks Title, URL handle, Vendor, SKU, Weight value (grams) and up to three option name and value pairs. It also flags repeated or empty labels, spacing and a few older names. It uses current English headers and a conservative checklist for variant fields. A flagged column may still be supported by Shopify.</p>
+<p>It checks Title, URL handle, Vendor, SKU, Weight value (grams), Requires shipping, all four packed product size columns and up to three option name and value pairs. It also flags repeated or empty labels, spacing and a few older names. It uses current English headers and a conservative checklist for variant fields. A flagged column may still be supported by Shopify.</p>
 <p>Use one row with up to 300 columns and 16,384 characters. This tool cannot inspect values or predict a successful import. Back up the catalog, review the <a href="https://help.shopify.com/en/manual/products/import-export/using-csv">Shopify CSV rules</a> and check the import preview before making changes.</p>
 </details>
 <footer>
@@ -126,8 +126,9 @@ function review(input, mode) {
   const cells = readHeader(input);
   const notes = [], seen = new Map();
   const options = [1,2,3].flatMap(n => ['Option' + n + ' name','Option' + n + ' value']);
-  const current = ['Title','URL handle','Vendor','SKU','Weight value (grams)', ...options];
-  const old = {handle:'URL handle','variant sku':'SKU','variant grams':'Weight value (grams)'};
+  const packed = ['Packed product length', 'Packed product width', 'Packed product height', 'Packed product dimension unit'];
+  const current = ['Title','URL handle','Vendor','SKU','Weight value (grams)','Requires shipping', ...packed, ...options];
+  const old = {handle:'URL handle','variant sku':'SKU','variant grams':'Weight value (grams)','variant requires shipping':'Requires shipping'};
   const missing = [], blank = [], outside = [], spaces = [];
   cells.forEach((value, n) => {
     const key = value.trim().toLowerCase();
@@ -150,7 +151,10 @@ function review(input, mode) {
   requireField('Title');
   const has = label => seen.has(label);
   const pair = n => has('Option' + n + ' name') || has('Option' + n + ' value');
-  const variant = mode === 'variants' || options.some(has) || has('SKU') || has('Weight value (grams)');
+  const missingSize = packed.filter(name => !has(name));
+  const hasSize = missingSize.length < packed.length;
+  const shipping = has('Requires shipping');
+  const variant = mode === 'variants' || options.some(has) || has('SKU') || has('Weight value (grams)') || hasSize || shipping;
   if (mode !== 'new' || options.some(has)) requireField('URL handle');
   if (variant) {
     const last = pair(3) ? 3 : pair(2) ? 2 : 1;
@@ -158,6 +162,16 @@ function review(input, mode) {
   }
   if (missing.length) notes.unshift('Check for missing columns. Look for ' + missing.join(', ') + '.');
   const scope = [];
+  if (hasSize && missingSize.length) {
+    notes.push('Partial packed size header. To set dimensions, also include ' + missingSize.join(', ') + '.');
+  }
+  if (hasSize) {
+    scope.push('For a shipped variant, supply length, width, height and one unit (cm or in) together. Filling only some of the four cells can prevent the product from importing.');
+    if (mode === 'update') scope.push('On a variant row, four empty size cells can clear the saved dimensions. To keep them, omit all four size columns and keep shipping enabled.');
+  }
+  if (shipping) scope.push(mode === 'update'
+    ? 'Check Requires shipping on each row. A false value clears the saved packed size even if the size columns are absent. Shopify ignores size values on that row.'
+    : 'Shopify ignores packed dimensions on rows where Requires shipping is false.');
   if (variant) scope.push('Check each option pair against a fresh export. Changing option values can recreate variants and change their IDs.');
   if (mode === 'update') scope.push(has('Vendor')
     ? 'Vendor is present. With overwrite on, an empty Vendor cell on a product’s first row can erase its saved vendor.'
@@ -209,6 +223,7 @@ function example(text) { row.value = text; render(); row.focus(); }
 el('clear').onclick = () => example('');
 el('gaps').onclick = () => example('URL handle,Title,Vendor,SKU');
 el('paired').onclick = () => example('URL handle,Title,Option1 name,Option1 value,SKU');
+el('size').onclick = () => example('URL handle,Title,Option1 name,Option1 value,Packed product length,Packed product width,Packed product height,Requires shipping');
 el('copy').onclick = async () => {
   const report = summary;
   try {
