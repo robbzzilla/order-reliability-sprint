@@ -72,6 +72,17 @@
       th:first-child { white-space: nowrap; }
       thead .money { white-space: normal; }
     }
+    #before-reminders { scroll-margin-top: 1rem; }
+    #before-reminders .choices { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); margin-top: 1rem; }
+    .quote-card { min-width: 0; background: #f1f7f2; border-radius: .65rem; padding: .95rem; }
+    .quote-card label { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .2rem .5rem; font-weight: 700; }
+    .quote-card label span { color: var(--muted); font-size: .9rem; font-weight: 500; }
+    .quote-card select { font: inherit; width: 100%; background: white; border: 1px solid var(--muted); padding: .55rem .25rem; margin-block: .6rem .2rem; border-radius: .35rem; color: inherit; }
+    .quote-card select:focus-visible { outline: 3px solid #207856; outline-offset: 3px; }
+    .quote-card strong { color: var(--accent); }
+    #review-change { display: block; margin-top: .95rem; padding: .7rem 1rem; border-radius: .55rem; background: #16382e; color: white; font-weight: 650; font-variant-numeric: tabular-nums; }
+    #before-reminders nav { margin: .9rem 0 0; }
+    @media (max-width: 25rem) { .quote-card { padding: .65rem; } .quote-card select { font-size: 1rem; } }
   </style>
 </head>
 <body>
@@ -116,6 +127,7 @@
 
     <nav aria-label="Worklist sections">
       <a href="#office">Office review</a>
+      <a href="#before-reminders">Try a reply or booking</a>
       <a href="#handoff">Internal handoffs</a>
       <a href="#verification">Verification</a>
       <a href="#deferred">Deferred and excluded</a>
@@ -136,6 +148,78 @@
       </div>
       <p>Prefer a spreadsheet? The <a href="https://order-reliability-sprint-shop.fourthwall.com/products/open-estimate-review-playbook?utm_source=github_pages&amp;utm_medium=field-preview&amp;utm_campaign=open-estimate-playbook">Open Estimate Review Playbook ($29 on Fourthwall)</a> includes a blank CSV worklist, a step-by-step guide and a worked example with ten estimates for one office.</p>
     </section>
+
+    <section id="before-reminders" aria-labelledby="reminder-title">
+      <h2 id="reminder-title">Which quotes stay on the follow-up list?</h2>
+      <p>At export, Q104 and Q107 were both due for review. Try changing what the office learned afterward. In this example, a reply today counts as recent contact.</p>
+      <noscript><p>If Q104 gets a reply, only Q107 ($6,300) remains for review. If Q107 also has a confirmed job and visit, neither quote needs a reminder.</p></noscript>
+      <div id="reminder-demo" hidden>
+        <div class="choices">
+        <div class="quote-card">
+          <label for="change-Q104">Q104 &middot; $4,100 <span>Reply history</span></label>
+          <select id="change-Q104" aria-describedby="route-Q104">
+            <option value="Q104,Q104,4100,USD,sent,due,yes,unknown,,unknown" data-route="office_review" data-action="Review" data-note="The office can consider a reminder.">No change since export</option>
+            <option value="Q104,Q104,4100,USD,sent,recent,yes,unknown,,unknown" data-route="wait" data-action="Wait" data-note="Read the reply before any reminder." selected>Customer replied today</option>
+            <option value="Q104,Q104,4100,USD,sent,unknown,no,unknown,,unknown" data-route="exclude" data-action="Exclude" data-note="Keep this quote off the contact list.">Customer opted out</option>
+            <option value="Q104,Q104,4100,USD,sent,unknown,yes,unknown,,unknown" data-route="verify" data-action="Verify" data-note="Check when the office last sent the quote.">Latest send date unclear</option>
+          </select>
+          <p id="route-Q104" aria-live="polite"><strong></strong> <span></span></p>
+        </div>
+        <div class="quote-card">
+          <label for="change-Q107">Q107 &middot; $6,300 <span>Booking history</span></label>
+          <select id="change-Q107" aria-describedby="route-Q107">
+            <option value="Q107,Q107,6300,USD,sent,due,yes,unknown,,unknown" data-route="office_review" data-action="Review" data-note="The office can consider a reminder.">No change since export</option>
+            <option value="Q107,Q107,6300,USD,revision,unknown,yes,unknown,,unknown" data-route="review_revision" data-action="Revise" data-note="The estimator reviews the requested changes.">Changes requested</option>
+            <option value="Q107,Q107,6300,USD,approved,unknown,yes,unknown,,unknown" data-route="verify" data-action="Verify" data-note="Look for an existing job before opening one.">Approved, link unclear</option>
+            <option value="Q107,Q107,6300,USD,approved,unknown,yes,none,,unknown" data-route="create_job" data-action="Create job" data-note="The office checked and found no matching job.">Approved, no job found</option>
+            <option value="Q107,Q107,6300,USD,approved,unknown,yes,verified,J107,unscheduled" data-route="schedule_visit" data-action="Schedule" data-note="Add a visit to existing job J107.">Job verified, visit pending</option>
+            <option value="Q107,Q107,6300,USD,approved,unknown,yes,verified,J107,scheduled" data-route="audit_closed" data-action="Close review" data-note="J107 already has a visit. No new job is needed.">Job and visit confirmed</option>
+          </select>
+          <p id="route-Q107" aria-live="polite"><strong></strong> <span></span></p>
+        </div>
+        </div>
+        <output id="review-change" for="change-Q104 change-Q107" aria-live="polite"></output>
+        <p>These two fictional rows are separate from the original worklist. The office supplies the latest status. The checker reads a CSV and never sends messages or monitors a live inbox.</p>
+        <nav aria-label="Try this estimate scenario">
+          <a id="reminder-example" download="two-fictional-quotes.csv">Download these two input rows</a>
+          <a href="#checker-option">See the $99 offline checker</a>
+          <a href="#pilot">Request a written review</a>
+        </nav>
+      </div>
+    </section>
+    <script>
+      (() => {
+        const demo = document.getElementById('reminder-demo');
+        const choices = [...demo.querySelectorAll('select')];
+        const header = 'estimate_key,current_estimate_key,quote_value,currency,quote_status,followup_status,contact_allowed,job_match,job_key,visit_status';
+        function refresh() {
+          const lines = [header];
+          const review = [];
+          let total = 0;
+          for (const select of choices) {
+            const choice = select.selectedOptions[0];
+            const [id, , amount] = choice.value.split(',');
+            const result = document.getElementById('route-' + id);
+            result.querySelector('strong').textContent = choice.dataset.action + '.';
+            result.querySelector('span').textContent = choice.dataset.note;
+            lines.push(choice.value);
+            if (choice.dataset.route === 'office_review') {
+              review.push(id);
+              total += Number(amount);
+            }
+          }
+          document.getElementById('review-change').textContent = review.length
+            ? review.join(' and ') + ' for office review · $' + total.toLocaleString('en-US') + ' in quoted work'
+            : 'No quotes left for follow-up review · $0';
+          document.getElementById('reminder-example').href =
+            'data:text/csv;charset=utf-8,' + encodeURIComponent(lines.join('\r\n') + '\r\n');
+        }
+        demo.addEventListener('change', refresh);
+        window.addEventListener('pageshow', refresh);
+        refresh();
+        demo.hidden = false;
+      })();
+    </script>
 
     <section id="handoff">
       <h2>Internal handoffs</h2>
