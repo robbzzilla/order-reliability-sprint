@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-GkKFyiWKz69FfGIFwc9vgEvhIn6bSXBZW0Nqs/Wpin0='; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>ProductCart to Shopify migration checklist | Catalog handoff</title>
+<meta name="description" content="Plan a ProductCart to Shopify move. Check the January 11, 2027 hosting cutoff, sort six catalog exceptions and save a free handoff list without uploading your data.">
+<meta property="og:title" content="ProductCart to Shopify checklist">
+<meta property="og:description" content="Which products need a second look? Save a free handoff list for six migration questions.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://robbzzilla.github.io/order-reliability-sprint/productcart-to-shopify-checklist.html">
+<link rel="canonical" href="https://robbzzilla.github.io/order-reliability-sprint/productcart-to-shopify-checklist.html">
+<style>
+*{box-sizing:border-box}
+:root{font-family:system-ui,-apple-system,sans-serif;font-size:16px;color:#192f36;background:#f4f5ef;line-height:1.5;--ink:#192f36;--sea:#095849;--line:#ced9d3;--faint:#495e62}
+body,h1,h2,h3,p,ul,ol,fieldset,legend{margin:0;padding:0}
+body{padding:21px 20px 38px}
+main,footer,nav{max-width:1100px;margin:auto}
+nav,nav a,button,.act,.lineup{display:flex;align-items:center}
+nav,.lineup{justify-content:space-between;gap:14px}
+nav{margin-bottom:27px;font-size:.88rem;flex-wrap:wrap}
+nav a{gap:10px}
+nav a:first-child{color:var(--ink);text-decoration:none;font-weight:750}
+a{color:var(--sea);text-underline-offset:.19em;text-decoration-thickness:1px;overflow-wrap:anywhere}
+a:hover{text-decoration-thickness:2px}
+:focus-visible,input:focus-visible+span{outline:3px solid #c35617;outline-offset:3px}
+header{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(285px,1fr);align-items:center;gap:32px;margin-bottom:25px}
+.eyebrow{font-size:.735rem;font-weight:750;color:var(--sea);letter-spacing:.13em;text-transform:uppercase}
+h1{font-size:clamp(2.1rem,4vw,3.55rem);letter-spacing:-.048em;line-height:1.09;margin:9px 0 14px;text-wrap:balance}
+h2{font-size:1.32rem;letter-spacing:-.026em;line-height:1.25}
+h3{font-size:1rem;line-height:1.4}
+.lead{max-width:58ch;color:var(--faint);font-size:1.035rem}
+.deadline{border-left:4px solid #d28938;padding:3px 0 4px 18px}
+.deadline strong{display:block;font-size:1.06rem;margin-bottom:6px}
+.deadline p,.hint,.task p,footer{font-size:.91rem;color:var(--faint)}
+[hidden]{display:none!important}.workspace{display:grid;align-items:start;grid-template-columns:1.1fr 1fr;gap:20px}
+.panel,.closing{padding:24px;border:1px solid var(--line);background:white;border-radius:16px;min-width:0}
+.panel .hint,.closing p{margin-top:9px}
+.lineup{flex-wrap:wrap}
+button{font:inherit;font-size:.89rem;font-weight:660;padding:10px 14px;min-height:44px;border:1px solid var(--line);border-radius:9px;background:white;color:var(--sea);cursor:pointer;justify-content:center}
+button:hover,label:hover span{border-color:var(--sea);background:#eef8f3}
+button.primary{background:var(--sea);border-color:var(--sea);color:#fff}
+button.primary:hover{background:#093d36}
+#inputs{margin-top:14px}
+fieldset{border:0;min-width:0}
+legend{font-size:.965rem;font-weight:630;line-height:1.35;max-width:100%}
+.field{border-top:1px solid #e0e7e2;padding:15px 0}
+.field:last-child{padding-bottom:3px}
+.opts{display:flex;gap:6px;margin-top:9px}
+label{cursor:pointer;position:relative;flex:1;min-width:0}
+input[type=radio]{position:absolute;width:1px;height:1px;clip-path:inset(100%)}
+label span{display:grid;place-content:center;min-height:44px;border:1px solid var(--line);border-radius:8px;font-size:.89rem;font-weight:600;text-align:center;color:var(--faint)}
+input:checked+span{color:white;background:var(--sea);border-color:var(--sea)}
+input[value=unknown]:checked+span{background:#edf1ec;color:var(--ink);border-color:#748984;box-shadow:inset 0 0 0 1px #748984}
+#summary{background:#e8f5ed;border:1px solid #abcdbc;padding:12px 14px;border-radius:10px;color:#064638;font-weight:650;margin-top:17px}
+#basis{font-size:.81rem;color:var(--faint);font-weight:520;display:block;margin-top:2px}
+.act{gap:8px;flex-wrap:wrap;margin-top:17px}
+.task{list-style:none;padding:16px 0;border-bottom:1px solid #dce5df;break-inside:avoid}
+.tag{display:inline-block;letter-spacing:.045em;color:var(--sea);font-size:.73rem;font-weight:750;text-transform:uppercase;margin-bottom:4px}
+.todo .tag{color:#894512}
+.task p{margin-top:4px}
+.task:last-child{border-bottom:0;padding-bottom:0}
+#skip{font-size:.865rem;color:var(--faint);margin-top:16px}
+#outcome:focus{outline:none}
+#outcome:focus-visible{outline:3px solid var(--sea);outline-offset:3px}
+.closing{margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:27px}
+.closing p{font-size:.95rem}
+footer{margin-top:20px;line-height:1.7}
+footer p+p{margin-top:6px}
+#jump{display:none}
+@media(min-width:1060px){
+.field fieldset{display:grid;grid-template-columns:1fr 215px;align-items:center;gap:10px}
+.field legend{float:left;width:100%}
+.opts{margin:0}
+}
+@media(max-width:800px){.workspace,header,.closing{grid-template-columns:1fr}header{gap:20px}nav{margin-bottom:20px}#jump{display:inline-flex}.panel,.closing{padding:19px}.field{padding:14px 0}.deadline{padding-left:14px}body{padding:16px 15px 30px}}
+@media(max-width:420px){body{padding:14px 10px}.panel,.closing{padding:16px}.act button{flex:1;font-size:.84rem}.lineup{gap:10px}h2{font-size:1.24rem}button{padding:9px 11px}}
+@media print{body{background:white;padding:0}nav,#choose,.act,.closing,#summary+div,header .lead,footer p:last-child{display:none}main,.workspace,header,.panel{display:block}.panel{border:none;padding:0}body{color:black;line-height:1.2}.eyebrow{display:none}h1{font-size:18pt;margin:0 0 7pt}h2{font-size:13pt}.task{padding:5pt 0}.task .tag{float:right;font-size:8.5pt;margin-top:1pt}.task h3{font-size:10.5pt}.task p{margin-top:2pt;clear:both;line-height:1.24}header{margin-bottom:8pt}#summary,.deadline{border:1px solid #777;background:white;padding:5pt}#summary{font-size:10pt;margin-top:5pt}#basis{display:inline;margin-left:9pt;font-size:9pt}.deadline strong{font-size:11pt;margin-bottom:2pt}header p,.task p,footer,#skip,.deadline p{color:#162e33;font-size:9.8pt}a{color:inherit}.task h3:before{content:"□  "}footer,#skip{margin-top:6pt;line-height:1.25}footer p+p{margin-top:1pt}}
+</style>
+</head>
+<body>
+<nav aria-label="Main"><a href="./"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#095849"/><path d="M7 12h12M7 18h7m5-11 6 5-6 5M13 23h12" fill="none" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Order Reliability Sprint</a><a href="shopify-csv-header-check.html">Free CSV header check</a></nav>
+<main>
+<header><div><p class="eyebrow">Store migration worksheet</p>
+<h1>ProductCart to Shopify checklist</h1>
+<p class="lead">Which items need a second look? Answer six questions to give your migration team a list of checks, owners and evidence to save.</p></div>
+<aside class="deadline"><strong>Export before January 11, 2027</strong>
+<p><a href="https://productcart-kb.nsource.com/kb/productcart-sunset-faq">NetSource’s sunset notice</a> says its hosting ends January 11. Download all store data, including products, customers and orders, before that date. Keep a secure copy you can open independently.</p></aside>
+</header>
+<noscript>Enable JavaScript to build your list, or use the transfer guide below to review your catalog manually.</noscript>
+<div class="workspace" id="work" hidden>
+<section class="panel" id="choose" aria-labelledby="chooseTitle">
+<div class="lineup"><h2 id="chooseTitle">Your catalog</h2><button id="sample" type="button">Try a fictional store</button></div>
+<p class="hint">These checks follow <a href="https://productcart-kb.nsource.com/kb/productcart-to-shopify-data-transfer-process">NetSource’s transfer process</a>. Confirm your provider’s rules if you use a different service. No uploads, storage or login. Save your list before leaving.</p>
+<div id="inputs"></div>
+<div class="act"><button type="button" id="reset">Reset answers</button><a href="#outcome" id="jump">See your handoff list ↓</a></div>
+</section>
+<section class="panel" id="outcome" tabindex="-1" aria-labelledby="outTitle">
+<h2 id="outTitle">Handoff list</h2>
+<div role="status" aria-live="polite" aria-atomic="true" id="summary"><span id="count"></span><span id="basis"></span></div>
+<div class="act"><button type="button" class="primary" id="download">Save list (.txt)</button><button type="button" id="print">Print list</button></div>
+<ul id="tasks"></ul><p id="skip"></p>
+</section></div>
+<section class="closing" aria-label="Shopify next steps">
+<div><h2>Still moving the catalog?</h2><p>Keep the original exports. Match products and variants to Shopify by a stable identifier and review missing or duplicate matches with the migration team. This checklist cannot validate a transfer.</p></div>
+<div><h2>Already editing a Shopify export?</h2><p>Check the <a href="shopify-csv-header-check.html">column names for free</a>. If you have a fresh Shopify Products export and a proposed overwrite for the same store, the <a href="shopify-csv-preflight.html#example-title">$39 offline comparison tool</a> flags Vendor, SKU and option changes. It cannot read a raw ProductCart export or check prices, inventory or images.</p></div>
+</section>
+</main>
+<footer><p>Independent worksheet by Robert Hampton with AI assistance. No affiliation with ProductCart, NetSource or Shopify.</p>
+<p>Sources checked December 26, 2026 · <a href="https://productcart-kb.nsource.com/kb/productcart-sunset-faq">Sunset FAQ</a> · <a href="https://productcart-kb.nsource.com/kb/productcart-to-shopify-data-transfer-process">Transfer process</a> · <a href="https://help.shopify.com/en/manual/products/import-export/using-csv">Shopify product CSV guide</a></p></footer>
+<script>
+const byId=id=>document.getElementById(id);
+const items=[
+ ["More than three option types on a single product?","Extra options","Catalog lead","Color and size count as two types, even with many colors. NetSource skips products with more than three types. List the affected products, choose a new structure and match each source choice to a destination item."],
+ ["Any inactive products you need to keep?","Inactive products","Store owner","Inactive products are excluded. Save a separate list and mark each item for archive or manual restoration."],
+ ["Any quantity discounts or tiered pricing?","Volume pricing","Pricing lead","These rules are excluded. Save the original tiers. After rebuilding, check the price one unit below and at each threshold."],
+ ["Any products with more than nine images?","Extra images","Merchandiser","The transfer includes up to nine images per product, counting the main image. Keep the originals, compare the gallery in order and account for the rest."],
+ ["Any apparel products with sub-products?","Apparel variants","Catalog lead","Apparel sub-products become variants. Compare each size and color with its source SKU. Record missing combinations and verify a sample in the storefront."],
+ ["Any custom fields or features?","Custom data","Migration lead","Confirm each field’s destination with the provider. Save a sample value and check where it appears after transfer. Agree how to preserve exceptions."]
+];
+const fixed=[
+ ["Always","Secure the exports","Store owner","Download all store data before January 11, 2027. Reopen the files securely. Record export times and record counts separately for products, customers and orders."],
+ ["Always","Reconcile the handoff","Migration lead","Agree a cutoff for each batch. Account for changes since export. Match IDs, explain skips and recheck corrections. Ask a named reviewer to sign off on the evidence."]
+];
+const example=["yes","no","yes","unknown","yes","no"];
+const options=[["yes","Yes"],["no","No"],["unknown","Unsure"]];
+const node=(tag,txt,cls="")=>{const n=document.createElement(tag);n.textContent=txt;n.className=cls;return n};
+let mode="Your selections",saved=null;
+const answersNow=()=>items.map((item,i)=>document.querySelector('input[name="q'+i+'"]:checked').value);
+for(const [i,item] of items.entries()){
+ const wrap=node("div","","field"),set=node("fieldset",""),group=node("div","","opts");
+ set.append(node("legend",item[0]));
+ for(const [value,text] of options){
+  const label=node("label",""),radio=document.createElement("input");
+  radio.type="radio";radio.name="q"+i;radio.value=value;radio.checked=value==="unknown";radio.autocomplete="off";
+  label.append(radio,node("span",text));group.append(label);
+ }
+ set.append(group);wrap.append(set);byId("inputs").append(wrap);
+}
+function plan(){
+ const actions=[],questions=[],no=[];
+ for(const [i,row] of items.entries()){
+  const [question,name,owner,step]=row;
+  const answer=document.querySelector('input[name="q'+i+'"]:checked').value;
+  if(answer==="yes") actions.push(["Check",name,owner,step]);
+  else if(answer==="unknown") questions.push(["Confirm",name,owner,question+" "+step]);
+  else no.push(name);
+ }
+ const count=actions.length+" to check · "+questions.length+" to confirm";
+ const basis=mode+" · Two steps apply to every store.";
+ return {count,basis,rows:[fixed[0],...actions,...questions,fixed[1]],skipped:no.length?'You marked “No” for '+no.join(", ")+".":"No categories marked “No”."};
+}
+function render(){
+ const p=plan();byId("count").textContent=p.count;byId("basis").textContent=p.basis;
+ byId("tasks").replaceChildren(...p.rows.map(([verb,name,owner,detail])=>{
+  const li=node("li","",verb==="Always"?"task":"task todo");
+  li.append(node("span",verb+" · "+owner,"tag"),node("h3",name),node("p",detail));
+  return li;
+ }));byId("skip").textContent=p.skipped;
+}
+function setAnswers(answers,name){
+ for(const [i,value] of answers.entries())document.querySelector('input[name="q'+i+'"][value="'+value+'"]').checked=true;
+ mode=name;render();
+}
+byId("inputs").addEventListener("change",()=>{
+ if(mode!=="Your selections") mode="Edited fictional store";
+ render();
+});
+function restore(answers){
+ saved=null;byId("reset").hidden=false;byId("sample").textContent="Try a fictional store";setAnswers(answers,"Your selections");
+}
+byId("reset").addEventListener("click",()=>restore(items.map(()=>"unknown")));
+byId("sample").addEventListener("click",()=>{
+ if(saved){restore(saved);return}
+ saved=answersNow();byId("reset").hidden=true;
+ byId("sample").textContent="Return to my answers";setAnswers(example,"Fictional store");
+});
+byId("print").addEventListener("click",()=>window.print());
+byId("download").addEventListener("click",()=>{
+ const p=plan();
+ const lines=["PRODUCTCART TO SHOPIFY  /  CATALOG HANDOFF",p.count,p.basis,"","Based on NetSource's documented transfer. Confirm any other provider's rules.",""];
+ for(const [verb,name,owner,detail] of p.rows)lines.push("[ ] "+name+"  /  "+verb+"  /  "+owner,detail,"Evidence or decision: _________________________________","");
+ lines.push(p.skipped,"","Reviewer: _____________________   Date: ________________","This worksheet cannot validate a transfer.","",...Array.from(document.querySelectorAll("footer a"),a=>a.href));
+ const a=document.createElement("a"),url=URL.createObjectURL(new Blob([lines.join("\r\n")+"\r\n"],{type:"text/plain;charset=utf-8"}));
+ a.href=url;a.download=mode==="Your selections"?"productcart-handoff.txt":"productcart-example.txt";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1200);
+});
+render();byId("work").hidden=false;
+</script>
+</body>
+</html>
