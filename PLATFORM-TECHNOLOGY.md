@@ -71,6 +71,9 @@ workflow warrants recurring review.
 
 ### Fictional evaluation excerpt
 
+[Compare the three evidence sets and save a sample finding](https://robbzzilla.github.io/order-reliability-sprint/#lost-response).
+The exercise runs in your browser with fictional records. It requires no account or connection to a broker.
+
 An application times out while submitting order C401 and records
 zero fills in each example. What the review can conclude depends on
 the broker evidence and whether the application retried.
