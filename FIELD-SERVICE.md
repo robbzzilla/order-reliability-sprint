@@ -142,6 +142,12 @@ matches before scheduling a follow-up or creating a job.
 | Q042 and a current estimate have the same amount and no verified mapping. | Ask the office to verify the match. |
 | The ID map points Q043 to both S903 and S904. | Ask the office which record owns the follow-up. |
 
+[Try a fictional work order migration](https://robbzzilla.github.io/order-reliability-sprint/work-order-rehearsal.html).
+The source and import each have 48 rows. Every customer’s total matches,
+even by status. Compare job IDs to check who owns each job and whether
+a repeated row hides a missing one. The exercise includes practice CSVs
+and an answer key. A full CRM migration audit would need a separate scope.
+
 ### When a website quote arrives in JobNimbus
 
 RoofQuote PRO can send instant quote details into the JobNimbus activity
