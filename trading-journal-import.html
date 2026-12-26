@@ -50,7 +50,7 @@
     #fit-result { margin: .9rem 0 0; border-left: .25rem solid #20695d; padding-left: .8rem; }
     #fit-result.hold { border-color: #a65000; color: #743700; }
     .schema { display: block; margin: .15rem 0 .6rem; white-space: pre-wrap; overflow-wrap: anywhere; user-select: all; }
-    @media (max-width: 38rem) {
+    @media (max-width: 40rem) {
       .choices button { flex: 1 0 100%; }
       .report table { min-width: 0; font-size: .9rem; }
       .report th, .report td { white-space: normal; overflow-wrap: anywhere; padding: .45rem .25rem; }
@@ -71,6 +71,15 @@
     caption { text-align: left; color: #435c59; padding-bottom: .45rem; }
     details { margin-top: 1rem; }
     summary { cursor: pointer; font-weight: 600; }
+    #fill-replay { scroll-margin-top: 5rem; }
+    #replay-proof { margin: 1rem 0; padding: clamp(.7rem, 2vw, 1rem); background: #f2f7f6; border-radius: .55rem; }
+    .fill-strip { display: grid; grid-template-columns: minmax(4.5rem, 1.6fr) repeat(4, minmax(0, 1fr)); max-width: 29rem; gap: .35rem; align-items: center; }
+    .fill-strip span { background: white; border: 1px solid #bacdc8; border-radius: .35rem; text-align: center; padding: .2rem 0; font: 600 1rem/1.5 ui-monospace, monospace; }
+    .fill-strip .repeat { border: 2px dashed #9b5108; color: #733500; background: #fff3dc; }
+    .fill-strip .restored { color: #105044; background: #d4f3e9; border-color: #397469; }
+    #replay-proof button { margin: .3rem 0; }
+    #sample-files a { display: inline-block; padding-block: .3rem; font-weight: 650; text-underline-offset: .18em; }
+    #sample-files code { overflow-wrap: anywhere; }
     [hidden] { display: none; }
   </style>
 </head>
@@ -90,12 +99,23 @@
     <div class="choices">
       <button type="button" id="mixed" aria-pressed="true">Import with discrepancies</button>
       <button type="button" id="swapped" aria-pressed="false">Same total, swapped fees</button>
+      <button type="button" id="fill-replay" aria-pressed="false">A duplicate hides a missing fill</button>
       <button type="button" id="clean" aria-pressed="false">Clean import</button>
     </div>
     <section class="report" aria-labelledby="report-title">
       <h2 id="report-title">Import report</h2>
       <p id="outcome" role="status"></p>
       <p id="fee-note" hidden>Both files show four fills and $7.50 in total fees. The journal swapped the fees for SIM-A fills F102 and F103. Comparing totals alone would miss both errors.</p>
+      <div id="replay-proof" hidden>
+        <strong>Four rows and $2.00 in fees on each side</strong>
+        <p>In this example B1 and B2 are buys of six and four units. S1 and S2 are separate sales of five units at the same price, each with a 50¢ fee.</p>
+        <div class="fill-strip">
+          <b>Broker</b><span>B1</span><span>B2</span><span>S1</span><span>S2</span>
+          <b>Journal</b><span>B1</span><span>B2</span><span>S1</span><span id="last-sale"></span>
+        </div>
+        <p id="replay-text"></p>
+        <button type="button" id="switch-file">Use corrected journal</button>
+      </div>
       <div id="exceptions" class="table-scroll" tabindex="0" aria-label="Import exceptions">
         <table>
           <caption>Exceptions by account and fill ID</caption>
@@ -103,6 +123,14 @@
           <tbody id="findings"></tbody>
         </table>
       </div>
+      <details id="sample-files" hidden>
+        <summary>Download this fictional CSV pair</summary>
+        <p id="file-label"></p>
+        <p><a id="source-file">Broker CSV</a> &nbsp; · &nbsp; <a id="journal-file">Journal CSV</a></p>
+        <p>Open the files as text to preserve the dates. With the offline app, place them next to <code>verify_import.py</code> and run the following command.</p>
+        <code class="schema" id="sample-command"></code>
+        <p>The CSVs contain IDs, times or dates, quantities and fees. They omit prices and trade direction. Use the individual fills your journal receives before it combines them into trades.</p>
+      </details>
       <details>
         <summary>How this example compares records</summary>
         <p>The broker snapshot includes fills through 18:30 UTC on 18 November 2026. That cutoff is inclusive. The journal groups dates in Asia/Kolkata, where the cutoff is midnight on 19 November.</p>
@@ -166,9 +194,8 @@
   </main>
   <script>
     const cutoff = Date.parse('2026-11-18T18:30:00Z');
-    const tradingDay = new Intl.DateTimeFormat('en-GB', {
-      timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', year: 'numeric'
-    });
+    // For this fixed +05:30 journal, the date changes at 18:30 UTC.
+    const offsetMs = (5 * 60 + 30) * 60000;
     const dollars = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
 
     const broker = [
@@ -183,26 +210,36 @@
       return `${account} / ${id}`;
     }
 
-    const expected = broker.filter(fill => Date.parse(fill.time) <= cutoff).map(fill => ({
-      ...fill, day: tradingDay.format(new Date(fill.time))
-    }));
+    const saleWindow = [
+      { id: 'B1', quantity: 6, fee: 60 }, { id: 'B2', quantity: 4, fee: 40 },
+      { id: 'S1', quantity: 5, fee: 50 }, { id: 'S2', quantity: 5, fee: 50 }
+    ].map((fill, i) => ({ ...fill, account: 'EXAMPLE', time: `2026-11-18T15:0${i}:00Z` }));
+
+    function throughCutoff(source) {
+      return source.filter(fill => Date.parse(fill.time) <= cutoff).map(fill => ({
+        ...fill, day: new Date(Date.parse(fill.time) + offsetMs).toISOString().slice(0, 10)
+      }));
+    }
+    const baseline = throughCutoff(broker);
+    const closes = throughCutoff(saleWindow);
     const examples = {
-      clean: [...expected].reverse(),
+      clean: [...baseline].reverse(),
+      'fill-replay': [closes[0], closes[1], closes[2], closes[2]],
       swapped: [
-        expected[0],
-        { ...expected[1], fee: expected[2].fee },
-        { ...expected[2], fee: expected[1].fee },
-        expected[3]
+        baseline[0],
+        { ...baseline[1], fee: baseline[2].fee },
+        { ...baseline[2], fee: baseline[1].fee },
+        baseline[3]
       ],
       mixed: [
-        expected[0], expected[0],
-        { ...expected[1], day: '18 Nov 2026', fee: null },
-        { ...expected[3], account: 'SIM-C' },
-        { ...broker[4], day: '19 Nov 2026' }
+        baseline[0], baseline[0],
+        { ...baseline[1], day: '2026-11-18', fee: null },
+        { ...baseline[3], account: 'SIM-C' },
+        { ...broker[4], day: '2026-11-19' }
       ]
     };
 
-    function compare(journal) {
+    function compare(journal, expected, broker) {
       const byKey = new Map();
       for (const fill of journal) {
         const key = fillKey(fill);
@@ -248,9 +285,48 @@
       return findings;
     }
 
-    function show(example) {
-      const journal = examples[example];
-      const findings = compare(journal);
+    // All rows come from these fixed examples. No user file is read.
+    function downloads(label, slug, source, journal) {
+      const sourceName = slug + '-broker.csv';
+      const journalName = slug + '-journal.csv';
+      function link(id, filename, dateColumn, rows) {
+        const header = ['account', 'fill_id', dateColumn, 'quantity', 'fee_cents'];
+        const body = rows.map(row => [
+          row.account, row.id, dateColumn === 'executed_at' ? row.time : row.day, row.quantity, row.fee
+        ]);
+        const csv = [header, ...body].map(r => r.join(',')).join('\r\n') + '\r\n';
+        const a = document.getElementById(id);
+        a.download = filename;
+        a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
+      }
+      link('source-file', sourceName, 'executed_at', source);
+      link('journal-file', journalName, 'trade_day', journal);
+      document.getElementById('file-label').textContent = label;
+      document.getElementById('sample-command').textContent =
+        `python verify_import.py ${sourceName} ${journalName} --cutoff 2026-11-18T18:30:00Z --journal-offset=+05:30`;
+      document.getElementById('sample-files').hidden = false;
+    }
+
+    let restored = false;
+    function show(example, corrected = false) {
+      restored = corrected;
+      const replay = example === 'fill-replay';
+      const source = replay ? saleWindow : broker;
+      const expected = replay ? closes : baseline;
+      const journal = corrected ? closes : examples[example];
+      const findings = compare(journal, expected, source);
+      document.getElementById('replay-proof').hidden = !replay;
+      if (replay) {
+        const last = document.getElementById('last-sale');
+        last.textContent = journal[3].id;
+        last.className = corrected ? 'restored' : 'repeat';
+        document.getElementById('replay-text').textContent = corrected
+          ? 'The corrected export contains S2 once. Each ID now matches and the totals stayed the same.'
+          : 'The journal saved S1 twice and lost S2. Ten units bought and ten sold still leave a flat position.';
+        document.getElementById('switch-file').textContent = corrected ? 'Replay the duplicate' : 'Use corrected journal';
+      }
+      downloads(corrected ? 'Corrected journal with both sales' : document.getElementById(example).textContent,
+        corrected ? 'corrected' : example, source, journal);
       document.getElementById('outcome').textContent = findings.length
         ? `${findings.length} exceptions · ${expected.length} expected fills · ${journal.length} journal rows`
         : `All ${expected.length} expected fills match · ${journal.length} journal rows`;
@@ -270,7 +346,10 @@
     for (const name of Object.keys(examples)) {
       document.getElementById(name).addEventListener('click', () => show(name));
     }
-    show('mixed');
+    document.getElementById('switch-file').addEventListener('click', () => {
+      show('fill-replay', !restored);
+    });
+    show(location.hash === '#fill-replay' ? 'fill-replay' : 'mixed');
 
     const fit = document.getElementById('fit');
     const result = document.getElementById('fit-result');
