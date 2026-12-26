@@ -111,16 +111,48 @@ wants reviewed. Keep customer details and exports out of your first email.
 
 ## Digital downloads
 
-- [$39 Mailbox Evidence Checker](https://robbzzilla.github.io/mailbox-evidence-checker-demo/#order) compares mailbox folder counts and aliases using normalized JSON files. [Buy on Fourthwall](https://order-reliability-sprint-shop.fourthwall.com/products/mailbox-migration-evidence-checker?utm_source=github&utm_medium=catalog&utm_campaign=mailbox-evidence-checker).
-- [$69 Mailbox Migration Sign-Off Kit](https://robbzzilla.github.io/mailbox-evidence-checker-demo/#sign-off-kit) includes the checker, an editable evidence workbook, and a one-page sign-off report.
-- [$99 SharePoint Migration Sign-Off](https://github.com/robbzzilla/mailbox-evidence-checker-demo#sharepoint-migration-sign-off) compares a file inventory with SharePoint Migration Tool reports. See the fictional example and one-team download.
-- [$168 Mailbox & SharePoint Migration Sign-Off Bundle](https://order-reliability-sprint-shop.fourthwall.com/products/mailbox-sharepoint-migration-sign-off-bundle?utm_source=github&utm_medium=readme&utm_campaign=migration-signoff-bundle) combines the $69 mailbox kit and $99 SharePoint tool in one checkout.
-- [$29 Open Estimate Review Playbook](FIELD-SERVICE.md#open-estimate-review-playbook) includes a guide, a fictional example, and a blank CSV worklist for one office.
-- [$99 Open Estimate Queue Checker](FIELD-SERVICE.md#open-estimate-queue-checker) turns a redacted estimate CSV into a review worklist for one location. [Buy on Fourthwall](https://order-reliability-sprint-shop.fourthwall.com/products/open-estimate-queue-checker?utm_source=github&utm_medium=catalog&utm_campaign=open-estimate-queue-checker).
-- [$99 Broker Adapter Rehearsal Kit](#broker-adapter-rehearsal-kit) includes five fictional scenarios, a blank evidence log, and a release-decision template.
-- [$299 Trade Import Verifier](https://robbzzilla.github.io/order-reliability-sprint/trading-journal-import.html) compares two mapped fill-level CSVs with offline Python. [Check your CSVs before buying](https://robbzzilla.github.io/order-reliability-sprint/trading-journal-import.html#license). If any timestamp or the cutoff has more than six fractional digits, keep all digits and ask for the exact-cutoff version before ordering.
-- [$249 Broker Order Recovery Tester](#broker-order-recovery-tester) compares recovered orders and fills offline and can run in release CI. [Buy on Fourthwall](https://order-reliability-sprint-shop.fourthwall.com/products/broker-order-recovery-tester?utm_source=github&utm_medium=catalog&utm_campaign=broker-order-recovery-tester).
-- [$39 Shopify Product CSV Preflight](https://robbzzilla.github.io/order-reliability-sprint/shopify-csv-preflight.html) compares two catalog CSVs in an offline browser. See the sample review CSV. [Buy on Fourthwall](https://order-reliability-sprint-shop.fourthwall.com/products/shopify-product-csv-preflight?utm_source=github&utm_medium=catalog&utm_campaign=shopify-csv-preflight).
+Start with a fictional example. Prices are one-time amounts in USD.
+Fourthwall emails the ZIP. Check the file requirements and license on the product page before ordering.
+
+### Mailbox and SharePoint migrations
+
+If you only need to turn folder counts into JSON, use the [free CSV converter](https://robbzzilla.github.io/mailbox-evidence-checker-demo/#converter).
+See why [98 of 98 can still need review](https://robbzzilla.github.io/mailbox-evidence-checker-demo/#example-report).
+
+| What you need | Files and tools | Download |
+| --- | --- | --- |
+| Check folder counts, skipped items and alias destinations | [Redacted JSON and Python 3.11+](https://robbzzilla.github.io/mailbox-evidence-checker-demo/#order) | [Mailbox Migration Evidence Checker · $39](https://order-reliability-sprint-shop.fourthwall.com/products/mailbox-migration-evidence-checker?utm_source=github&utm_medium=catalog&utm_campaign=mailbox-evidence-checker) |
+| Record owners and decisions for a client | Same checker, [Excel workbook and Word report](https://robbzzilla.github.io/mailbox-evidence-checker-demo/#sign-off-kit). Up to 100 checks per workbook copy. | [Mailbox Migration Sign-Off Kit · $69](https://order-reliability-sprint-shop.fourthwall.com/products/mailbox-migration-sign-off-kit?utm_source=github&utm_medium=catalog&utm_campaign=mailbox-migration-sign-off-kit) |
+| Reconcile an inventory with a SharePoint migration | [Inventory and full ItemReport CSVs](https://github.com/robbzzilla/mailbox-evidence-checker-demo#sharepoint-migration-sign-off) from one SharePoint Migration Tool task. [See a retry](https://robbzzilla.github.io/mailbox-evidence-checker-demo/sharepoint-retry.html#demo). | [SharePoint Migration Sign-Off · $99](https://order-reliability-sprint-shop.fourthwall.com/products/sharepoint-migration-sign-off?utm_source=github&utm_medium=catalog&utm_campaign=sharepoint-migration-sign-off) |
+
+**Avoid paying twice.** The $69 kit includes the $39 checker.
+The [Mailbox & SharePoint Migration Sign-Off Bundle · $168](https://order-reliability-sprint-shop.fourthwall.com/products/mailbox-sharepoint-migration-sign-off-bundle?utm_source=github&utm_medium=readme&utm_campaign=migration-signoff-bundle)
+combines the kit and the SharePoint app at their regular total price.
+If you only need the two checks, the $39 checker and $99 app total **$138**.
+If you already own the kit, add only the SharePoint app.
+
+### Roofing and HVAC estimates
+
+[Follow three approved estimates](https://robbzzilla.github.io/order-reliability-sprint/field-service-worklist.html#after-approval) to see when to create a job, schedule a visit or close the review.
+Both options cover one location. Your office handles customer contact.
+
+- **Work by hand.** The [Open Estimate Review Playbook · $29](https://order-reliability-sprint-shop.fourthwall.com/products/open-estimate-review-playbook?utm_source=github&utm_medium=catalog&utm_campaign=open-estimate-review-playbook) has a guide, a blank CSV worklist and a worked example with ten estimates. [See the method](FIELD-SERVICE.md#open-estimate-review-playbook).
+- **Generate the worklist in a browser.** The [Open Estimate Queue Checker · $99](https://order-reliability-sprint-shop.fourthwall.com/products/open-estimate-queue-checker?utm_source=github&utm_medium=catalog&utm_campaign=open-estimate-queue-checker) uses a [prepared USD estimate CSV](FIELD-SERVICE.md#open-estimate-queue-checker). If you use Jobber, [check the four export columns](FIELD-SERVICE.md#preparing-a-jobber-quotes-export) and complete the draft before review.
+
+### Orders, fills and trading journals
+
+Choose by what you can verify. [Two replays can both total ten shares](https://robbzzilla.github.io/order-reliability-sprint/#execution-check) even when one repeats a fill.
+
+- **Record a manual test.** The [Broker Adapter Rehearsal Kit · $99](https://order-reliability-sprint-shop.fourthwall.com/products/broker-adapter-rehearsal-kit?utm_source=github&utm_medium=catalog&utm_campaign=broker-adapter-rehearsal-kit) provides [five fictional cases](#broker-adapter-rehearsal-kit), a CSV log and a decision template. Your team runs the tests.
+- **Test order recovery in CI.** The [Broker Order Recovery Tester · $249](https://order-reliability-sprint-shop.fourthwall.com/products/broker-order-recovery-tester?utm_source=github&utm_medium=catalog&utm_campaign=broker-order-recovery-tester) compares [paired JSON snapshots](one-approval-replay.json) at one cutoff. [Check the input requirements](#broker-order-recovery-tester), including Python 3.10+ and stable execution IDs.
+- **Check a journal import.** The [Trade Import Verifier](https://robbzzilla.github.io/order-reliability-sprint/trading-journal-import.html) costs $299 and compares two mapped, fill-level CSVs with Python 3.10+. It requires whole quantities and a fixed UTC offset. [Check both CSVs first](https://robbzzilla.github.io/order-reliability-sprint/trading-journal-import.html#license). **If a timestamp or cutoff has more than six fractional digits, keep all digits and ask for the exact-cutoff version before ordering.**
+
+### Shopify catalog changes
+
+For column names alone, use the [free header check](https://robbzzilla.github.io/order-reliability-sprint/shopify-csv-header-check.html).
+For row differences, [open the example](https://robbzzilla.github.io/order-reliability-sprint/shopify-csv-preflight.html) and [try a fictional SKU change](https://robbzzilla.github.io/order-reliability-sprint/shopify-csv-preflight.html#sku-recheck).
+[Shopify Product CSV Preflight · $39](https://order-reliability-sprint-shop.fourthwall.com/products/shopify-product-csv-preflight?utm_source=github&utm_medium=catalog&utm_campaign=shopify-csv-preflight) compares the current Products export with the proposed CSV in your browser.
+Both files need `Title` and `URL handle`.
 
 Browse [Broker QA](https://order-reliability-sprint-shop.fourthwall.com/collections/broker-qa), [Migration QA](https://order-reliability-sprint-shop.fourthwall.com/collections/migration-qa), or [Field Service](https://order-reliability-sprint-shop.fourthwall.com/collections/field-service) on Fourthwall. Individual product pages have sample outputs, purchase links, or written ordering details.
 
