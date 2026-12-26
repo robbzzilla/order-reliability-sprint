@@ -53,6 +53,25 @@
     #fill-comparison output { display: block; margin-top: .75rem; }
     #review-request { display: block; width: 100%; font: inherit; margin: .35rem 0 .75rem; }
     #execution-check pre { background: #f1f5f4; padding: .75rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+    #lost-response { scroll-margin-top: 1rem; }
+    #lost-response fieldset { margin: .9rem 0; padding: 0; border: 0; min-width: 0; }
+    #lost-response legend { padding: 0; font-weight: 650; margin-bottom: .45rem; }
+    .evidence-options { display: flex; gap: .5rem; flex-wrap: wrap; }
+    .evidence-options label { display: flex; align-items: center; gap: .5rem; padding: .65rem .8rem;
+      border: 1px solid #99b0ac; border-radius: .45rem; cursor: pointer; }
+    .evidence-options input { margin: 0; accent-color: #135349; width: 1rem; height: 1rem; }
+    .evidence-options label:has(:checked) { border-color: #20695d; box-shadow: inset 0 0 0 1px #20695d;
+      background: #e4f4ee; color: #123d35; }
+    .record-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: .6rem; }
+    .record-pair h3 { margin-bottom: .35rem; }
+    .record-pair p { margin-bottom: .2rem; }
+    .finding { padding: .35rem 0 .35rem .85rem; margin: 1rem 0; border-left: 4px solid #20695d; }
+    .finding:last-child { margin-bottom: .25rem; }
+    .finding p { max-width: 76ch; margin: .2rem 0; }
+    #lost-response .review-note { border-left-color: #ae590a; }
+    #lost-response summary { font-weight: 650; }
+    #lost-response li { margin-bottom: .35rem; }
+    #lost-response .description { padding-bottom: .4rem; }
   </style>
 </head>
 <body>
@@ -61,7 +80,7 @@
       <h1>Broker order recovery walkthrough</h1>
       <p>Can your application lose a fill and still show the right total? Compare the
       broker’s executions with the records saved after reconnecting. All examples are fictional.</p>
-      <p><a href="#execution-check">Try the ten-share test</a> · <a href="#review-scope">Compare the tester and the written review</a></p>
+      <p><a href="#execution-check">Try the ten-share test</a> · <a href="#lost-response">Check a timeout</a> · <a href="#review-scope">Compare the tester and the written review</a></p>
       <p><a href="https://robbzzilla.github.io/order-reliability-sprint/" download="order-recovery-walkthrough.html">Save this free walkthrough for offline use</a></p>
     </header>
     <h2>Choose a scenario set</h2>
@@ -372,6 +391,56 @@
       </details>
       <a href="#review-scope">See the $249 offline tester and team license</a>
     </aside>
+    <aside id="lost-response" aria-labelledby="timeout-title">
+      <h2 id="timeout-title">The app timed out. Did the broker accept the order?</h2>
+      <p>Order <strong>C401</strong> has no reply in the app log. The app shows zero fills.
+      Compare three fictional evidence sets at the same cutoff.</p>
+      <div id="evidence-test" hidden>
+        <fieldset>
+          <legend>Which records do you have?</legend>
+          <div class="evidence-options">
+            <label><input type="radio" name="records" value="broker-evidence-missing" checked>App request only</label>
+            <label><input type="radio" name="records" value="acknowledgement-missing">Broker match, no retry</label>
+            <label><input type="radio" name="records" value="later-retry-observed">Broker match plus a retry</label>
+          </div>
+        </fieldset>
+        <div aria-live="polite" aria-atomic="true">
+          <div class="record-pair">
+            <article><h3>Application log</h3>
+              <p><strong>C401</strong> · Response missing · 0 filled</p>
+              <p id="retry-record"></p>
+            </article>
+            <article><h3>Broker export</h3>
+              <p id="broker-record"></p>
+              <p id="match-scope"></p>
+            </article>
+          </div>
+          <div class="finding" id="record-finding">
+            <h3 id="finding-title"></h3>
+            <p id="finding-reason"></p>
+            <p id="finding-question"></p>
+          </div>
+        </div>
+        <p><a id="case-note" download>Save this finding as text</a> ·
+        <a href="https://raw.githubusercontent.com/robbzzilla/order-reliability-sprint/main/platform-evaluation-example.json">Inspect all three cases in JSON</a></p>
+      </div>
+      <noscript><p>With only the request, the outcome is unverified. A matching broker record shows
+        that the original order is open. A later retry needs separate evidence.</p></noscript>
+      <details>
+        <summary>Two open questions at both cutoffs. What changed?</summary>
+        <div class="description">
+          <p>In a separate fictional review, the first report lists E01 and E02. The second lists E02 and E03.</p>
+          <ul>
+            <li><strong>E01 resolved.</strong> A matching broker record now shows a final status for the original attempt.</li>
+            <li><strong>E02 still open.</strong> The latest export leaves out the route used for the retry.</li>
+            <li><strong>E03 new.</strong> A later request has no confirmed outcome.</li>
+          </ul>
+          <p>Keep the same references across reviews so a team can tell which evidence is still missing.</p>
+        </div>
+      </details>
+      <p class="trace">This example runs locally and never connects to a broker.
+      For a repeat review, <a href="https://github.com/robbzzilla/order-reliability-sprint/blob/main/PLATFORM-TECHNOLOGY.md#start-with-one-workflow">see what to agree on with the engineering reviewer</a>.</p>
+    </aside>
     <aside aria-labelledby="review-scope">
       <h2 id="review-scope">Choose a broker integration review</h2>
       <h3>Run a check in your own test suite</h3>
@@ -461,6 +530,43 @@ Scope and payment approver:</textarea>
       link.href = "data:application/json;charset=utf-8," + encodeURIComponent(sample);
       link.hidden = false;
     }
+
+    // Fictional cases mirrored from platform-evaluation-example.json.
+    const evidenceTest = document.getElementById("evidence-test");
+    const examples = [
+      {"case_id":"acknowledgement-missing","retry":false,"match":"B401","question":null},
+      {"case_id":"later-retry-observed","retry":true,"match":"B401","question":"Can the buyer match the later attempt to its own broker evidence?"},
+      {"case_id":"broker-evidence-missing","retry":null,"match":null,"question":"Can the buyer provide an authorized broker export that covers C401 at the agreed cutoff?"}
+    ];
+    function showEvidence() {
+      const selected = evidenceTest.querySelector("input:checked").value;
+      const record = examples.find(example => example.case_id === selected);
+      const retry = record.retry === null ? "Retry history unavailable." :
+        record.retry ? "A later retry appears in the log." : "No later retry in the log.";
+      const broker = record.match ? record.match + " matches C401. Status at cutoff is open." : "No independent record supplied.";
+      const scope = record.match ? "This match covers the first attempt." : "Broker acceptance and rejection are both unconfirmed.";
+      const title = !record.match ? "Outcome unverified" :
+        record.retry ? "Original order open, retry unresolved" : "Original order accepted and open";
+      const reason = !record.match ? "Zero fills in the app cannot tell you whether the broker received C401." :
+        record.retry ? "The retry needs its own evidence. A retry in the log does not establish a second order." :
+        "The broker record establishes acceptance even though the app missed the reply. The final order status is still unknown.";
+      document.getElementById("retry-record").textContent = retry;
+      document.getElementById("broker-record").textContent = broker;
+      document.getElementById("match-scope").textContent = scope;
+      document.getElementById("record-finding").classList.toggle("review-note", Boolean(record.question));
+      document.getElementById("finding-title").textContent = title;
+      document.getElementById("finding-reason").textContent = reason;
+      document.getElementById("finding-question").textContent = record.question || "";
+      const note = ["Fictional order review | " + record.case_id, "", "Application log",
+        "C401 has no reply. The app reports zero fills.", retry, "", "Broker export",
+        broker, scope, "", title, reason, record.question || "", "", "Illustration only. No live account was checked.", ""];
+      const save = document.getElementById("case-note");
+      save.download = "C401-" + record.case_id + ".txt";
+      save.href = "data:text/plain;charset=utf-8," + encodeURIComponent(note.join("\r\n"));
+    }
+    evidenceTest.addEventListener("change", showEvidence);
+    showEvidence();
+    evidenceTest.hidden = false;
   </script>
 </body>
 </html>
