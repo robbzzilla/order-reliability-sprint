@@ -111,7 +111,7 @@ wants reviewed. Keep customer details and exports out of your first email.
 
 ## Digital downloads
 
-Start with a fictional example. Prices are one-time amounts in USD.
+[Choose a download by task](https://robbzzilla.github.io/order-reliability-sprint/downloads.html) or start with a fictional example. Prices are one-time amounts in USD.
 Fourthwall emails the ZIP. Check the file requirements and license on the product page before ordering.
 
 ### Mailbox and SharePoint migrations
