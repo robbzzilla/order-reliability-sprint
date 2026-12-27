@@ -152,7 +152,7 @@
       <div class="hero">
         <div class="intro">
           <h1>Broker Order Recovery Tester</h1>
-          <p>Can your app lose a fill and still show the right total? Compare the execution IDs after a reconnect. All examples here are fictional.</p>
+          <p>Can your app lose a fill and still show the right total? Compare execution IDs and quantities after a reconnect. Check prices and trade direction separately. All examples are fictional.</p>
         </div>
         <section id="qa7" aria-labelledby="qa7-title" hidden>
           <h2 id="qa7-title">Order QA7 · 10 shares · Filled</h2>
@@ -546,6 +546,7 @@
       <h2 id="review-scope">Choose a broker integration review</h2>
       <h3>Run a check in your own test suite</h3>
       <p>Use two snapshots of the same order at the same cutoff, stable execution IDs and positive whole quantities in a common unit. Your team verifies the source records and decides whether to release.</p>
+      <p id="execution-prices"><strong>Check execution prices separately.</strong> In a fictional order for ten shares, seven fill and three cancel. Seven at $25.00 cost $175.00 before fees. Four at $25.00 and three at $25.01 cost $175.03. Both average prices round to $25.00. Compare each fill with the original execution report.</p>
       <p><a href="https://order-reliability-sprint-shop.fourthwall.com/products/broker-order-recovery-tester?utm_source=github&amp;utm_medium=walkthrough&amp;utm_campaign=broker-order-recovery-tester">Buy the Broker Order Recovery Tester for $249</a>.
       The one-team offline download compares paired order records and gives CI a pass or review result. Requires Python 3.10 or later.
       See the <a href="https://github.com/robbzzilla/order-reliability-sprint/blob/main/README.md#broker-order-recovery-tester">tester guide and fictional results</a>.</p>

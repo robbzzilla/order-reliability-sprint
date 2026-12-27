@@ -44,13 +44,14 @@
     .buy { display: inline-block; padding: .6rem 1rem; border-radius: .4rem; background: #174e45; color: white; font-weight: 650; text-decoration: none; }
     .buy:hover { background: #103e37; }
     #license { scroll-margin-top: 1rem; }
-    .fit-grid { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+    .fit-grid { display: grid; gap: .8rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .fit-grid label { font-weight: 650; }
     .fit-grid select { display: block; width: 100%; min-width: 0; margin-top: .35rem; padding: .55rem .3rem; border: 1px solid #658781; border-radius: .4rem; color: inherit; background: white; font: 400 1rem system-ui, sans-serif; }
     #fit-result { margin: .9rem 0 0; border-left: .25rem solid #20695d; padding-left: .8rem; }
     #fit-result.hold { border-color: #a65000; color: #743700; }
     .schema { display: block; margin: .15rem 0 .6rem; white-space: pre-wrap; overflow-wrap: anywhere; user-select: all; }
     @media (max-width: 40rem) {
+      .fit-grid { grid-template-columns: minmax(0, 1fr); }
       .choices button { flex: 1 0 100%; }
       .report table { min-width: 0; font-size: .9rem; }
       .report th, .report td { white-space: normal; overflow-wrap: anywhere; padding: .45rem .25rem; }
@@ -141,9 +142,19 @@
     <footer>
       <h2 id="license">Will it work with your CSVs?</h2>
       <p>Use one row per execution and the same account and fill IDs in both exports. If your journal groups several fills into one trade, ask about fit before buying.</p>
+      <p><strong>Check prices and trade direction separately.</strong> The verifier compares quantities, dates and fees by account and fill ID. It cannot verify profit and loss. <a href="https://robbzzilla.github.io/order-reliability-sprint/#execution-prices">See how three cents can go missing</a>.</p>
       <section id="fit" class="report" aria-label="CSV fit check" hidden>
         <p style="margin-top:0">No files needed. For precision, count the digits after the seconds in your most precise timestamp, including the cutoff.</p>
         <div class="fit-grid">
+          <label>What needs checking?
+            <select id="fit-purpose">
+              <option value="">Choose your goal</option>
+              <option value="ok">Fills, dates, size or fees</option>
+              <option value="price">Price, side or P&amp;L</option>
+              <option value="both">Both sets of checks</option>
+              <option value="unknown">Unsure</option>
+            </select>
+          </label>
           <label>Rows in both files
             <select id="fit-rows">
               <option value="">Choose row type</option>
@@ -169,7 +180,7 @@
             </select>
           </label>
         </div>
-        <p id="fit-result" role="status" aria-atomic="true">Choose all three answers for a preliminary fit check.</p>
+        <p id="fit-result" role="status" aria-atomic="true">Choose all four answers for a preliminary fit check.</p>
         <a id="fit-contact" href="#fit-help" hidden>Ask about your export format</a>
       </section>
       <p>Map each UTF-8 file to exactly these five columns, in any order. Select a header and copy it as a template.</p>
@@ -355,18 +366,20 @@
     const result = document.getElementById('fit-result');
     const instructions = result.textContent;
     function updateFit() {
+      const purpose = document.getElementById('fit-purpose').value;
       const rows = document.getElementById('fit-rows').value;
       const keys = document.getElementById('fit-keys').value;
       const time = document.getElementById('fit-time').value;
       const limits = [];
+      if (purpose === 'price' || purpose === 'both') limits.push('This tool cannot check execution prices, trade direction, or profit and loss.');
       if (rows === 'grouped') limits.push('A combined trade can hide a repeated or missing fill. Look for an execution-level export.');
       if (keys === 'missing') limits.push('Map both files to the same account and fill IDs. An order ID can cover several fills.');
       if (time === 'precise') limits.push('Keep all digits and ask for the exact-cutoff version. The original ZIP can miss a late fill.');
-      if ([rows, keys, time].includes('unknown')) limits.push('Confirm the export details before ordering.');
+      if ([purpose, rows, keys, time].includes('unknown')) limits.push('Confirm what you need to check and which fields your exports contain.');
       const hold = limits.length > 0;
       result.classList.toggle('hold', hold);
       result.textContent = hold ? 'Wait before buying. ' + limits.join(' ')
-        : rows && keys && time ? 'These three details fit. Check the column formats, date rules and Python version below before ordering.'
+        : [purpose, rows, keys, time].every(value => value === 'ok') ? 'These four details fit. Check the column formats, date rules and Python version below before ordering.'
         : instructions;
       document.getElementById('fit-contact').hidden = !hold;
       document.getElementById('fit-checkout').hidden = hold;
