@@ -152,7 +152,7 @@
       <div class="hero">
         <div class="intro">
           <h1>Broker Order Recovery Tester</h1>
-          <p>Can your app lose a fill and still show the right total? Compare the execution IDs after a reconnect. All examples here are fictional.</p>
+          <p>Can your app lose a fill and still show the right total? Compare execution IDs and quantities after a reconnect. Check prices and trade direction separately. All examples are fictional.</p>
         </div>
         <section id="qa7" aria-labelledby="qa7-title" hidden>
           <h2 id="qa7-title">Order QA7 · 10 shares · Filled</h2>
@@ -179,7 +179,7 @@
             <a class="buy" href="https://order-reliability-sprint-shop.fourthwall.com/products/broker-order-recovery-tester?utm_source=github&amp;utm_medium=walkthrough&amp;utm_campaign=broker-order-recovery-tester">Get the tester · $249</a>
             <a href="#execution-check">Compare both results</a>
           </div>
-          <p>One-time purchase for one team. Run the offline Python 3.10+ checker on your own paired JSON snapshots.</p>
+          <p>One-time purchase for one team. Run the offline Python 3.10+ checker on your own paired JSON snapshots. <a href="https://robbzzilla.github.io/order-reliability-sprint/broker-fill-converter.html">Build a JSON file from fractional fills for free</a>.</p>
         </div>
       </div>
     </header>
@@ -546,6 +546,7 @@
       <h2 id="review-scope">Choose a broker integration review</h2>
       <h3>Run a check in your own test suite</h3>
       <p>Use two snapshots of the same order at the same cutoff, stable execution IDs and positive whole quantities in a common unit. Your team verifies the source records and decides whether to release.</p>
+      <p id="execution-prices"><strong>Check execution prices separately.</strong> In a fictional order for ten shares, seven fill and three cancel. Seven at $25.00 cost $175.00 before fees. Four at $25.00 and three at $25.01 cost $175.03. Both average prices round to $25.00. Compare each fill with the original execution report.</p>
       <p><a href="https://order-reliability-sprint-shop.fourthwall.com/products/broker-order-recovery-tester?utm_source=github&amp;utm_medium=walkthrough&amp;utm_campaign=broker-order-recovery-tester">Buy the Broker Order Recovery Tester for $249</a>.
       The one-team offline download compares paired order records and gives CI a pass or review result. Requires Python 3.10 or later.
       See the <a href="https://github.com/robbzzilla/order-reliability-sprint/blob/main/README.md#broker-order-recovery-tester">tester guide and fictional results</a>.</p>
@@ -579,7 +580,7 @@ Scope and payment approver:</textarea>
     </aside>
     <p><a href="https://robbzzilla.github.io/order-reliability-sprint/platform-evaluation.html#scope">Compare a subscription, a component license and an asset purchase</a>. Choose one path to prepare a written inquiry, or read the <a href="https://github.com/robbzzilla/order-reliability-sprint/blob/main/PLATFORM-TECHNOLOGY.md">trading platform evaluation brief</a>.</p>
       <p><a href="mailto:orderreliabilitysprint@gmail.com?subject=Trading%20platform%20evaluation&amp;body=Hi%20Robert%2C%0D%0A%0D%0AI&#39;d%20like%20to%20discuss%20an%20evaluation%20of%20one%20trading-platform%20workflow.%0D%0A%0D%0ACommercial%20path%20%28subscription%20evaluation%2C%20component%20license%2C%20or%20asset%20purchase%29%3A%0D%0ADeliverable%2C%20required%20rights%20and%20approver%20role%20%28license%20or%20purchase%29%3A%0D%0ABroker%20or%20adapter%3A%0D%0AWorkflow%20to%20evaluate%3A%0D%0AEngineering%20owner%20and%20target%20date%3A%0D%0AEvidence%20available%20for%20evaluation%20%28field%20names%20only%29%3A%0D%0AWho%20would%20commission%20and%20accept%20the%20evaluation%20%28roles%2C%20if%20known%29%3A%0D%0AEvaluation%20budget%2C%20if%20known%3A">Request a written platform evaluation</a> or <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=orderreliabilitysprint%40gmail.com&amp;su=Trading%20platform%20evaluation&amp;body=Hi%20Robert%2C%0D%0A%0D%0AI%27d%20like%20to%20discuss%20an%20evaluation%20of%20one%20trading-platform%20workflow.%0D%0A%0D%0ACommercial%20path%20%28subscription%20evaluation%2C%20component%20license%2C%20or%20asset%20purchase%29%3A%0D%0ADeliverable%2C%20required%20rights%20and%20approver%20role%20%28license%20or%20purchase%29%3A%0D%0ABroker%20or%20adapter%3A%0D%0AWorkflow%20to%20evaluate%3A%0D%0AEngineering%20owner%20and%20target%20date%3A%0D%0AEvidence%20available%20for%20evaluation%20%28field%20names%20only%29%3A%0D%0AWho%20would%20commission%20and%20accept%20the%20evaluation%20%28roles%2C%20if%20known%29%3A%0D%0AEvaluation%20budget%2C%20if%20known%3A">send an evaluation inquiry in Gmail</a>.</p>
-    <p>For one Node.js service, see the <a href="https://github.com/robbzzilla/order-reliability-sprint#fixed-price-development">$250 TypeScript startup validation scope</a>.</p>
+    <p>For Node.js, <a href="https://robbzzilla.github.io/order-reliability-sprint/node-startup-settings.html">compare 50 startup settings cases</a> or see the <a href="https://github.com/robbzzilla/order-reliability-sprint#fixed-price-development">$250 TypeScript startup validation scope</a>.</p>
     <nav aria-label="Other tools">
       <p><a href="https://robbzzilla.github.io/order-reliability-sprint/downloads.html#orders">Compare all ten downloads</a> by task, file requirements and one-time price.</p>
       <p><a href="https://robbzzilla.github.io/order-reliability-sprint/trading-journal-import.html">Preview the $299 Trade Import Verifier</a> with a fictional broker and journal CSV comparison.</p>

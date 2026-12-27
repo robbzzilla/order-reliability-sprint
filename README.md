@@ -149,8 +149,8 @@ Both options cover one location. Your office handles customer contact.
 Choose by what you can verify. [Two replays can both total ten shares](https://robbzzilla.github.io/order-reliability-sprint/#execution-check) even when one repeats a fill.
 
 - **Record a manual test.** The [Broker Adapter Rehearsal Kit · $99](https://order-reliability-sprint-shop.fourthwall.com/products/broker-adapter-rehearsal-kit?utm_source=github&utm_medium=catalog&utm_campaign=broker-adapter-rehearsal-kit) provides [five fictional cases](#broker-adapter-rehearsal-kit), a CSV log and a decision template. Your team runs the tests.
-- **Test order recovery in CI.** The [Broker Order Recovery Tester · $249](https://order-reliability-sprint-shop.fourthwall.com/products/broker-order-recovery-tester?utm_source=github&utm_medium=catalog&utm_campaign=broker-order-recovery-tester) compares [paired JSON snapshots](one-approval-replay.json) at one cutoff. [Check the input requirements](#broker-order-recovery-tester), including Python 3.10+ and stable execution IDs.
-- **Check a journal import.** The [Trade Import Verifier](https://robbzzilla.github.io/order-reliability-sprint/trading-journal-import.html) costs $299 and compares two mapped, fill-level CSVs with Python 3.10+. It requires whole quantities and a fixed UTC offset. [Check both CSVs first](https://robbzzilla.github.io/order-reliability-sprint/trading-journal-import.html#license). **If a timestamp or cutoff has more than six fractional digits, keep all digits and ask for the exact-cutoff version before ordering.**
+- **Test order recovery in CI.** The [Broker Order Recovery Tester · $249](https://order-reliability-sprint-shop.fourthwall.com/products/broker-order-recovery-tester?utm_source=github&utm_medium=catalog&utm_campaign=broker-order-recovery-tester) compares [paired JSON snapshots](one-approval-replay.json) at one cutoff. [Check the input requirements](#broker-order-recovery-tester), including Python 3.10+ and stable execution IDs. Check fill prices and trade direction separately.
+- **Check a journal import.** The [Trade Import Verifier](https://robbzzilla.github.io/order-reliability-sprint/trading-journal-import.html) costs $299 and compares two mapped, fill-level CSVs with Python 3.10+. It requires whole quantities and a fixed UTC offset. It checks dates, quantities and fees. It cannot verify execution prices or profit and loss. [Check both CSVs first](https://robbzzilla.github.io/order-reliability-sprint/trading-journal-import.html#license). **If a timestamp or cutoff has more than six fractional digits, keep all digits and ask for the exact-cutoff version before ordering.**
 
 ### Shopify catalog changes
 
@@ -217,6 +217,9 @@ to a common exact integer unit before preparing the inputs.
 Paste two redacted fill lists for one case or try three fictional examples.
 The free browser tool uses one exact scale and preserves repeated records.
 Keep the filename with the JSON so you know how to convert the units back.
+
+If the execution price matters, [compare the per-fill prices first](https://robbzzilla.github.io/order-reliability-sprint/#execution-prices).
+Two records for seven shares can show the same rounded average price and different costs.
 
 [Preview a complete input file](one-approval-replay.json) and
 [compare four outcomes after a lost acknowledgment](BROKER-REVIEW-EXAMPLE.md#can-one-approval-create-two-orders).
