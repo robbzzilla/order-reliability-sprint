@@ -274,6 +274,10 @@ the test command and results, and a short handoff within five calendar
 days after we agree on scope and I receive the approved code or a minimal
 reproducer. I disclose AI assistance and verify the patch before delivery.
 
+[Try 50 startup cases in your browser](https://robbzzilla.github.io/order-reliability-sprint/node-startup-settings.html).
+Compare an empty port with an explicit zero, inspect two errors in one run,
+or download the fictional cases to check the pinned revision locally.
+
 [See the merged CommonGrants change](https://github.com/common-grants/cg-api-template-hono/pull/4).
 It adds startup configuration validation and documents `DATABASE_URL`
 while preserving database-free startup. The pull request includes
