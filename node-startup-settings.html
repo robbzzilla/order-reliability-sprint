@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What happens when PORT is empty? A Node.js startup test</title>
+<meta name="description" content="Try 50 verified PORT and DATABASE_URL cases from a merged TypeScript change. Compare an empty value with zero, see both errors and take the test cases with you.">
+<link rel="canonical" href="https://robbzzilla.github.io/order-reliability-sprint/node-startup-settings.html">
+<meta property="og:title" content="What happens when PORT is empty?">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://robbzzilla.github.io/order-reliability-sprint/node-startup-settings.html">
+<meta property="og:description" content="Compare 50 verified startup cases in a Node.js API. No credentials required.">
+<meta name="referrer" content="no-referrer">
+<style>
+:root{font:100%/1.55 system-ui,sans-serif;color-scheme:light;--ink:#112e32;--soft:#486263;--green:#006456;--line:#ccdad6;--moss:#e4f1e9;--paper:#f7f9f6;--warn:#973e12;--sun:#ffead3;background:var(--paper);color:var(--ink)}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,header,footer,pre,figure{margin:0}
+body{overflow-wrap:anywhere;padding:0 1.3rem}
+header,footer,main{max-width:65rem;margin:auto}
+header,footer,.brand,nav,.buttons,.key,.footnote{display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;align-items:center}
+header,footer,.footnote{justify-content:space-between}
+header,footer{padding:1.35rem 0;border-bottom:1px solid var(--line);font-size:.93rem}
+footer{border-top:1px solid var(--line);border-bottom:none;color:var(--soft);margin-top:3rem}
+a{color:var(--green);font-weight:650;text-underline-offset:.19em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible,pre:focus-visible{outline:.19rem solid #086ace;outline-offset:.22rem}
+.brand{gap:.64rem;color:var(--ink);text-decoration:none;font-size:1.05rem;font-weight:760;letter-spacing:-.02em}
+.lead{padding:clamp(2rem,4.4vw,3.5rem) 0 1.7rem}
+.kicker,.tag,.num{font:700 .8rem/1.4 ui-monospace,Consolas,monospace;letter-spacing:.055em;text-transform:uppercase;color:var(--green)}
+h1,h2,h3{font-weight:735;text-wrap:balance;line-height:1.16;letter-spacing:-.032em}
+h1{font-size:clamp(2.1rem,5.1vw,3.82rem);max-width:20em;margin:.23em 0 .28em}
+h1 code{font-size:.91em;color:var(--green)}
+h2{font-size:clamp(1.5rem,3vw,2.1rem)}
+h3{font-size:1.22rem}
+.lead p{color:var(--soft);font-size:1.12rem;max-width:64ch}
+code,pre,.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+p code,td code,li code{font-size:.94em;background:#e8efeb;border-radius:.18em;padding:.08em .25em;color:#0a4741}
+.panel{background:white;border:1px solid #becfca;border-radius:1rem;padding:clamp(1rem,3.4vw,2rem);box-shadow:0 .27rem .95rem #112f3310}
+.grid{display:grid;grid-template-columns:minmax(13rem,.9fr) minmax(18rem,1.18fr);gap:2rem}
+label{display:block;font:700 .94rem/1.45 ui-monospace,Consolas,monospace;margin-bottom:.3rem}
+select,button,.cta{border:1px solid #94aaa5;border-radius:.5rem;background:white;color:var(--ink);font:inherit;min-height:2.88rem;max-width:100%;padding:.55rem .78rem;cursor:pointer}
+select{width:100%;font-weight:580}
+label~label{margin-top:1rem}
+small,.micro{display:block;font-size:.92rem;color:var(--soft)}
+.note{margin-top:.86rem}
+.buttons{margin-top:1rem;gap:.58rem 1.12rem}
+button,.cta{font-weight:685;line-height:1.4}
+button:hover{background:var(--moss)}
+.buttons .quiet{border:0;padding:.35rem .2rem;text-decoration:underline;text-underline-offset:.22rem;color:var(--green)}
+.buttons .quiet:hover{background:transparent;text-decoration-thickness:2px}
+.output,pre{background:#112e32;color:#eefaf5;border-radius:.8rem;padding:1.35rem;min-width:0}
+.output{display:flex;flex-direction:column;gap:.9rem}
+.key{gap:.35rem .65rem;color:#c3d7d4;font-size:.86rem;font-weight:580}
+.tag{font-size:.78rem;letter-spacing:.025em;background:#bdeed4;color:#004936;padding:.3rem .63rem;border-radius:.36rem}
+.failed .tag{color:#74320c;background:#ffe2bd}
+.output h2{font-size:clamp(1.4rem,3vw,1.93rem);color:white}
+.output p{color:#d8eae6;font-size:1rem}
+.readout{font:500 .92rem/1.65 ui-monospace,Consolas,monospace;padding: .82rem .95rem;border-radius:.48rem;background:#0a2023;color:#b4eed1;white-space:pre-wrap}
+.failed .readout{color:#ffdaa7}
+.footnote{color:var(--soft);font-size:.9rem;margin-top:1.4rem;padding-top:.95rem;border-top:1px solid var(--line)}
+.content{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(14rem,1fr);gap:clamp(2rem,4vw,3.5rem);align-items:start;margin:2.7rem 0}
+.content article{min-width:0}
+.content p,.proof p,.offer p{margin-top:.84rem}
+section+section{margin-top:2.05rem}
+.num{margin-bottom:.42rem}
+pre{white-space:pre;overflow:auto;font-size:.91rem;line-height:1.61;margin:1rem 0;tab-size:2}
+aside{border-left:2px solid var(--line);padding:0 0 0 1.35rem}
+aside h3{margin-top:1.8rem}
+aside h3:first-child{margin-top:0}
+aside p,aside li{color:var(--soft);font-size:.95rem}
+ul,ol{padding-left:1.4rem;margin:.8rem 0 0}
+li+li{margin-top:.48rem}
+table{border-collapse:collapse;width:100%;margin:.95rem 0;font-size:.94rem}
+th,td{border-bottom:1px solid var(--line);text-align:left;padding:.56rem .45rem;vertical-align:top}
+th{background:#e6eee9}
+.proof{border-top:1px solid var(--line);padding-top:1.8rem}
+.proof>p,.offer p{max-width:72ch}
+.cta{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;background:var(--green);color:white;border-color:var(--green);padding:.7rem 1rem}
+.cta:hover{background:#014d44}
+summary{cursor:pointer;color:var(--green);font-weight:680;text-decoration:underline;text-underline-offset:.25rem}
+details{margin-top:1rem}
+.offer{background:var(--moss);padding:clamp(1.1rem,3vw,2rem);border-radius:.9rem;margin-top:2.5rem}
+[hidden]{display:none!important}
+@media(max-width:48rem){
+ body{padding:0 1rem}.grid,.content{grid-template-columns:minmax(0,1fr);gap:1.4rem}
+ .lead{padding-top:1.8rem}.lead p{font-size:1.02rem}.output,pre{padding:1rem}
+ aside{border:0;padding:1.55rem 0 0;border-top:1px solid var(--line)}
+ .content{margin:2rem 0}header{padding:1rem 0}nav{font-size:.91rem}
+}
+@media(max-width:25rem){
+ body{padding:0 .75rem}.panel{padding:.85rem}th,td{padding:.46rem .26rem}table{font-size:.88rem}
+ .output{padding:.88rem}select{padding:.46rem .3rem}
+}
+@media print{body{padding:0;background:white}.buttons,nav,footer,.cta{display:none}.grid,.content{display:block}.panel,.output,pre,aside,.offer{color:black;background:white;border:1px solid #999;box-shadow:none;break-inside:avoid;padding:.85rem;margin:.7rem 0}.output *{color:black!important;background:white!important}pre{white-space:pre-wrap;overflow-wrap:anywhere}*{color:black}}
+</style>
+</head>
+<body>
+<header>
+<a class="brand" href="https://robbzzilla.github.io/order-reliability-sprint/">
+<svg width="27" height="27" viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#105a50"/><path d="m6 14 4 4 9-10M14 20l8-9" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+Order Reliability Sprint</a>
+<nav aria-label="Article links"><a href="#reproduce">Run the checks</a><a href="#scope">Request a fix</a></nav>
+</header>
+<main>
+<div class="lead">
+<div class="kicker">Node.js · TypeScript · API configuration</div>
+<h1>What happens when <code>PORT</code> is empty?</h1>
+<p>In this API, an empty value selects port 3000. Pass the string “0” and Node lets the operating system pick a port. Try both to see where the paths diverge.</p>
+</div>
+<section id="lab" class="panel" hidden aria-label="Explore recorded startup checks">
+<div class="grid">
+<div>
+<label for="port">PORT</label>
+<select id="port">
+<option value="0">Unset</option>
+<option value="1" selected>Empty string · ""</option>
+<option value="2">Explicit zero · "0"</option>
+<option value="3">Custom · "4200"</option>
+<option value="4">Upper limit · "65535"</option>
+<option value="5">Out of range · "65536"</option>
+<option value="6">Fraction · "1.5"</option>
+<option value="7">Negative · "-1"</option>
+<option value="8">Text · "abc"</option>
+<option value="9">One space · " "</option>
+</select>
+<label for="db">DATABASE_URL</label>
+<select id="db">
+<option value="0">Unset</option>
+<option value="1">Empty string · ""</option>
+<option value="2">PostgreSQL example</option>
+<option value="3">SQLite example</option>
+<option value="4">Invalid · "not-a-url"</option>
+</select>
+<div class="buttons"><button id="both" type="button">Try two errors</button><button id="reset" class="quiet" type="button">Reset</button></div>
+<small class="note">Choose a pair to see the recorded result. All values are fictional. No text entry, network calls or database access.</small>
+</div>
+<div class="output" id="output" role="status" aria-atomic="true">
+<div class="key"><span id="badge" class="tag"></span><span id="case"></span></div>
+<h2 id="headline"></h2>
+<div class="readout" id="readout"></div>
+<p id="meaning"></p>
+</div>
+</div>
+<div class="footnote"><span>50 isolated checks · Node.js 24.14.1 · Zod 4.6.7</span><a href="https://github.com/common-grants/cg-api-template-hono/blob/1f92d0400b620c0e26aef610bf1ed21f9d7388c4/src/env.ts">View the tested source</a></div>
+</section>
+<div class="content">
+<article>
+<section>
+<div class="num">01 &nbsp; The behavior</div>
+<h2>Choose the default before conversion</h2>
+<p>In the <a href="https://github.com/common-grants/cg-api-template-hono/pull/4">merged CommonGrants change</a>, the Hono.js API template accepts a port between 0 and 65535. Zero is a real option. In Node’s TCP server, it asks the operating system to choose an available port. That’s useful for a test server. A health check expecting a fixed port would need to know which one it got.</p>
+<p>Try this in Node. Once you have the number, you can’t tell which string you received.</p>
+<pre tabindex="0" aria-label="Two strings produce the same number"><code>Number("")       // 0
+Number("0")      // 0
+Number("3000")   // 3000</code></pre>
+<p>Zod’s number coercion uses the same conversion. A default applied only to <code>undefined</code> still lets the empty string through. A fallback after conversion can discard an explicit zero. Decide what an absent setting means while the input is still a string.</p>
+<pre tabindex="0" aria-label="Apply the default first"><code>function portCandidate(raw) {
+  if (raw === undefined || raw === "") {
+    return 3000
+  }
+  return Number(raw)
+}</code></pre>
+<p>This example illustrates the order of operations. The actual parser also checks for an integer in range. Its inputs behave as follows.</p>
+<table aria-label="Port values with no database setting">
+<thead><tr><th scope="col">PORT</th><th scope="col">Result</th><th scope="col">Reason</th></tr></thead>
+<tbody>
+<tr><td>Unset or <code>""</code></td><td>3000</td><td>Default selected</td></tr>
+<tr><td><code>"0"</code></td><td>0</td><td>Explicit request</td></tr>
+<tr><td>One space</td><td>0</td><td>Numeric conversion</td></tr>
+<tr><td><code>"65535"</code></td><td>65535</td><td>Upper limit included</td></tr>
+<tr><td><code>"65536"</code></td><td>Error</td><td>Outside range</td></tr>
+</tbody></table>
+<p><strong>One space deserves its own test.</strong> A whitespace-only string has a length, so it reaches the converter. JavaScript then converts it to zero. A team that wants spaces to mean “unset” should put that rule in its specification and tests before changing the parser.</p>
+</section>
+<section>
+<div class="num">02 &nbsp; The failure path</div>
+<h2>Report both problems on the first run</h2>
+<p>Set <code>PORT</code> to <code>abc</code> and <code>DATABASE_URL</code> to <code>not-a-url</code> in the same startup check. The process reports both setting names and exits with status 1. This lets the operator correct both settings in one deployment.</p>
+<p>The template serves bundled sample data, so an absent or empty URL is allowed. A well-formed URL passes a syntax check. A working connection, a supported database driver and permission to read data each need a separate check.</p>
+<p>Run each case in a fresh process. The module evaluates the settings once. A second import in the same process can return the cached result after the environment changes.</p>
+</section>
+</article>
+<aside aria-label="Evidence and limitations">
+<h3>What we tested</h3>
+<p>We ran the merged settings module in 50 isolated Node processes, combining ten port inputs with five database settings. <strong>24 parsed successfully</strong> and 26 stopped with validation errors.</p>
+<p>The interactive panel reads those recorded results. It never launches a server. The upstream test suite separately starts the API entry point with two invalid settings and checks the exit code and both error names.</p>
+<h3>Trace the change</h3>
+<ul>
+<li><a href="https://github.com/common-grants/cg-api-template-hono/blob/1f92d0400b620c0e26aef610bf1ed21f9d7388c4/src/env.ts">Settings parser</a></li>
+<li><a href="https://github.com/common-grants/cg-api-template-hono/blob/1f92d0400b620c0e26aef610bf1ed21f9d7388c4/src/index.ts">Node entry point</a></li>
+<li><a href="https://github.com/common-grants/cg-api-template-hono/blob/1f92d0400b620c0e26aef610bf1ed21f9d7388c4/test/env.test.ts">Regression tests</a></li>
+<li><a href="https://github.com/common-grants/cg-api-template-hono/blob/1f92d0400b620c0e26aef610bf1ed21f9d7388c4/PORTING.md">Porting guide</a></li>
+</ul>
+<h3>Reference</h3>
+<ul>
+<li><a href="https://nodejs.org/api/net.html#serverlistenport-host-backlog-callback">How Node assigns port 0</a></li>
+<li><a href="https://zod.dev/api#coercion">Zod number coercion</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number#number_coercion">JavaScript number conversion</a></li>
+</ul>
+<p>Order Reliability Sprint · December 27, 2026. OpenAI Codex assisted with the contribution, testing and this guide. The independent service below has no affiliation with CommonGrants.</p>
+</aside>
+</div>
+<section id="reproduce" class="proof">
+<div class="num">03 &nbsp; Reproduce the checks</div>
+<h2>Take the cases into a code review</h2>
+<p>Each row pairs fictional inputs with a recorded exit status, parsed port and database presence on success, or the setting names reported on failure. A JSON <code>null</code> input means the setting was absent.</p>
+<div hidden id="dl" class="buttons"><a class="cta" id="matrix" download="startup-cases.json">Download 50 cases · JSON</a><a href="https://github.com/common-grants/cg-api-template-hono/tree/1f92d0400b620c0e26aef610bf1ed21f9d7388c4">Open the exact revision</a></div>
+<noscript><p>The interactive cases and JSON download use JavaScript. You can <a href="https://github.com/common-grants/cg-api-template-hono/blob/1f92d0400b620c0e26aef610bf1ed21f9d7388c4/test/env.test.ts">review the original tests</a> without it.</p></noscript>
+<details id="how">
+<summary>Run a local check against the exact revision</summary>
+<ol>
+<li>Open a clean checkout of <a href="https://github.com/common-grants/cg-api-template-hono/tree/1f92d0400b620c0e26aef610bf1ed21f9d7388c4">revision <code>1f92d04</code></a> using Node 24.14.1 and pnpm 11.20.0. Run <code>pnpm install --frozen-lockfile</code> in the project root. Installation needs network access unless the dependencies are cached.</li>
+<li>Save the JSON from this page in that directory as <code>startup-cases.json</code>. Save the code below as <code>verify-settings.mjs</code> alongside it.</li>
+<li>Run <code>node verify-settings.mjs</code>. The script imports only the settings module from the template and uses a fresh process per row. Expect <code>50 cases passed</code>.</li>
+</ol>
+<pre tabindex="0" aria-label="Local verification script"><code id="runner">import assert from 'node:assert/strict'
+import { spawnSync } from 'node:child_process'
+import { readFileSync } from 'node:fs'
+
+const cases = JSON.parse(readFileSync('startup-cases.json', 'utf8'))
+const probe = `
+  const { env } = await import('./src/env.ts')
+  console.log(JSON.stringify({
+    PORT: env.PORT,
+    database: env.DATABASE_URL === undefined ? 'absent' : 'present'
+  }))
+`
+assert.equal(cases.length, 50)
+for (const [i, row] of cases.entries()) {
+  const env = {}
+  if (process.env.SystemRoot) env.SystemRoot = process.env.SystemRoot
+  if (row.port !== null) env.PORT = row.port
+  if (row.url !== null) env.DATABASE_URL = row.url
+  const r = spawnSync(process.execPath, ['--input-type=module', '-e', probe],
+    { env, encoding: 'utf8', timeout: 10000 })
+  assert.ifError(r.error)
+  assert.equal(r.status, row.code, 'exit in case ' + (i + 1))
+  const parsed = r.stdout.trim() ? JSON.parse(r.stdout) : null
+  assert.deepEqual(parsed, row.settings)
+  const fields = r.stderr.split(/\r?\n/)
+    .filter(line =&gt; /^(PORT|DATABASE_URL):/.test(line))
+    .map(line =&gt; line.split(':')[0])
+  assert.deepEqual(fields, row.errors)
+}
+console.log(cases.length + ' cases passed')</code></pre>
+</details>
+</section>
+<section id="scope" class="offer">
+<div class="num">Independent engineering service</div>
+<h2>TypeScript startup validation · $250 USD</h2>
+<p>For one Node.js service, I’ll update validation for up to two settings, add regression tests and document the accepted values and defaults. You’ll receive the patch, test command, results and a short written handoff within five calendar days after we agree on scope and I receive the approved code or a minimal example.</p>
+<p>Send the setting names, desired behavior and Node version. A public issue or fictional example is enough to start. Keep credentials, connection strings and <code>.env</code> files private. I disclose AI assistance and verify the patch before delivery.</p>
+<div class="buttons"><a class="cta" href="mailto:orderreliabilitysprint@gmail.com?subject=TypeScript%20startup%20validation%20%C2%B7%20written%20scope&amp;body=Hi%20Robert%2C%0D%0A%0D%0AI'd%20like%20to%20check%20fit%20for%20one%20Node.js%20service.%0D%0A%0D%0APublic%20issue%20or%20redacted%20description%3A%0D%0ASetting%20names%20and%20expected%20behavior%20when%20absent%2C%20empty%2C%20valid%20or%20invalid%3A%0D%0ANode.js%20version%20and%20test%20command%3A%0D%0ATarget%20date%20and%20who%20can%20approve%20the%20fix%3A%0D%0A%0D%0AI%20have%20left%20out%20credentials%2C%20connection%20strings%20and%20.env%20files.">Request a written scope</a><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=orderreliabilitysprint%40gmail.com&amp;su=TypeScript%20startup%20validation%20%C2%B7%20written%20scope&amp;body=Hi%20Robert%2C%0D%0A%0D%0AI'd%20like%20to%20check%20fit%20for%20one%20Node.js%20service.%0D%0A%0D%0APublic%20issue%20or%20redacted%20description%3A%0D%0ASetting%20names%20and%20expected%20behavior%20when%20absent%2C%20empty%2C%20valid%20or%20invalid%3A%0D%0ANode.js%20version%20and%20test%20command%3A%0D%0ATarget%20date%20and%20who%20can%20approve%20the%20fix%3A%0D%0A%0D%0AI%20have%20left%20out%20credentials%2C%20connection%20strings%20and%20.env%20files.">Open in Gmail</a></div>
+<p class="micro">orderreliabilitysprint@gmail.com</p>
+</section>
+</main>
+<footer><a href="https://robbzzilla.github.io/order-reliability-sprint/">Order Reliability Sprint</a><a href="https://robbzzilla.github.io/order-reliability-sprint/downloads.html">Explore the offline tools</a></footer>
+<script>
+(() => {
+  "use strict";
+  const all = [{"port":null,"url":null,"code":0,"settings":{"PORT":3000,"database":"absent"},"errors":[]},{"port":null,"url":"","code":0,"settings":{"PORT":3000,"database":"absent"},"errors":[]},{"port":null,"url":"postgresql://db.example.invalid/sample","code":0,"settings":{"PORT":3000,"database":"present"},"errors":[]},{"port":null,"url":"sqlite:local.db","code":0,"settings":{"PORT":3000,"database":"present"},"errors":[]},{"port":null,"url":"not-a-url","code":1,"settings":null,"errors":["DATABASE_URL"]},{"port":"","url":null,"code":0,"settings":{"PORT":3000,"database":"absent"},"errors":[]},{"port":"","url":"","code":0,"settings":{"PORT":3000,"database":"absent"},"errors":[]},{"port":"","url":"postgresql://db.example.invalid/sample","code":0,"settings":{"PORT":3000,"database":"present"},"errors":[]},{"port":"","url":"sqlite:local.db","code":0,"settings":{"PORT":3000,"database":"present"},"errors":[]},{"port":"","url":"not-a-url","code":1,"settings":null,"errors":["DATABASE_URL"]},{"port":"0","url":null,"code":0,"settings":{"PORT":0,"database":"absent"},"errors":[]},{"port":"0","url":"","code":0,"settings":{"PORT":0,"database":"absent"},"errors":[]},{"port":"0","url":"postgresql://db.example.invalid/sample","code":0,"settings":{"PORT":0,"database":"present"},"errors":[]},{"port":"0","url":"sqlite:local.db","code":0,"settings":{"PORT":0,"database":"present"},"errors":[]},{"port":"0","url":"not-a-url","code":1,"settings":null,"errors":["DATABASE_URL"]},{"port":"4200","url":null,"code":0,"settings":{"PORT":4200,"database":"absent"},"errors":[]},{"port":"4200","url":"","code":0,"settings":{"PORT":4200,"database":"absent"},"errors":[]},{"port":"4200","url":"postgresql://db.example.invalid/sample","code":0,"settings":{"PORT":4200,"database":"present"},"errors":[]},{"port":"4200","url":"sqlite:local.db","code":0,"settings":{"PORT":4200,"database":"present"},"errors":[]},{"port":"4200","url":"not-a-url","code":1,"settings":null,"errors":["DATABASE_URL"]},{"port":"65535","url":null,"code":0,"settings":{"PORT":65535,"database":"absent"},"errors":[]},{"port":"65535","url":"","code":0,"settings":{"PORT":65535,"database":"absent"},"errors":[]},{"port":"65535","url":"postgresql://db.example.invalid/sample","code":0,"settings":{"PORT":65535,"database":"present"},"errors":[]},{"port":"65535","url":"sqlite:local.db","code":0,"settings":{"PORT":65535,"database":"present"},"errors":[]},{"port":"65535","url":"not-a-url","code":1,"settings":null,"errors":["DATABASE_URL"]},{"port":"65536","url":null,"code":1,"settings":null,"errors":["PORT"]},{"port":"65536","url":"","code":1,"settings":null,"errors":["PORT"]},{"port":"65536","url":"postgresql://db.example.invalid/sample","code":1,"settings":null,"errors":["PORT"]},{"port":"65536","url":"sqlite:local.db","code":1,"settings":null,"errors":["PORT"]},{"port":"65536","url":"not-a-url","code":1,"settings":null,"errors":["PORT","DATABASE_URL"]},{"port":"1.5","url":null,"code":1,"settings":null,"errors":["PORT"]},{"port":"1.5","url":"","code":1,"settings":null,"errors":["PORT"]},{"port":"1.5","url":"postgresql://db.example.invalid/sample","code":1,"settings":null,"errors":["PORT"]},{"port":"1.5","url":"sqlite:local.db","code":1,"settings":null,"errors":["PORT"]},{"port":"1.5","url":"not-a-url","code":1,"settings":null,"errors":["PORT","DATABASE_URL"]},{"port":"-1","url":null,"code":1,"settings":null,"errors":["PORT"]},{"port":"-1","url":"","code":1,"settings":null,"errors":["PORT"]},{"port":"-1","url":"postgresql://db.example.invalid/sample","code":1,"settings":null,"errors":["PORT"]},{"port":"-1","url":"sqlite:local.db","code":1,"settings":null,"errors":["PORT"]},{"port":"-1","url":"not-a-url","code":1,"settings":null,"errors":["PORT","DATABASE_URL"]},{"port":"abc","url":null,"code":1,"settings":null,"errors":["PORT"]},{"port":"abc","url":"","code":1,"settings":null,"errors":["PORT"]},{"port":"abc","url":"postgresql://db.example.invalid/sample","code":1,"settings":null,"errors":["PORT"]},{"port":"abc","url":"sqlite:local.db","code":1,"settings":null,"errors":["PORT"]},{"port":"abc","url":"not-a-url","code":1,"settings":null,"errors":["PORT","DATABASE_URL"]},{"port":" ","url":null,"code":0,"settings":{"PORT":0,"database":"absent"},"errors":[]},{"port":" ","url":"","code":0,"settings":{"PORT":0,"database":"absent"},"errors":[]},{"port":" ","url":"postgresql://db.example.invalid/sample","code":0,"settings":{"PORT":0,"database":"present"},"errors":[]},{"port":" ","url":"sqlite:local.db","code":0,"settings":{"PORT":0,"database":"present"},"errors":[]},{"port":" ","url":"not-a-url","code":1,"settings":null,"errors":["DATABASE_URL"]}];
+  const byId = id => document.getElementById(id);
+  const port = byId("port"), db = byId("db");
+  const portNotes = [
+    "PORT was absent, so the template chose its default.",
+    "An empty string selected the default before number conversion.",
+    "The string contained a zero. A server listening on port 0 would ask the operating system for an available port.",
+    "The requested integer falls within the allowed range.",
+    "The largest allowed port is included.",
+    "65536 exceeds the maximum port of 65535.",
+    "1.5 is a number, but a port must be an integer.",
+    "A port must be at least zero.",
+    "The letters abc can’t be converted to a number.",
+    "A space is a nonempty string. Number conversion turns it into zero, so a listener could get an unexpected port."
+  ];
+  const display = x => x === null ? "unset" : JSON.stringify(x);
+  function render() {
+    const p = Number(port.value), d = Number(db.value), index = p * 5 + d;
+    const entry = all[index], valid = entry.code === 0, count = entry.errors.length;
+    const lines = ["PORT = " + display(entry.port), "DATABASE_URL = " + display(entry.url)];
+    byId("case").textContent = "Case " + (index + 1) + " of 50";
+    byId("output").classList.toggle("failed", !valid);
+    byId("badge").textContent = valid ? "Parsed" : "Exit 1";
+    if (valid) {
+      byId("headline").textContent = entry.settings.PORT === 0 ? "Selected port 0" : "Selected port " + entry.settings.PORT;
+      lines.push("→ port " + entry.settings.PORT + " · URL " + entry.settings.database);
+    } else {
+      byId("headline").textContent = count === 2 ? "Two settings need attention" : "Check " + entry.errors[0];
+      lines.push("→ reported " + entry.errors.join(" and "));
+    }
+    byId("readout").textContent = lines.join("\n");
+    const pieces = [];
+    if (valid || entry.errors.includes("PORT")) pieces.push(portNotes[p]);
+    if (entry.errors.includes("DATABASE_URL")) pieces.push("The supplied text fails the URL syntax check.");
+    if (valid) pieces.push(entry.settings.database === "absent" ? "The sample data works without a database URL." : "The URL has valid syntax. Connectivity remains untested.");
+    else pieces.push("The settings module stopped before the server could start.");
+    byId("meaning").textContent = pieces.join(" ");
+  }
+  port.addEventListener("change", render);
+  db.addEventListener("change", render);
+  byId("both").addEventListener("click", () => { port.value = "8"; db.value = "4"; render(); });
+  byId("reset").addEventListener("click", () => { port.value = "1"; db.value = "0"; render(); });
+  byId("matrix").href = URL.createObjectURL(new Blob([JSON.stringify(all,null,2)+"\n"],{type:"application/json"}));
+  render();
+  byId("dl").hidden = false;
+  byId("lab").hidden = false;
+})();
+</script>
+</body>
+</html>
