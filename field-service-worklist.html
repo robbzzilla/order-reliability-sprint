@@ -122,6 +122,12 @@
     <section class="scope" aria-labelledby="checker-option">
       <h2 id="checker-option">Review your own estimate queue</h2>
       <p>The Open Estimate Queue Checker runs offline on a prepared, redacted USD CSV and exports a worklist for one office.</p>
+      <p id="linked-estimates"><strong>Check every version of a revised quote.</strong> The original checker can miss a job or an opt-out recorded only on an earlier version. Before contacting anyone or opening a job, compare all versions with the current job list, visits and contact permissions.</p>
+      <details>
+        <summary>Two quotes, one job. What should the office do?</summary>
+        <p>Suppose the office replaces A14 ($6,700) with A15 ($7,140). A14 shows a scheduled job, W258. A15 says there is no job. Keep both quotes off the follow-up list and check W258 before creating anything.</p>
+        <p>If W258 covers the revised work and has a visit, the office can close the review. If the visit is missing, schedule on W258. If the records disagree, ask the office to resolve the conflict first. Honor an opt-out on either version.</p>
+      </details>
       <p><a href="#after-approval">See four approved estimates and download the results</a>.</p>
       <p>See the required columns before ordering. <a download="estimate-input-template.csv" href="data:text/csv;charset=utf-8;base64,ZXN0aW1hdGVfa2V5LGN1cnJlbnRfZXN0aW1hdGVfa2V5LHF1b3RlX3ZhbHVlLGN1cnJlbmN5LHF1b3RlX3N0YXR1cyxmb2xsb3d1cF9zdGF0dXMsY29udGFjdF9hbGxvd2VkLGpvYl9tYXRjaCxqb2Jfa2V5LHZpc2l0X3N0YXR1cw0K">Download the blank estimate CSV</a>.</p>
       <p><a href="https://order-reliability-sprint-shop.fourthwall.com/products/open-estimate-queue-checker?utm_source=github&amp;utm_medium=demo&amp;utm_campaign=open-estimate-queue-checker">Buy the Open Estimate Queue Checker on Fourthwall for $99 per location</a>.</p>
@@ -130,6 +136,7 @@
         <summary>Prepared CSV requirements</summary>
         <p>Keep the template headers in their exact order. Use anonymous estimate and job IDs. Enter <code>USD</code> on every row and use a nonnegative amount without a currency symbol, or leave an unverified amount blank.</p>
         <ul>
+          <li>Use one anonymous <code>estimate_key</code> per version. Set <code>current_estimate_key</code> to the latest confirmed ID on every version, including the current row. Keep capitalization consistent and leave uncertain links blank for review.</li>
           <li><code>quote_status</code> accepts <code>sent</code>, <code>approved</code>, <code>revision</code>, <code>closed</code>, or <code>unknown</code>.</li>
           <li><code>followup_status</code> accepts <code>due</code>, <code>recent</code>, or <code>unknown</code>. Use <code>due</code> only when the office confirms that its waiting window passed and no follow-up was recorded.</li>
           <li><code>contact_allowed</code> accepts <code>yes</code>, <code>no</code>, or <code>unknown</code>. Confirm this separately from quote status.</li>
@@ -270,7 +277,7 @@
           <tbody>
             <tr><th scope="row">Q115</th><td class="money">$1,750</td><td>Recent follow-up.</td><td>Wait for the review window.</td></tr>
             <tr><th scope="row">Q112</th><td class="money">$2,900</td><td>Customer opted out.</td><td>Exclude from follow-up.</td></tr>
-            <tr><th scope="row">Q106</th><td class="money">$5,800</td><td>Earlier version of Q107.</td><td>Close the duplicate entry.</td></tr>
+            <tr><th scope="row">Q106</th><td class="money">$5,800</td><td>Earlier version of Q107.</td><td>Check Q106 for replies, opt-outs and jobs before setting it aside.</td></tr>
           </tbody>
         </table>
       </div>
