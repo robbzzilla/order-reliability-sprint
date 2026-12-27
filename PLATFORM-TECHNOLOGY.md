@@ -21,6 +21,11 @@ installable buyer package are not available yet.
 
 ## Commercial paths under consideration
 
+[Prepare a written evaluation request](https://robbzzilla.github.io/order-reliability-sprint/platform-evaluation.html).
+Use fictional evidence to trace a retry with a missing response. Choose a
+commercial path to save a draft or print a one-page worksheet. The example
+uses no account data and does not run the candidate software.
+
 | Path | What we would qualify in writing |
 | --- | --- |
 | Software subscription | One paid design-partner evaluation, the recurring workflow a buyer needs, and acceptance and renewal terms before a hosted service is built. |
