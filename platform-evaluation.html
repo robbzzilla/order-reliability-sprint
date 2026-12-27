@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Compare a recurring broker order review, a component license and an asset purchase. Try a fictional recovery case and prepare a written evaluation request.">
+<meta name="theme-color" content="#102e32">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Order recovery · Trading platform evaluation">
+<meta property="og:description" content="Two open exceptions in each report. Which order still needs evidence? Try the review and prepare a written scope.">
+<meta property="og:url" content="https://robbzzilla.github.io/order-reliability-sprint/platform-evaluation.html">
+<link rel="canonical" href="https://robbzzilla.github.io/order-reliability-sprint/platform-evaluation.html">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Trading platform evaluation | Broker order recovery</title>
+<style>
+:root{color-scheme:light;--ink:#102e32;--fine:#4c6264;--teal:#006453;--line:#cbd5d0;--page:#f6f6ee;--pale:#e7efea;--gold:#fad47d;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:17px/1.53 system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,p,ul,figure,dl,dd,pre{margin:0}
+h1,h2,h3{line-height:1.09;text-wrap:balance;letter-spacing:-.035em}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400}
+h1{font-size:clamp(2.35rem,5.15vw,4.65rem);max-width:15ch}
+h2{font-size:clamp(2rem,3.1vw,2.85rem)}
+h3{font-size:1.21rem}p{max-width:70ch}
+a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:.23em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid #ae450d;outline-offset:4px}
+button,a.action,select{color:inherit;font:inherit;background:none;cursor:pointer}
+a.action,button{font-size:.91rem;font-weight:650;line-height:1.35;min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:11px 16px;text-align:center;border:1px solid var(--line);border-radius:7px;text-decoration:none}
+button:hover,a.action:hover{background:#e5eee9;border-color:#879f96}
+button[aria-pressed=true],.action.main{background:var(--teal);border-color:var(--teal);color:#fff}
+button[aria-pressed=true]:hover,.action.main:hover{background:#004e44}
+button:disabled{cursor:auto;opacity:.66}
+.wrap{width:min(1136px,90vw);margin:auto}
+nav{border-bottom:1px solid var(--line);padding:19px 0;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.9rem}
+.brand{display:flex;align-items:center;gap:.55rem;font-weight:710;letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+.mark{width:31px;height:31px;color:var(--teal);flex-shrink:0}
+.navlinks{display:flex;gap:1.5rem;flex-wrap:wrap}
+main{padding:clamp(30px,5vw,60px) 0 44px}
+.over{font:700 .77rem/1.4 var(--mono);letter-spacing:.095em;color:var(--teal);text-transform:uppercase}
+.hero{display:grid;grid-template-columns:1fr minmax(300px,.74fr);gap:6%;align-items:end;margin-bottom:2.35rem}
+.hero h1{margin-top:.72rem}
+.hero .lede{font-size:clamp(1.06rem,1.45vw,1.19rem);line-height:1.48;margin-bottom:.28rem}
+.note{font-size:.91rem;color:var(--fine);line-height:1.5}
+p.note{margin-top:.83rem}
+section{scroll-margin-top:1.5rem}
+[hidden]{display:none!important}
+.panel{border-radius:17px;border:1px solid var(--line);background:#fff;overflow:hidden}
+.board{display:grid;grid-template-columns:1.28fr 1fr}
+figure{color:#f1f8f4;background:var(--ink);padding:clamp(22px,3.2vw,40px);display:flex;flex-direction:column}
+figure .over{color:#9ed6c6;letter-spacing:.075em}
+figure h2{font-size:clamp(1.78rem,3.2vw,2.63rem);margin:.6rem 0 .2rem}
+figcaption{color:#c4d9d4;font-size:.96rem;margin-top:1rem;min-height:3.1em}
+.graph{display:grid;grid-template-columns:1fr 3.45fr 1.52fr;align-items:center;gap:.3rem 1rem;flex:1;margin-top:1.2rem}
+.graph .stamp{color:#9ec4be;font-size:.78rem;font-family:var(--mono);white-space:nowrap;letter-spacing:.02em}
+.stamp.ends{display:flex;justify-content:space-between}
+.case{font:600 1.04rem/1.2 var(--mono);color:#fff}
+.case small{display:block;font:normal .81rem/1.4 system-ui,sans-serif;color:#c4d9d4;margin-top:.15rem}
+.track{display:flex;align-items:center;color:var(--gold);height:54px;border-bottom:1px solid #305053}
+.track.last{border:0}
+.track::before,.track::after{content:"";flex:none;width:12px;height:12px;border:2px solid currentColor;border-radius:50%}
+.track::before{background:var(--gold)}
+.track span{height:2px;flex:1;background:currentColor}
+.track.done span{background:linear-gradient(90deg,var(--gold) 4%,#82e7ce 77%)}
+.track.done::after{color:#82e7ce;background:#82e7ce;border-radius:3px}
+.track.new{color:#acd5ff}
+.track.new::before{opacity:0}
+.track.new span{background:none;border-top:2px dashed currentColor;margin-left:43%}
+.track.new::after{height:10px;width:10px;margin-inline:1px;border-radius:2px;transform:rotate(45deg)}
+.verdict{font-size:.94rem;line-height:1.2;font-weight:620;color:var(--gold)}
+.done+.verdict{color:#82e7ce}
+.new+.verdict{color:#acd5ff}
+.choice{padding:clamp(21px,3vw,38px);min-width:0}
+.choice h3{margin:.7rem 0 .5rem}
+.choice p{font-size:.96rem}
+.choice select,.details select{width:100%;padding:.63rem .58rem;min-height:46px;color:var(--ink);font-weight:530;border:1px solid #8ba199;border-radius:5px;font-size:.98rem;background:#fff}
+.choice label,.details label{display:block;margin-top:1.08rem;margin-bottom:.3rem;font-size:.88rem;font-weight:670}
+.outcome{border-left:3px solid #ae770c;padding-left:.95rem;margin:1rem 0}
+.outcome.closed{border-color:var(--teal)}
+.outcome b{line-height:1.28;display:block;margin-bottom:.35rem}
+.row{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap}
+.small-link{font-size:.9rem;font-weight:600}
+.legend{display:flex;align-items:baseline;justify-content:space-between;gap:2rem;padding:1rem .1rem}
+.legend p{max-width:72ch}
+.legend a{flex-shrink:0}
+#scope{margin-top:3.1rem;border-top:1px solid var(--line);padding-top:2.4rem}
+#scope h2,#request h2{margin-top:.67rem;margin-bottom:.76rem}
+.switch{display:flex;gap:8px;flex-wrap:wrap;margin:1.35rem 0 .94rem}
+.switch button{flex:1 1 auto;background-color:#fff;border:1px solid #a6b6ae;font-size:1rem;padding:.78rem .7rem;gap:.6rem}
+.switch button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+.switch button[aria-pressed=true] span{color:#acf3db}
+.switch button[aria-pressed=false]:hover{background-color:var(--pale)}
+.switch span{font:normal .81rem/1 var(--mono);color:#536865}
+.compare{display:grid;grid-template-columns:1fr 1.12fr;gap:7%;padding:clamp(21px,3.25vw,40px);align-items:start}
+.details h3{font-size:1.43rem;margin:.24rem 0 .66rem;line-height:1.25}
+.details p{font-size:1rem}
+dt{font-size:.9rem;font-weight:700;color:var(--teal);line-height:1.4}
+dd{margin:.23rem 0 .86rem;font-size:.97rem}
+dd:last-child{margin-bottom:0}
+#request{padding-top:2.75rem;display:grid;grid-template-columns:.8fr 1fr;gap:5%;align-items:start}
+#request .row{margin:1.2rem 0 1rem}
+#request .email{font-weight:620;color:var(--ink);overflow-wrap:anywhere;font-size:.98rem}
+#draft{font:normal .92rem/1.5 var(--mono);overflow-wrap:anywhere;white-space:pre-wrap;border:1px solid var(--line);border-radius:12px;padding:clamp(18px,2.5vw,30px);background:var(--pale);min-width:0;user-select:text}
+#draft:focus{outline:3px solid #ae450d}
+.spaced{margin:1.5rem 0 0}
+footer{margin:0 auto;border-top:1px solid var(--line);padding:1.4rem 0 2.8rem;display:flex;gap:2rem;justify-content:space-between}
+footer p{max-width:70ch}
+.flash{color:var(--teal);font-size:.91rem;font-weight:620}
+@media(max-width:900px){.hero{grid-template-columns:1fr;gap:1rem}.hero h1{max-width:19ch}.board{grid-template-columns:1.12fr 1fr}.graph{grid-template-columns:1fr 2fr 1.3fr;gap:.35rem .65rem}.legend{gap:1rem;align-items:flex-start;flex-direction:column}.compare{gap:5%}#request{grid-template-columns:1fr;gap:1.5rem}#draft{max-width:100%}}
+@media(max-width:745px){.board,.compare{grid-template-columns:1fr;gap:0}.compare dl{padding-top:1.4rem}.graph{grid-template-columns:1.1fr 2.3fr 1.4fr}.wrap{width:min(590px,91vw)}.switch{display:grid;grid-template-columns:1fr}.switch button{justify-content:flex-start;padding:.7rem 1rem}footer{flex-direction:column;gap:.9rem}figure{min-height:0}figcaption{min-height:0}#scope{margin-top:1.9rem}}
+@media(max-width:420px){body{font-size:16px}.graph{grid-template-columns:auto minmax(0,1fr) auto;gap:.1rem .65rem}.graph .stamp{font-size:.72rem}.case small{font-size:.76rem}.verdict{font-size:.84rem}.case{font-size:.94rem}figure{padding:19px 16px}.track{height:57px}.track.new span{margin-left:25%}.navlinks{width:100%;justify-content:space-between;gap:.6rem}.switch button{font-size:.96rem}.choice select,.details select{font-size:1rem}.row>a,.row>button{flex-grow:1}}
+@media(max-width:350px){.choice,.compare{padding:17px 14px}.graph .stamp{font-size:.69rem}.graph{gap:.22rem .4rem}.verdict{font-size:.79rem}}
+#print{display:none}@media print{@page{margin:15mm}body{color:#12272b;background:white;font:10.7pt/1.37 "Segoe UI",sans-serif}.wrap{width:auto;margin:0}nav{padding:0 0 9pt;font-size:10pt}.mark{width:23px;height:23px}main{padding:0}.navlinks,.row,.legend,.switch,.flash,.action,button,.choice h3,.choice label,.choice select,.choice .over,select,.details label,#request,footer,.hero .lede,.hero .note,#scope>h2,#scope>h2+p,#scope>.over,.graph,.details>p{display:none}.choice>p:not(.over){margin-top:5pt}.hero,.board,.compare,.panel,.choice,figure,figcaption,#scope,#draft,#print{display:block;min-height:0;margin:0;background:white;color:inherit;padding:0;border:none;overflow:visible}h1,h2,h3{line-height:1.16}.hero h1{max-width:none;font-size:23pt;margin:3pt 0 9pt}.hero .over{margin-top:12pt}.over,figure .over{font-size:9pt;color:var(--teal)}figure .over{margin-top:8pt}figure h2{font:600 12pt/1.3 "Segoe UI",sans-serif;letter-spacing:0;margin:3pt 0}figcaption,.choice p,dd,.note,p.note{font-size:10.3pt;line-height:1.35;max-width:none}.outcome{border-left:2pt solid #768a7a;padding-left:10pt;margin:8pt 0}.outcome b{margin:0}.details h3{font-size:13pt;letter-spacing:0;margin:10pt 0 5pt}dt{font-size:10.5pt;margin-top:5pt}dd{margin:1pt 0 5pt}#scope{border-top:1px solid #92a5a0;padding-top:5pt;margin-top:10pt}#print{border-top:1px solid #92a5a0;padding-top:9pt;margin-top:10pt}#print p{max-width:none}#print h3{font-size:12pt;letter-spacing:0;margin:0 0 6pt}#print .notes{border-bottom:1px solid #b0bcb8;padding:4pt 0 17pt}#print .note,p.note{margin-top:6pt;color:#3d5353;font-size:9.5pt}.brand{color:#12272b}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav aria-label="Evaluation guide">
+  <a class="brand" href="https://robbzzilla.github.io/order-reliability-sprint/"><svg class="mark" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 8h6l10 16h6M5 24h6l10-16h6"/><circle cx="5" cy="8" r="3" fill="#f6f6ee"/><circle cx="5" cy="24" r="3" fill="#f6f6ee"/><rect x="24" y="5" width="6" height="6" rx="1" fill="currentColor"/><rect x="24" y="21" width="6" height="6" rx="1" fill="currentColor"/></svg>Order Reliability Sprint</a>
+  <div class="navlinks"><a href="#scope">Compare options</a><a href="#request">Written inquiry</a></div>
+</nav>
+<main>
+  <div class="hero">
+    <div><p class="over">Trading platform evaluation</p>
+      <h1>Which orders still need an answer?</h1></div>
+    <div><p class="lede">A retry went unanswered. Change one piece of evidence to see what your team can resolve. Then compare a subscription, a license and an outright purchase.</p>
+      <p class="note">Use fictional records offline. No brokerage connection or order placement.</p></div>
+  </div>
+  <section aria-labelledby="caption">
+    <div class="panel board">
+      <figure>
+        <p class="over">Fictional exceptions · UTC</p>
+        <h2 id="caption">2 open at 15:00. <span id="total" style="white-space:nowrap">2 at 15:15.</span></h2>
+        <div class="graph" aria-label="Changes in the exception log">
+          <div class="stamp">Ref.</div><div class="stamp ends"><span>15:00</span><span>15:15</span></div><div class="stamp">Change</div>
+          <div class="case">E01<small>Original</small></div><div class="track done" aria-hidden="true"><span></span></div><div class="verdict">Resolved</div>
+          <div class="case">E02<small>Retry</small></div><div class="track" id="track" aria-hidden="true"><span></span></div><div class="verdict" id="delta">Still open</div>
+          <div class="case">E03<small>Later order</small></div><div class="track last new" aria-hidden="true"><span></span></div><div class="verdict">New</div>
+        </div>
+        <figcaption>The broker confirmed a cancellation for E01. A new request, E03, arrived at 15:09 and still has no result.</figcaption>
+      </figure>
+      <div class="choice">
+        <p class="over">Inspect E02</p>
+        <h3>What happened to the retry?</h3>
+        <p>For E02, the app sent retry R52 on route B at 14:58. The response never arrived.</p>
+        <label for="evidence">Broker evidence by 15:15</label>
+        <select id="evidence" disabled>
+          <option value="omitted">Route B missing</option>
+          <option value="other">Rejection for R53 on B</option>
+          <option value="exact">Rejection for R52 on B</option>
+        </select>
+        <div class="outcome" id="outcome" role="status" aria-live="polite" aria-atomic="true">
+          <b id="result">E02 stays open.</b>
+          <p id="why">The export covers route A only. Ask for the route B record for R52 before closing this exception.</p>
+        </div>
+        <button id="report" type="button" disabled>Save example report ↓</button>
+      </div>
+    </div>
+    <div class="legend note">
+      <p>Here “open” means a question still needs evidence. Each request has a unique reference. A finding never authorizes a new order.</p>
+      <a href="https://robbzzilla.github.io/order-reliability-sprint/#lost-response">Compare a lost response →</a>
+    </div>
+  </section>
+  <section id="scope" aria-labelledby="path-title">
+    <p class="over">Scope a paid evaluation</p>
+    <h2 id="path-title">What would your team need next?</h2>
+    <p>Start with a written review of one recovery workflow. The initial technology candidate is an Alpaca order journal. Other adapters need a separate assessment.</p>
+    <div class="switch" role="group" aria-label="Choose a commercial path">
+      <button type="button" aria-pressed="true" data-path="subscription" disabled><span aria-hidden="true">01</span>Subscription</button>
+      <button type="button" aria-pressed="false" data-path="license" disabled><span aria-hidden="true">02</span>Component license</button>
+      <button type="button" aria-pressed="false" data-path="purchase" disabled><span aria-hidden="true">03</span>Asset purchase</button>
+    </div>
+    <div class="panel compare">
+      <div class="details">
+        <h3 id="goal" aria-live="polite">Compare exceptions across reports</h3>
+        <p id="fit">Your engineering team would receive a recurring report with stable references, evidence gaps and changes since the previous cutoff.</p>
+        <label id="ask" for="need">When would a fresh report help?</label>
+        <select id="need" disabled><option>After a release</option></select>
+      </div>
+      <dl>
+        <dt>Acceptance test to discuss</dt>
+        <dd id="accept">Start with E01 and E02 open. Given a final record for E01, missing route B and a new E03, the report must show one resolved, one carried forward and one new.</dd>
+        <dt>What needs agreement</dt>
+        <dd id="agree">Report frequency, who can see the evidence, delivery method, renewal and support. A hosted service is still under consideration.</dd>
+      </dl>
+    </div>
+    <p class="note">Evaluation scope, fees and acceptance are agreed in writing first. Hosting, licensing and transfer terms are separate. No hosted service or installable package is currently available. Any release needs an isolated demonstration and a review of dependencies and rights.</p>
+  </section>
+  <section id="request" aria-labelledby="req-title">
+    <div>
+      <p class="over">Written inquiry</p>
+      <h2 id="req-title">Take the brief to your team.</h2>
+      <p>Save the outline or open an email draft for Robert Hampton. Add roles and field names only. Leave out credentials, account IDs and customer records.</p>
+      <p class="note">Choosing an option changes the draft on this page. You decide whether to send it in your mail app.</p>
+      <div class="row">
+        <a class="action main" id="email" href="mailto:orderreliabilitysprint@gmail.com?subject=Trading%20platform%20evaluation">Open email draft ↗</a>
+        <button id="save" type="button" disabled>Save brief ↓</button>
+        <button id="copy" type="button" disabled>Copy text</button><button type="button" id="printBrief" disabled>Print worksheet</button>
+      </div>
+      <div class="flash" id="feedback" role="status"></div>
+      <p class="email">orderreliabilitysprint@gmail.com</p>
+      <p class="spaced note">For an existing adapter, the separate <a href="https://robbzzilla.github.io/order-reliability-sprint/#review-scope">$2,500 engineering sprint</a> covers four scenarios in ten business days after written approval and receipt of the agreed inputs.</p>
+    </div>
+    <pre id="draft" tabindex="0" aria-label="Example inquiry text">Hi Robert,
+
+Please send a written scope for a paid evaluation of one order recovery workflow.
+
+Commercial path (subscription, component license or asset purchase)
+Broker or adapter
+Decision to verify
+Engineering owner and target date
+Commissioning and acceptance roles
+Budget, if known</pre>
+  </section>
+  <noscript><p class="spaced">The example above shows the missing-route case. For all three paths without JavaScript, <a href="https://github.com/robbzzilla/order-reliability-sprint/blob/main/PLATFORM-TECHNOLOGY.md">read the written evaluation brief</a>. You can email the outline as plain text.</p></noscript>
+  <section id="print" aria-label="Printed review notes"><h3 id="printTitle">Evaluation notes</h3><p id="printGoal"></p><p class="notes">Broker, adapter and workflow</p><p class="notes">Approved evidence fields and cutoff</p><p class="notes">Engineering owner, budget and decision date</p><p class="notes">Payer and acceptance reviewer</p><p class="note">Written inquiries · Robert Hampton · orderreliabilitysprint@gmail.com<br>AI-assisted example. No trading authority. Please omit credentials, customer records and account identifiers.</p></section></main>
+<footer class="note"><p>Robert Hampton · Independent developer. This guide uses AI assistance and fictional records. Your team controls accounts, trade decisions, certification and deployment.</p><p><a href="https://github.com/robbzzilla/order-reliability-sprint/blob/main/PLATFORM-TECHNOLOGY.md">Technical scope and limits</a></p></footer>
+</div>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const paths = {
+  subscription: {
+    name: 'Subscription',
+    goal: 'Compare exceptions across reports',
+    fit: 'Your engineering team would receive a recurring report with stable references, evidence gaps and changes since the previous cutoff.',
+    ask: 'When would a fresh report help?',
+    choices: ['After a release','At a daily cutoff','After a recovery incident','Frequency to be agreed'],
+    label: 'Proposed review cycle',
+    agree: 'Report frequency, who can see the evidence, delivery method, renewal and support. A hosted service is still under consideration.',
+    request: 'Please separate the one-time evaluation fee from any later subscription. What evidence would you need for a repeat review?',
+    extra: 'Expected number of reviews next quarter'
+  },
+  license: {
+    name: 'Component license',
+    goal: 'Run a component in your environment',
+    fit: 'Your team would operate an agreed portion of the journal and recovery logic. Start by identifying what needs to fit into your current system.',
+    ask: 'What would your team operate?',
+    choices: ['Order journal','Recovery after a restart','Both journal and recovery','Boundary to be agreed'],
+    label: 'Candidate component',
+    agree: 'Included files and documentation, supported environment, dependencies, modification rights, permitted users and integration support. No license has been granted.',
+    request: 'Please describe how we could evaluate the component in isolation. Which rights and dependencies would need review before licensing?',
+    extra: 'Environment and required use or modification rights'
+  },
+  purchase: {
+    name: 'Asset purchase',
+    goal: 'Evaluate an outright technology purchase',
+    fit: 'Your team would assess a defined group of software assets for ownership. Identify which materials, transfer rights and handover support are essential.',
+    ask: 'What would you review first?',
+    choices: ['Transferable components','Dependency inventory','Documentation and tests','Transition plan'],
+    label: 'First item to review',
+    agree: 'Ownership evidence, third-party exclusions, retained use by the seller, transfer rights, payment terms and transition work. No assets are offered for immediate transfer.',
+    request: 'Please outline a paid technical review before any purchase. What can be evaluated separately from provider permissions and third-party code?',
+    extra: 'Materials, transfer rights and handover needs'
+  }
+};
+const cases = {
+  omitted: ['Route B is missing from the export.', 'The export covers route A only. Ask for the route B record for R52 before closing this exception.'],
+  other: ['The rejection is for R53 on route B.', 'The route matches, but the broker rejected R53. That tells us nothing about R52. Keep the two records separate.'],
+  exact: ['The broker rejected R52 on route B.', 'The rejection matches R52 on route B. The retry was rejected. E03 still needs a broker record.']
+};
+const buttons = [...document.querySelectorAll('[data-path]')];
+const selections = new Map();
+let path;
+let example;
+let envelope;
+function refresh(){
+  const code = $('evidence').value;
+  const [observed,reason] = cases[code];
+  const resolved = code === 'exact';
+  const count = resolved ? 1 : 2;
+  const state = resolved ? 'Resolved' : 'Still open';
+  $('total').textContent = count + ' at 15:15.';
+  $('track').classList.toggle('done', resolved);
+  $('outcome').classList.toggle('closed', resolved);
+  $('delta').textContent = state;
+  $('result').textContent = resolved ? 'E02 closes.' : 'E02 stays open.';
+  $('why').textContent = reason;
+  const decision = resolved ? 'Close E02 and keep E03 open.' : 'Keep E02 and E03 open.';
+  const expected = resolved ? 'Two resolved, none carried forward and one new.' : 'One resolved, one carried forward and one new.';
+  const p = paths[path];
+  const test = {
+    subscription: 'Compare both reports using the same exception IDs. ' + expected,
+    license: 'In an isolated replay after a restart, keep the original request and its retry distinct. ' + decision + ' No new order should be sent.',
+    purchase: 'Ask the seller to trace the inputs and reproduce the following result in isolation. ' + decision + ' Identify which components and dependencies produced it.'
+  }[path];
+  $('accept').textContent = test; $('printTitle').textContent=p.name+' · '+$('need').value; $('printGoal').textContent=p.request;
+  example = [
+    'Order recovery | Fictional evidence review',
+    'All times UTC on the same fictional day. Request references are unique.',
+    '',
+    '15:00 | Two unresolved exceptions (E01, E02)',
+    'E01 | Original request R51 at 14:56. No response recorded.',
+    'E02 | Retry R52 on route B at 14:58. No response recorded.',
+    '',
+    '15:15 | ' + count + ' unresolved (' + (resolved ? 'E03' : 'E02, E03') + ')',
+    'E01 | Resolved. A matching final broker record shows R51 canceled.',
+    'E02 | ' + state + '. ' + observed + ' ' + reason,
+    'E03 | New. A separate order R60 at 15:09 still has no broker result.',
+    '',
+    expected, 'Recheck the latest evidence for each open reference.',
+    'Open here means an unanswered question. It does not mean a working order.',
+    'This example uses invented data. It authorizes no action on any order.'
+  ].join('\r\n');
+  const body = [
+    'Hi Robert,','',
+    'Please send a written scope for a paid evaluation of one order recovery workflow.',
+    '',p.name + ' under consideration',p.label + ' — ' + $('need').value,'',
+    'Fictional test case',
+    'At 15:00 E01 and E02 are unresolved. By 15:15 E01 has a matching cancellation and E03 is new. E02 concerns retry R52 on route B. ' + observed,
+    test,'',
+    p.request,'',
+    'Details for my team to add',
+    '• Broker or adapter and workflow',
+    '• ' + p.extra,
+    '• Available evidence fields and review cutoff',
+    '• Engineering owner, payer and acceptance reviewer (roles only)',
+    '• Evaluation budget and decision date, if known',
+    '', 'Please keep the review in writing. No account access or live trading.'
+  ].join('\r\n');
+  const subject = 'Trading platform evaluation — ' + p.name;
+  envelope = 'To: orderreliabilitysprint@gmail.com\r\nSubject: ' + subject + '\r\n\r\n' + body;
+  $('draft').textContent = body.replaceAll('\r\n','\n');
+  $('email').href = 'mailto:orderreliabilitysprint@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  $('feedback').textContent = '';
+}
+function choose(key) {
+  if(!Object.hasOwn(paths,key))key='subscription';
+  path = key;
+  const p = paths[key];
+  buttons.forEach(button=>button.setAttribute('aria-pressed', String(button.dataset.path===key)));
+  for(const field of ['goal','fit','ask','agree'])$(field).textContent=p[field];
+  $('need').replaceChildren(...p.choices.map(value=>new Option(value,value)));
+  $('need').value = selections.get(key) || p.choices[0];
+  refresh();
+}
+function download(name, text) {
+  const url = URL.createObjectURL(new Blob([text + '\r\n'], {type:'text/plain;charset=utf-8'}));
+  const link = document.createElement('a');
+  link.download = name;
+  link.href = url;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+buttons.forEach(button=>button.addEventListener('click',()=>choose(button.dataset.path)));
+$('need').addEventListener('change',()=>{selections.set(path,$('need').value);refresh()});
+$('evidence').addEventListener('change',refresh);
+$('report').addEventListener('click',()=>download('fictional-order-review-'+$('evidence').value+'.txt',example));
+$('save').addEventListener('click',()=>download('evaluation-'+path+'.txt',envelope));
+$('printBrief').addEventListener('click',()=>window.print()); $('copy').addEventListener('click',async()=>{
+  const snapshot = envelope;
+  try {
+    await navigator.clipboard.writeText(snapshot);
+    if(snapshot===envelope)$('feedback').textContent='Brief copied with the recipient and subject.';
+  } catch {
+    $('draft').focus();
+    const range=document.createRange();
+    range.selectNodeContents($('draft'));
+    const selection=window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    $('feedback').textContent='Use your device’s Copy command on the selected text.';
+  }
+});
+choose(new URLSearchParams(location.search).get('path'));
+for(const control of document.querySelectorAll('button,select'))control.disabled=false;
+</script>
+</body>
+</html>
