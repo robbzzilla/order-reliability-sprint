@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare offline downloads for your files | Order Reliability Sprint</title>
+<link rel="canonical" href="https://robbzzilla.github.io/order-reliability-sprint/downloads.html">
+<meta name="description" content="Compare 10 offline tools for mailbox and SharePoint migrations, broker QA, estimates and Shopify CSV files. Check prices, input requirements and free examples.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Which download fits your files?">
+<meta property="og:description" content="Compare free examples, file requirements and one-time prices before you buy.">
+<meta property="og:url" content="https://robbzzilla.github.io/order-reliability-sprint/downloads.html">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<style>
+*{box-sizing:border-box}
+:root{--bg:#f6f7f5;--ink:#162c39;--muted:#4e6470;--rule:#d4dddf;--blue:#0d4ec4;--wash:#e5edfc;--teal:#00665c;--paper:#fff;--accent:#efb941;color-scheme:light}
+body{margin:0;background:var(--bg);font:16px/1.48 "Segoe UI",system-ui,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+h1,h2,p,figure,ul,h3{margin:0}h1,h2,h3{line-height:1.12;text-wrap:balance}a{color:var(--blue);text-underline-offset:.18em}a:hover{text-decoration-thickness:.14em}
+a:focus-visible,select:focus-visible{outline:3px solid #9b4b00;outline-offset:4px}
+svg{vertical-align:middle;flex-shrink:0}.wrap{max-width:1160px;margin:auto;padding-inline:38px}
+header{background:white;border-bottom:1px solid var(--rule)}
+header .wrap,.brand,.links,.topic,.inline,.line,.buy,.price,.hint,.demohead,.section-title,.actions{display:flex;align-items:center}
+header .wrap{justify-content:space-between;min-height:68px;gap:20px}
+.brand{gap:12px;font-weight:750;font-size:18px;letter-spacing:-.045em;color:var(--ink);text-decoration:none}
+.links{gap:28px;font-size:14px;font-weight:600}.links a{color:var(--ink);text-decoration:none}.links a:hover,.brand:hover{text-decoration:underline}
+.links svg{margin-left:3px}.intro{padding:36px 0 32px}
+h1{letter-spacing:-.047em;font-weight:700;font-size:clamp(34px,4.5vw,49px)}
+.intro p{color:var(--muted);font-size:17px;margin-top:10px}
+.layout{display:grid;grid-template-columns:287px minmax(0,1fr);gap:36px;align-items:start}
+.tasklist{padding:5px 0}
+.topic{gap:9px;font-size:14px;letter-spacing:.01em;font-weight:700;margin-right:8px}
+.topic svg{color:var(--muted)}
+.group+.group{margin-top:21px}
+ul{list-style:none;padding:6px 0 0}
+.jump{position:relative;display:flex;align-items:center;justify-content:space-between;gap:7px;padding:9px 10px 9px 13px;font-size:15px;line-height:1.34;color:#374e5c;text-decoration:none;border-radius:7px;border-left:3px solid transparent;margin:2px 0;font-weight:500}
+.jump span{font-variant-numeric:tabular-nums;font-size:14px;letter-spacing:-.035em}
+.jump:hover{background:#e9eeed}
+.jump[aria-current]{background:var(--wash);border-left-color:var(--blue);font-weight:650;border-radius:2px 7px 7px 2px;color:var(--blue)}
+#chooser{display:none}
+article{scroll-margin:22px;background:var(--paper);border:1px solid var(--rule);border-radius:16px;padding:29px 32px 26px;box-shadow:0 3px 4px #17345304,0 8px 22px #17345305}
+article+article{margin-top:18px}
+.ready article{margin-top:0}
+.line{align-items:flex-start;justify-content:space-between;gap:24px}
+h2{font-size:clamp(24px,2.45vw,31px);max-width:20em;font-weight:680;letter-spacing:-.038em}
+.spec{margin:9px 0 0;color:var(--muted);font-size:14px;font-weight:500}
+.price{flex-direction:column;align-items:flex-end;white-space:nowrap;line-height:1.1;font-size:33px;font-weight:680;letter-spacing:-.045em}
+.price span{font-size:12px;font-weight:500;letter-spacing:0;margin-top:6px;color:var(--muted)}
+.purpose{margin:18px 0;max-width:70ch}
+figure{position:relative;overflow:hidden;background:#eff6f3;padding:18px 21px 19px;border-radius:10px}
+.demohead{justify-content:space-between;gap:20px}
+figcaption{font-weight:650;color:#16463e;font-size:16px}
+.key{font-size:12px;text-transform:uppercase;letter-spacing:.105em;font-weight:700;color:var(--teal)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;position:relative;margin:13px 0}
+.sample{background:#fff;border:1px solid #cbded8;border-radius:7px;box-shadow:0 2px #18483c08;padding:11px 16px}
+.sample span{display:block;font-size:13px;color:var(--muted);font-weight:500}
+.sample strong{font:600 19px/1.5 ui-monospace,Consolas,monospace;letter-spacing:-.03em;overflow-wrap:anywhere}
+.pair>svg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#eff6f3;border-radius:100%;padding:5px;color:var(--teal)}
+.result{font-size:15px;color:#224d44}
+.hint{align-items:flex-start;gap:10px;font-size:15px;line-height:1.53;margin:20px 0 22px}
+.hint svg{margin-top:2px;color:#865100}
+.actions{justify-content:space-between;gap:19px;flex-wrap:wrap}
+.inline,.buy{gap:10px;font-weight:650;font-size:15px;text-decoration:none}
+.inline:hover{text-decoration:underline}
+.buy{padding:13px 19px;background:var(--blue);color:white;border-radius:8px;justify-content:center}
+.buy:hover{background:#093d9d}
+.details{border-top:1px solid var(--rule);margin-top:20px;padding-top:15px;line-height:1.5;font-size:13px;color:var(--muted)}
+footer{padding:26px 0 38px;border-top:1px solid var(--rule);margin-top:33px;color:var(--muted);font-size:14px;display:flex;gap:18px;justify-content:space-between;align-items:flex-start}
+footer a{overflow-wrap:anywhere}footer p+p{margin-top:5px}
+@media(max-width:1010px){.wrap{padding-inline:26px}.layout{grid-template-columns:258px minmax(0,1fr);gap:22px}article{padding:25px 23px}.jump{font-size:14px;padding:9px 8px}.actions{gap:13px}}
+@media(max-width:830px){
+ .wrap{max-width:720px;padding-inline:22px}.intro{padding:29px 0 22px}.layout{display:block}
+ .ready .tasklist{display:none}.ready #chooser{display:block;margin-bottom:18px}
+ #chooser label{font-size:14px;font-weight:680}
+ select{display:block;margin-top:6px;min-height:49px;width:100%;border-radius:7px;border:1px solid #748797;font:inherit;font-size:16px;font-weight:550;padding:9px;color:var(--ink);background:#fff}
+ nav{margin-bottom:24px}.group+.group{margin-top:12px}.jump{font-size:16px}
+ footer{flex-direction:column-reverse;gap:12px;margin-top:26px}.intro p{font-size:16px}
+}
+@media(max-width:560px){
+ .wrap{padding-inline:16px}header .wrap{min-height:58px;gap:8px}.brand{font-size:15px;gap:8px}.brand svg{width:29px;height:29px}.links{gap:10px;font-size:13px}.links a:first-child{display:none}
+ h1{font-size:33px}.intro{padding:23px 0 19px}.intro p{margin-top:8px;font-size:15px}
+ article{padding:20px 16px;border-radius:12px}.line{display:grid;grid-template-columns:1fr auto;gap:11px}
+ .spec{font-size:13px}h2{font-size:23px;word-break:normal}.price{font-size:26px}.price span{font-size:11px}
+ .purpose{font-size:15px;margin:16px 0}.demohead{gap:8px;flex-wrap:wrap}figure{padding:13px}
+ .pair{gap:10px;margin:10px 0}.sample{padding:9px 10px}.sample span{font-size:12px}.sample strong{font-size:15px;line-height:1.3;display:block;margin-top:6px}
+ .pair>svg{height:24px;width:24px;padding:4px}.key{font-size:10px}figcaption{font-size:14px}
+ .result,.hint{font-size:14px}.hint{gap:7px;margin:16px 0 17px}.hint svg{width:17px;height:17px}
+ .actions{gap:12px;flex-direction:column}.buy,.inline{width:100%;justify-content:center}.inline{min-height:41px}.details{margin-top:17px}
+}
+@media(max-width:369px){.line{display:flex;flex-direction:column;gap:9px}.price{align-items:center;flex-direction:row;gap:10px}.price span{margin:0}.pair>svg{display:none}.brand{font-size:14px}.key{display:none}}
+@media print{.tasklist,.links,.actions,#chooser,.ready #chooser,.intro{display:none}.layout{display:block}.wrap{padding:0}article{box-shadow:none;border:none;padding:16px 0}body{background:white}.price{font-size:24px}footer{margin-top:12px;padding-top:10px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="brand" href="https://robbzzilla.github.io/order-reliability-sprint/about.html">
+<svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" fill="#0d4ec4" rx="9"/><path d="M9 11h12M9 17h7M9 23h4M17 22l4 4 8-12" stroke="white" fill="none" stroke-width="2.65" stroke-linecap="round" stroke-linejoin="round"/></svg>
+Order Reliability Sprint</a>
+<div class="links"><a href="#contact">Ask a question</a><a href="https://order-reliability-sprint-shop.fourthwall.com/">Shop <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6 M7 6h11v11"/></svg></a></div>
+</div></header>
+<main class="wrap">
+<div class="intro"><h1>Which download fits your files?</h1>
+<p>Choose a task to see a free example, what you’ll need and the one-time price.</p></div>
+<div class="layout">
+<nav aria-label="Choose a task" class="tasklist">
+<div class="group"><p class="topic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v14H3z M3 6l9 7 9-7"/></svg>Mailbox &amp; SharePoint</p><ul><li><a href="#mailbox" class="jump">Compare mailbox counts <span>$39</span></a></li>
+<li><a href="#mailbox-kit" class="jump">Document mailbox sign-off <span>$69</span></a></li>
+<li><a href="#sharepoint" class="jump">Review a SharePoint retry <span>$99</span></a></li>
+<li><a href="#bundle" class="jump">Review both migrations <span>$168</span></a></li>
+</ul></div>
+<div class="group"><p class="topic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v16h18 M7 13l4-5 4 3 5-7 M16 4h4v4"/></svg>Trading software</p><ul><li><a href="#orders" class="jump">Check order recovery <span>$249</span></a></li>
+<li><a href="#rehearsal" class="jump">Plan an adapter rehearsal <span>$99</span></a></li>
+<li><a href="#journal" class="jump">Check a journal import <span>$299</span></a></li>
+</ul></div>
+<div class="group"><p class="topic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 11l10-8 10 8 M5 9v11h14V9 M10 20v-7h4v7"/></svg>Roofing &amp; HVAC</p><ul><li><a href="#playbook" class="jump">Build a manual worklist <span>$29</span></a></li>
+<li><a href="#queue" class="jump">Sort an estimate CSV <span>$99</span></a></li>
+</ul></div>
+<div class="group"><p class="topic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14H4z M4 10h16 M10 10v9 M4 14.5h16"/></svg>Shopify catalog</p><ul><li><a href="#shopify" class="jump">Check a product overwrite <span>$39</span></a></li>
+</ul></div>
+</nav>
+<div id="chooser"><label for="task">What do you want to do?</label>
+<select id="task"><optgroup label="Mailbox &amp; SharePoint"><option value="mailbox">Compare mailbox counts · $39</option><option value="mailbox-kit">Document mailbox sign-off · $69</option><option value="sharepoint">Review a SharePoint retry · $99</option><option value="bundle">Review both migrations · $168</option></optgroup>
+<optgroup label="Trading software"><option value="orders">Check order recovery · $249</option><option value="rehearsal">Plan an adapter rehearsal · $99</option><option value="journal">Check a journal import · $299</option></optgroup>
+<optgroup label="Roofing &amp; HVAC"><option value="playbook">Build a manual worklist · $29</option><option value="queue">Sort an estimate CSV · $99</option></optgroup>
+<optgroup label="Shopify catalog"><option value="shopify">Check a product overwrite · $39</option></optgroup>
+</select></div>
+<div class="sheets" aria-live="polite">
+
+<article id="mailbox" aria-labelledby="title-mailbox">
+<div class="line">
+<div><h2 id="title-mailbox">Mailbox Migration Evidence Checker</h2>
+<p class="spec">Python 3.11+ · One organization</p></div>
+<p class="price">$39<span>USD once</span></p>
+</div>
+<p class="purpose">Find count differences, skipped items and missing alias evidence in prepared, redacted JSON. The ZIP includes the checker, samples and a report.</p>
+<figure>
+<div class="demohead"><figcaption>Folder M01 / F02</figcaption><span class="key">Fictional example</span></div>
+<div class="pair">
+<div class="sample"><span>After exclusions</span><strong>98 items</strong></div>
+<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h17l-4-4 M21 16H4l4 4"/></svg>
+<div class="sample"><span>Found</span><strong>98 items</strong></div>
+</div>
+<p class="result">Of 100 messages, two were excluded and one was skipped. Check whether that skip was approved.</p>
+</figure>
+<div class="hint"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M12 7h.02 M12 11v6"/></svg><p><b>Before you buy</b> · The $69 kit and the $168 bundle already include this checker. For work on client mailboxes, ask about licensing before you order.</p></div>
+<div class="actions">
+<a class="inline" href="https://robbzzilla.github.io/mailbox-evidence-checker-demo/#example-report">Check the numbers <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+<a class="buy" href="https://order-reliability-sprint-shop.fourthwall.com/products/mailbox-migration-evidence-checker?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=download_guide&amp;utm_content=mailbox" aria-label="View Mailbox Migration Evidence Checker on Fourthwall for $39 USD">View on Fourthwall <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6 M7 6h11v11"/></svg></a>
+</div>
+<p class="details">Fourthwall emails the download link after purchase. Check the final price and license on the product page.</p>
+</article>
+
+<article id="mailbox-kit" aria-labelledby="title-mailbox-kit">
+<div class="line">
+<div><h2 id="title-mailbox-kit">Mailbox Migration Sign-Off Kit</h2>
+<p class="spec">Python 3.11+ · Excel · Word · One organization</p></div>
+<p class="price">$69<span>USD once</span></p>
+</div>
+<p class="purpose">Get the mailbox checker, a review workbook and a sign-off report. Record each finding, its owner and the decision to approve or hold the batch.</p>
+<figure>
+<div class="demohead"><figcaption>Migration batch</figcaption><span class="key">Fictional example</span></div>
+<div class="pair">
+<div class="sample"><span>Evidence</span><strong>Missing count</strong></div>
+<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h17l-4-4 M21 16H4l4 4"/></svg>
+<div class="sample"><span>Decision</span><strong>Hold</strong></div>
+</div>
+<p class="result">Wait for the destination report before deciding whether the archive can pass review.</p>
+</figure>
+<div class="hint"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M12 7h.02 M12 11v6"/></svg><p><b>Before you buy</b> · Each workbook copy handles up to 100 checks. You can share completed reports with clients. Keep the tools and blank templates in your organization.</p></div>
+<div class="actions">
+<a class="inline" href="https://robbzzilla.github.io/mailbox-evidence-checker-demo/#sign-off-kit">See a sign-off example <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+<a class="buy" href="https://order-reliability-sprint-shop.fourthwall.com/products/mailbox-migration-sign-off-kit?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=download_guide&amp;utm_content=mailbox-kit" aria-label="View Mailbox Migration Sign-Off Kit on Fourthwall for $69 USD">View on Fourthwall <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6 M7 6h11v11"/></svg></a>
+</div>
+<p class="details">Fourthwall emails the download link after purchase. Check the final price and license on the product page.</p>
+</article>
+
+<article id="sharepoint" aria-labelledby="title-sharepoint">
+<div class="line">
+<div><h2 id="title-sharepoint">SharePoint Migration Sign-Off</h2>
+<p class="spec">Offline browser app · One team</p></div>
+<p class="price">$99<span>USD once</span></p>
+</div>
+<p class="purpose">Compare full SharePoint Migration Tool (SPMT) ItemReport CSVs with your inventory. Export row-level evidence and a client summary without file paths.</p>
+<figure>
+<div class="demohead"><figcaption>Budget.xlsx</figcaption><span class="key">Fictional example</span></div>
+<div class="pair">
+<div class="sample"><span>First run</span><strong>Failed</strong></div>
+<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h17l-4-4 M21 16H4l4 4"/></svg>
+<div class="sample"><span>Retry</span><strong>Success</strong></div>
+</div>
+<p class="result">Match the source, destination and file name. A different source ID can change the result.</p>
+</figure>
+<div class="hint"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M12 7h.02 M12 11v6"/></svg><p><b>Before you buy</b> · Use one task and full reports. A failures-only export cannot establish recovery. Your team verifies content and permissions.</p></div>
+<div class="actions">
+<a class="inline" href="https://robbzzilla.github.io/mailbox-evidence-checker-demo/sharepoint-retry.html">Explore a retry <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+<a class="buy" href="https://order-reliability-sprint-shop.fourthwall.com/products/sharepoint-migration-sign-off?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=download_guide&amp;utm_content=sharepoint" aria-label="View SharePoint Migration Sign-Off on Fourthwall for $99 USD">View on Fourthwall <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6 M7 6h11v11"/></svg></a>
+</div>
+<p class="details">Fourthwall emails the download link after purchase. Check the final price and license on the product page.</p>
+</article>
+
+<article id="bundle" aria-labelledby="title-bundle">
+<div class="line">
+<div><h2 id="title-bundle">Mailbox &amp; SharePoint Migration Sign-Off Bundle</h2>
+<p class="spec">Python 3.11+ · Excel · Word · Browser · Internal use</p></div>
+<p class="price">$168<span>USD once</span></p>
+</div>
+<p class="purpose">Get the $69 mailbox kit and $99 SharePoint app together. Keep the mailbox decision and the file inventory review separate.</p>
+<figure>
+<div class="demohead"><figcaption>Two downloads</figcaption><span class="key">Included</span></div>
+<div class="pair">
+<div class="sample"><span>Mailbox kit</span><strong>$69</strong></div>
+<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14 M5 12h14"/></svg>
+<div class="sample"><span>SharePoint app</span><strong>$99</strong></div>
+</div>
+<p class="result">The bundle costs the same as buying both separately. The mailbox kit includes the checker.</p>
+</figure>
+<div class="hint"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M12 7h.02 M12 11v6"/></svg><p><b>Before you buy</b> · If you own one component, buy only the other. You need prepared mailbox JSON, a SharePoint inventory and full SPMT item reports. The included licenses apply.</p></div>
+<div class="actions">
+<a class="inline" href="https://robbzzilla.github.io/mailbox-evidence-checker-demo/sharepoint-retry.html">Review the SharePoint example <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+<a class="buy" href="https://order-reliability-sprint-shop.fourthwall.com/products/mailbox-sharepoint-migration-sign-off-bundle?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=download_guide&amp;utm_content=bundle" aria-label="View Mailbox &amp; SharePoint Migration Sign-Off Bundle on Fourthwall for $168 USD">View on Fourthwall <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6 M7 6h11v11"/></svg></a>
+</div>
+<p class="details">Fourthwall emails the download link after purchase. Check the final price and license on the product page.</p>
+</article>
+
+<article id="orders" aria-labelledby="title-orders">
+<div class="line">
+<div><h2 id="title-orders">Broker Order Recovery Tester</h2>
+<p class="spec">Python 3.10+ · One team</p></div>
+<p class="price">$249<span>USD once</span></p>
+</div>
+<p class="purpose">Compare recovered orders with an independent reference at the same cutoff. Get a JSON report and exit codes for automated tests.</p>
+<figure>
+<div class="demohead"><figcaption>Order QA7</figcaption><span class="key">Fictional example</span></div>
+<div class="pair">
+<div class="sample"><span>Reference</span><strong>A 5 + B 5</strong></div>
+<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h17l-4-4 M21 16H4l4 4"/></svg>
+<div class="sample"><span>Replay</span><strong>A 5 + A 5</strong></div>
+</div>
+<p class="result">Both totals are ten. The replay repeats fill A and omits fill B.</p>
+</figure>
+<div class="hint"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M12 7h.02 M12 11v6"/></svg><p><b>Before you buy</b> · Use normalized JSON, stable execution IDs and positive whole quantities. Matching snapshots can miss a temporary double booking.</p></div>
+<div class="actions">
+<a class="inline" href="https://robbzzilla.github.io/order-reliability-sprint/#compare-fill-totals">Compare the fills <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+<a class="buy" href="https://order-reliability-sprint-shop.fourthwall.com/products/broker-order-recovery-tester?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=download_guide&amp;utm_content=orders" aria-label="View Broker Order Recovery Tester on Fourthwall for $249 USD">View on Fourthwall <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6 M7 6h11v11"/></svg></a>
+</div>
+<p class="details">Fourthwall emails the download link after purchase. Check the final price and license on the product page.</p>
+</article>
+
+<article id="rehearsal" aria-labelledby="title-rehearsal">
+<div class="line">
+<div><h2 id="title-rehearsal">Broker Adapter Rehearsal Kit</h2>
+<p class="spec">Spreadsheet or text editor · One organization</p></div>
+<p class="price">$99<span>USD once</span></p>
+</div>
+<p class="purpose">Document a release decision with a blank CSV evidence log, five fictional cases, a retest and an editable decision template.</p>
+<figure>
+<div class="demohead"><figcaption>Timed-out order</figcaption><span class="key">Fictional example</span></div>
+<div class="pair">
+<div class="sample"><span>First check</span><strong>Unverified</strong></div>
+<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h17l-4-4 M21 16H4l4 4"/></svg>
+<div class="sample"><span>Retest</span><strong>Reviewed</strong></div>
+</div>
+<p class="result">Record which order the adapter recovered before deciding whether a retry is safe.</p>
+</figure>
+<div class="hint"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M12 7h.02 M12 11v6"/></svg><p><b>Before you buy</b> · This is a set of templates. Your team runs the tests, confirms the evidence and owns certification and go-live.</p></div>
+<div class="actions">
+<a class="inline" href="https://robbzzilla.github.io/order-reliability-sprint/#lost-response">Walk through a timeout <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+<a class="buy" href="https://order-reliability-sprint-shop.fourthwall.com/products/broker-adapter-rehearsal-kit?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=download_guide&amp;utm_content=rehearsal" aria-label="View Broker Adapter Rehearsal Kit on Fourthwall for $99 USD">View on Fourthwall <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6 M7 6h11v11"/></svg></a>
+</div>
+<p class="details">Fourthwall emails the download link after purchase. Check the final price and license on the product page.</p>
+</article>
+
+<article id="journal" aria-labelledby="title-journal">
+<div class="line">
+<div><h2 id="title-journal">Trade Import Verifier</h2>
+<p class="spec">Python 3.10+ · One team</p></div>
+<p class="price">$299<span>USD once</span></p>
+</div>
+<p class="purpose">Match individual fills in two mapped CSV files. Check fees, quantities and dates against an inclusive cutoff and a fixed UTC offset.</p>
+<figure>
+<div class="demohead"><figcaption>Four executions</figcaption><span class="key">Fictional example</span></div>
+<div class="pair">
+<div class="sample"><span>Broker fees</span><strong>$7.50</strong></div>
+<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h17l-4-4 M21 16H4l4 4"/></svg>
+<div class="sample"><span>Journal fees</span><strong>$7.50</strong></div>
+</div>
+<p class="result">Two fee amounts are on the wrong fills. The totals still match.</p>
+</figure>
+<div class="hint"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M12 7h.02 M12 11v6"/></svg><p><b>Before you buy</b> · Use matching account and fill IDs, whole quantities and USD cents. For more than six fractional digits, ask about precision before purchase. Check the Python 3.10 limits in the example.</p></div>
+<div class="actions">
+<a class="inline" href="https://robbzzilla.github.io/order-reliability-sprint/trading-journal-import.html#fit">Check CSV compatibility <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+<a class="buy" href="https://order-reliability-sprint-shop.fourthwall.com/products/trade-import-verifier?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=download_guide&amp;utm_content=journal" aria-label="View Trade Import Verifier on Fourthwall for $299 USD">View on Fourthwall <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6 M7 6h11v11"/></svg></a>
+</div>
+<p class="details">Fourthwall emails the download link after purchase. Check the final price and license on the product page.</p>
+</article>
+
+<article id="playbook" aria-labelledby="title-playbook">
+<div class="line">
+<div><h2 id="title-playbook">Open Estimate Review Playbook</h2>
+<p class="spec">Spreadsheet · One location</p></div>
+<p class="price">$29<span>USD once</span></p>
+</div>
+<p class="purpose">Review quotes by hand with a step-by-step guide, a blank CSV worklist and a worked example covering ten fictional estimates.</p>
+<figure>
+<div class="demohead"><figcaption>Approved work</figcaption><span class="key">Fictional example</span></div>
+<div class="pair">
+<div class="sample"><span>Estimate</span><strong>Q122</strong></div>
+<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h17l-4-4 M21 16H4l4 4"/></svg>
+<div class="sample"><span>Job</span><strong>J122</strong></div>
+</div>
+<p class="result">The job already exists. Scheduling can book the visit without opening another job.</p>
+</figure>
+<div class="hint"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M12 7h.02 M12 11v6"/></svg><p><b>Before you buy</b> · Use this guide if your office wants to make each decision in a spreadsheet. Your staff verifies the status and handles customer contact.</p></div>
+<div class="actions">
+<a class="inline" href="https://robbzzilla.github.io/order-reliability-sprint/field-service-worklist.html#handoff">See the office decisions <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+<a class="buy" href="https://order-reliability-sprint-shop.fourthwall.com/products/open-estimate-review-playbook?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=download_guide&amp;utm_content=playbook" aria-label="View Open Estimate Review Playbook on Fourthwall for $29 USD">View on Fourthwall <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6 M7 6h11v11"/></svg></a>
+</div>
+<p class="details">Fourthwall emails the download link after purchase. Check the final price and license on the product page.</p>
+</article>
+
+<article id="queue" aria-labelledby="title-queue">
+<div class="line">
+<div><h2 id="title-queue">Open Estimate Queue Checker</h2>
+<p class="spec">Offline browser app · One location</p></div>
+<p class="price">$99<span>USD once</span></p>
+</div>
+<p class="purpose">Group a prepared, redacted USD estimate export by next action. Download a worklist for office review. The app sends no messages.</p>
+<figure>
+<div class="demohead"><figcaption>Revised quote</figcaption><span class="key">Fictional example</span></div>
+<div class="pair">
+<div class="sample"><span>Earlier A14</span><strong>Job W258</strong></div>
+<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h17l-4-4 M21 16H4l4 4"/></svg>
+<div class="sample"><span>Current A15</span><strong>No job</strong></div>
+</div>
+<p class="result">Check W258 before opening another job. The two quotes disagree.</p>
+</figure>
+<div class="hint"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M12 7h.02 M12 11v6"/></svg><p><b>Before you buy</b> · Check every linked revision for jobs, visits and opt-outs by hand. The download can miss evidence recorded only on an earlier quote. Your office confirms permission before any follow-up.</p></div>
+<div class="actions">
+<a class="inline" href="https://robbzzilla.github.io/order-reliability-sprint/field-service-worklist.html#linked-estimates">Review linked quotes <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+<a class="buy" href="https://order-reliability-sprint-shop.fourthwall.com/products/open-estimate-queue-checker?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=download_guide&amp;utm_content=queue" aria-label="View Open Estimate Queue Checker on Fourthwall for $99 USD">View on Fourthwall <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6 M7 6h11v11"/></svg></a>
+</div>
+<p class="details">Fourthwall emails the download link after purchase. Check the final price and license on the product page.</p>
+</article>
+
+<article id="shopify" aria-labelledby="title-shopify">
+<div class="line">
+<div><h2 id="title-shopify">Shopify Product CSV Preflight</h2>
+<p class="spec">Offline browser app · One organization</p></div>
+<p class="price">$39<span>USD once</span></p>
+</div>
+<p class="purpose">Compare a current Products export with a proposed CSV. Review Vendor, option and SKU changes before you import. Export a list of rows to inspect.</p>
+<figure>
+<div class="demohead"><figcaption>Trail bottle</figcaption><span class="key">Fictional example</span></div>
+<div class="pair">
+<div class="sample"><span>Current Vendor</span><strong>Ridge Supply</strong></div>
+<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h17l-4-4 M21 16H4l4 4"/></svg>
+<div class="sample"><span>Proposed Vendor</span><strong>Empty cell</strong></div>
+</div>
+<p class="result">A blank cell can clear the vendor on overwrite. Omitting the column has a different effect.</p>
+</figure>
+<div class="hint"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M12 7h.02 M12 11v6"/></svg><p><b>Before you buy</b> · Use Title and URL handle. For SKUs or weights, keep Option1 name and Option1 value in both files. Missing options can produce zero findings even when a row needs review.</p></div>
+<div class="actions">
+<a class="inline" href="https://robbzzilla.github.io/order-reliability-sprint/shopify-csv-preflight.html">Try the CSV example <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+<a class="buy" href="https://order-reliability-sprint-shop.fourthwall.com/products/shopify-product-csv-preflight?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=download_guide&amp;utm_content=shopify" aria-label="View Shopify Product CSV Preflight on Fourthwall for $39 USD">View on Fourthwall <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6 M7 6h11v11"/></svg></a>
+</div>
+<p class="details">Fourthwall emails the download link after purchase. Check the final price and license on the product page.</p>
+</article>
+</div>
+</div>
+<footer id="contact">
+<div><p>Unsure which tool fits? <a href="mailto:orderreliabilitysprint@gmail.com?subject=Download%20guide%20question">Ask Robert by email</a>.</p>
+<p>Describe your file format. Leave out customer data, credentials and account details.</p></div>
+<div><p><a href="https://robbzzilla.github.io/order-reliability-sprint/about.html">About the developer</a></p><p>Built with AI assistance.</p></div>
+</footer>
+</main>
+<script>
+(() => {
+  const cards = [...document.querySelectorAll('article')];
+  const links = [...document.querySelectorAll('.jump')];
+  const select = document.querySelector('#task');
+  if (cards.length !== links.length || cards.length !== select.options.length) return;
+  function choose() {
+    const found = cards.findIndex(card => card.id === location.hash.slice(1));
+    const index = location.hash === '#contact'
+      ? Math.max(0, links.findIndex(a => a.hasAttribute('aria-current')))
+      : Math.max(0, found);
+    cards.forEach((card, i) => {
+      card.hidden = i !== index;
+      if (i === index) links[i].setAttribute('aria-current','true');
+      else links[i].removeAttribute('aria-current');
+    });
+    select.selectedIndex = index;
+  }
+  function setTask(id) {
+    if (location.hash !== '#' + id) history.pushState(null,'','#' + id);
+    choose();
+    if (select.getBoundingClientRect().top < 0 && select.offsetWidth) {
+      document.querySelector('#chooser').scrollIntoView({block:'start'});
+    }
+  }
+  links.forEach(link => link.addEventListener('click', e => {
+    if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey || e.button) return;
+    e.preventDefault();
+    setTask(link.hash.slice(1));
+  }));
+  select.addEventListener('change', () => setTask(select.value));
+  window.addEventListener('hashchange',choose);
+  window.addEventListener('popstate',choose);
+  window.addEventListener('pageshow',choose);
+  document.documentElement.classList.add('ready');
+  choose();
+})();
+</script>
+</body>
+</html>
