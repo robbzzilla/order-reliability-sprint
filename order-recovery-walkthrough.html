@@ -15,7 +15,7 @@
             color: #17282d; background: #f1f5f4; }
     * { box-sizing: border-box; }
     body { margin: 0; }
-    main { width: min(100% - 2rem, 66rem); margin: 3rem auto; }
+    main { width: min(100% - 2rem, 66rem); margin: 1.7rem auto; }
     header { border-bottom: 3px solid #20695d; margin-bottom: 1.5rem; padding-bottom: 1.2rem; }
     h1, h2, h3, p { margin: 0 0 .65rem; }
     h1 { font-size: clamp(1.9rem, 6vw, 3.2rem); line-height: 1.08; letter-spacing: -.035em; }
@@ -72,18 +72,118 @@
     #lost-response summary { font-weight: 650; }
     #lost-response li { margin-bottom: .35rem; }
     #lost-response .description { padding-bottom: .4rem; }
+    .mast, .jump, .tools { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1.1rem; }
+    .mast { justify-content: space-between; padding-bottom: 1.1rem; border-bottom: 1px solid #c2d2ce; }
+    .mast strong { display: flex; align-items: center; gap: .6rem; letter-spacing: -.025em; }
+    .jump { font-size: .88rem; }
+    .jump a, .tools a { text-underline-offset: .21em; }
+    .hero { display: grid; grid-template-columns: 1fr 1.08fr; gap: 1.2rem 2.2rem;
+      grid-template-areas: "intro preview" "tools preview"; margin: 2rem 0 .75rem; }
+    .intro { grid-area: intro; align-self: end; min-width: 0; }
+    .intro h1 { font-size: clamp(2.1rem,5vw,3.65rem); text-wrap: balance; line-height: 1.05; }
+    .intro p { font-size: 1.08rem; margin: 1rem 0 0; max-width: 42ch; }
+    .hero-order { grid-area: tools; min-width: 0; }
+    .tools { font-weight: 650; font-size: .97rem; }
+    .buy { background: #12564d; color: white; border-radius: .48rem; text-decoration: none;
+      padding: .75rem 1.1rem; font-weight: 700; }
+    .buy:hover { background: #0b3936; }
+    .hero-order p { margin: .75rem 0 0; font-size: .9rem; color: #385553; }
+    #qa7 { grid-area: preview; align-self: center; min-width: 0; padding: clamp(1rem,2.2vw,1.65rem);
+      background: #0b3032; color: #f9fffd; border-radius: 1rem; font-variant-numeric: tabular-nums; }
+    #qa7 h2 { margin-bottom: .75rem; font-size: 1rem; }
+    #qa7 fieldset { min-width: 0; display: flex; padding: .24rem; margin: 0 0 1rem;
+      border: 0; border-radius: .55rem; background: #052224; }
+    #qa7 legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    #qa7 label { flex: 1; text-align: center; border-radius: .4rem; font-size: .9rem; font-weight: 650;
+      display: flex; align-items: center; justify-content: center; min-height: 2.65rem;
+      cursor: pointer; padding: .4rem .3rem; gap: .35rem; line-height: 1.2; }
+    #qa7 input { margin: 0; accent-color: #10594b; }
+    #qa7 label:has(:checked) { color: #0e3834; background: #b3f4d8; }
+    #qa7 label:focus-within, #qa7 a:focus-visible { outline: 3px solid #ffcd76; outline-offset: 2px; }
+    #qa7 table { width: 100%; border-collapse: collapse; text-align: left; }
+    #qa7 th { font-weight: 550; }
+    #qa7 thead { color: #b8d7d3; font-size: .82rem; }
+    #qa7 th:last-child, #qa7 td:last-child { text-align: right; }
+    #qa7 tbody tr { border-bottom: 1px solid #37605f; }
+    #qa7 td, #qa7 tbody th { padding: .55rem 0; }
+    .fill { display: inline-block; padding: .3rem .55rem; border-radius: .3rem; background: #20484a;
+      font: 600 .94rem/1.35 ui-monospace, Consolas, monospace; color: #e6fff4; }
+    .fill + .fill { margin-left: .3rem; }
+    .fill.repeat { color: #ffdfa5; background: #583c24; outline: 1px solid #ffbd78; }
+    #qa7 p { margin: .8rem 0 0; line-height: 1.4; }
+    #qa7 .trace, #qa7 a { color: #c2e5de; }
+    #qa7 .trace { margin-top: .5rem; }
+    #qa7-result { margin-right: .15rem; }
+    #execution-check { scroll-margin-top: 1rem; }
+    @media (max-width: 53rem) {
+      .hero { grid-template-columns: 1fr; grid-template-areas: "intro" "preview" "tools"; margin-top: 1.35rem; }
+      .intro p { max-width: 55ch; margin-top: .6rem; }
+      #qa7 { width: 100%; }
+    }
+    @media (max-width: 32rem) {
+      main { margin: 1.25rem auto; }
+      .jump { font-size: .82rem; gap: .4rem .8rem; }
+      .intro p, #qa7 { font-size: .97rem; }
+      .hero { gap: 1rem; }
+      #qa7 { padding: .9rem; }
+      #qa7 label { font-size: .82rem; }
+      .fill { padding: .27rem .36rem; font-size: .84rem; }
+      .tools { gap: .7rem 1rem; }
+    }
   </style>
 </head>
 <body>
   <main>
     <header>
-      <h1>Broker order recovery walkthrough</h1>
-      <p>Can your application lose a fill and still show the right total? Compare the
-      broker’s executions with the records saved after reconnecting. All examples are fictional.</p>
-      <p><a href="#execution-check">Try the ten-share test</a> · <a href="#lost-response">Check a timeout</a> · <a href="#review-scope">Compare the tester and the written review</a></p>
-      <p><a href="https://robbzzilla.github.io/order-reliability-sprint/" download="order-recovery-walkthrough.html">Save this free walkthrough for offline use</a></p>
+      <div class="mast">
+        <strong>
+          <svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+            <rect width="30" height="30" rx="8" fill="#0b3936"/>
+            <path d="M7 10h9m-9 6h5m-5 6h7" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="m15 16 3 3 6-9" stroke="#8cfcbe" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>Order Reliability Sprint
+        </strong>
+        <nav class="jump" aria-label="Walkthrough">
+          <a href="#lost-response">Check a timeout</a>
+          <a href="#review-scope">Written review</a>
+          <a href="https://robbzzilla.github.io/order-reliability-sprint/" download="order-recovery-walkthrough.html">Save offline</a>
+        </nav>
+      </div>
+      <div class="hero">
+        <div class="intro">
+          <h1>Broker Order Recovery Tester</h1>
+          <p>Can your app lose a fill and still show the right total? Compare the execution IDs after a reconnect. All examples here are fictional.</p>
+        </div>
+        <section id="qa7" aria-labelledby="qa7-title" hidden>
+          <h2 id="qa7-title">Order QA7 · 10 shares · Filled</h2>
+          <fieldset>
+            <legend>Choose a replay of the same order</legend>
+            <label><input type="radio" name="qa7-run" value="reconnect" checked>First replay</label>
+            <label><input type="radio" name="qa7-run" value="corrected">Corrected replay</label>
+          </fieldset>
+          <table aria-label="Shares by execution at the same cutoff">
+            <thead><tr><th scope="col">Record</th><th scope="col">Fill ID × shares</th><th scope="col">Total</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Broker</th><td id="qa7-broker"></td><td id="qa7-broker-total"></td></tr>
+              <tr><th scope="row">App</th><td id="qa7-app"></td><td id="qa7-app-total"></td></tr>
+            </tbody>
+          </table>
+          <div role="status" aria-atomic="true">
+            <p><span class="status" id="qa7-result"></span> <span id="qa7-reason"></span></p>
+            <p class="trace" id="qa7-exit"></p>
+          </div>
+          <p class="trace"><a id="qa7-input" download>Download this case as JSON</a></p>
+        </section>
+        <div class="hero-order">
+          <div class="tools">
+            <a class="buy" href="https://order-reliability-sprint-shop.fourthwall.com/products/broker-order-recovery-tester?utm_source=github&amp;utm_medium=walkthrough&amp;utm_campaign=broker-order-recovery-tester">Get the tester · $249</a>
+            <a href="#execution-check">Compare both results</a>
+          </div>
+          <p>One-time purchase for one team. Run the offline Python 3.10+ checker on your own paired JSON snapshots.</p>
+        </div>
+      </div>
     </header>
-    <h2>Choose a scenario set</h2>
+    <h2>More recovery scenarios</h2>
 
     <details name="profile" id="sample" open>
       <summary><strong>Mixed sample</strong><span>3 of 4 flagged</span></summary>
@@ -481,11 +581,55 @@ Scope and payment approver:</textarea>
     <p>For one Node.js service, see the <a href="https://github.com/robbzzilla/order-reliability-sprint#fixed-price-development">$250 TypeScript startup validation scope</a>.</p>
     <nav aria-label="Other tools">
       <p><a href="https://robbzzilla.github.io/order-reliability-sprint/trading-journal-import.html">Preview the $299 Trade Import Verifier</a> with a fictional broker and journal CSV comparison.</p>
-      <p><a href="https://robbzzilla.github.io/order-reliability-sprint/shopify-csv-preflight.html">Compare Shopify product CSV exports</a></p>
+      <p><a href="https://robbzzilla.github.io/order-reliability-sprint/shopify-csv-preflight.html">Compare Shopify product CSV exports</a> or <a href="https://robbzzilla.github.io/order-reliability-sprint/productcart-to-shopify-checklist.html">plan a ProductCart to Shopify handoff</a>.</p>
       <p><a href="https://robbzzilla.github.io/order-reliability-sprint/field-service-worklist.html">Preview the field-service estimate worklist</a></p>
     </nav>
   </main>
   <script>
+    // Read the same two fixed fixtures and report used in the walkthrough below.
+    const replay = document.getElementById("qa7");
+    const replayInput = JSON.parse(document.getElementById("reconnect-input").textContent);
+    const replayReport = JSON.parse(document.getElementById("reconnect-report").textContent);
+
+    function showFills(row, snapshot, total) {
+      const ids = new Set();
+      const cell = document.getElementById(row);
+      cell.replaceChildren();
+      for (const fill of snapshot.fills) {
+        const tag = document.createElement("span");
+        tag.className = ids.has(fill.execution_id) ? "fill repeat" : "fill";
+        tag.textContent = fill.execution_id + " × " + fill.quantity;
+        cell.append(tag);
+        ids.add(fill.execution_id);
+      }
+      document.getElementById(row + "-total").textContent = total;
+    }
+
+    function showReplay() {
+      const key = replay.querySelector("input:checked").value;
+      const input = replayInput.cases.find(c => c.case_id === key);
+      const report = replayReport.cases.find(c => c.case_id === key);
+      const passed = report.result === "PASS";
+      showFills("qa7-broker", input.expected, report.expected_fill_quantity);
+      showFills("qa7-app", input.observed, report.observed_fill_quantity);
+      const badge = document.getElementById("qa7-result");
+      badge.textContent = report.result;
+      badge.className = "status " + (passed ? "matched" : "review");
+      document.getElementById("qa7-reason").textContent = passed
+        ? "Both fills appear once. Reversing the order of the rows is fine."
+        : "The app counted A twice and missed B. Both totals still show ten shares.";
+      document.getElementById("qa7-exit").textContent = "Tester exit code " + (passed ? "0" : "1") + " for this case alone.";
+      const file = document.getElementById("qa7-input");
+      file.download = "QA7-" + key + ".json";
+      file.href = "data:application/json;charset=utf-8," + encodeURIComponent(
+        JSON.stringify({schema: replayInput.schema, cases: [input]}, null, 2) + "\n"
+      );
+    }
+    replay.addEventListener("change", showReplay);
+    window.addEventListener("pageshow", showReplay);
+    showReplay();
+    replay.hidden = false;
+
     const comparison = document.getElementById("fill-comparison");
     const brokerShares = document.getElementById("broker-shares");
     const applicationShares = document.getElementById("application-shares");
