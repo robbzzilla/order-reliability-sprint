@@ -18,6 +18,11 @@ in writing.
 4. **Submission timeouts.** Can the application identify an accepted
    order by client order ID before deciding whether a retry is safe?
 
+[Try the two-account trade copier test](https://robbzzilla.github.io/order-reliability-sprint/trade-copier-replay.html).
+Five fictional replays each show three units in total. Compare order IDs,
+quantities and evidence of a second submission. The inputs and reports
+are free to download. No account connection is needed.
+
 ## What you receive
 
 Replay fixtures with instructions, a report tracing each result to its
