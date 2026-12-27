@@ -213,6 +213,11 @@ snapshots at the same cutoff and stable execution IDs. Use positive integer
 order and fill quantities in the same units. Convert fractional quantities
 to a common exact integer unit before preparing the inputs.
 
+[Convert fractional fills into a replay file](https://robbzzilla.github.io/order-reliability-sprint/broker-fill-converter.html).
+Paste two redacted fill lists for one case or try three fictional examples.
+The free browser tool uses one exact scale and preserves repeated records.
+Keep the filename with the JSON so you know how to convert the units back.
+
 [Preview a complete input file](one-approval-replay.json) and
 [compare four outcomes after a lost acknowledgment](BROKER-REVIEW-EXAMPLE.md#can-one-approval-create-two-orders).
 Three runs show ten shares filled. Only one verifies a single send
