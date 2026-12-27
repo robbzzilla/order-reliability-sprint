@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Broker fill converter for the Order Recovery Tester | Order Reliability Sprint</title>
+<meta name="description" content="Convert two redacted fill lists into one replay JSON file. Scale fractions exactly, keep duplicate rows and preserve unknown retry history. Runs in your browser.">
+<link rel="canonical" href="https://robbzzilla.github.io/order-reliability-sprint/broker-fill-converter.html">
+<meta property="og:title" content="Turn fractional fills into a broker replay file">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://robbzzilla.github.io/order-reliability-sprint/broker-fill-converter.html">
+<meta property="og:description" content="Prepare a broker snapshot and an app snapshot in one file. Try three real tester results using fictional orders.">
+<style>
+:root{color-scheme:light;--ink:#123432;--dim:#435f5c;--green:#006252;--line:#c7d8d2;--paper:#f5f8f6;--mint:#e6f3ed;--warn:#853c08;--wheat:#ffedd2;--red:#9c311b;--mono:ui-monospace,"Cascadia Mono",Consolas,monospace;font:100%/1.5 system-ui,sans-serif;background:var(--paper);color:var(--ink)}
+*{box-sizing:border-box}
+body,p,h1,h2,h3,dl,dd,fieldset,pre{margin:0}
+body{padding:0 1.3rem;overflow-wrap:anywhere}
+header,main,footer{max-width:65rem;margin:auto}
+header,footer,.brand,nav,.choices,.row,.actions,.caption{display:flex;align-items:center;flex-wrap:wrap;gap:.7rem 1rem}
+header,footer{justify-content:space-between;padding:1.05rem 0;border-bottom:1px solid var(--line)}
+a{color:var(--green);text-underline-offset:.21em;font-weight:650}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid #095bb6;outline-offset:4px}
+.brand{color:var(--ink);text-decoration:none;gap:.55rem;font-weight:780;letter-spacing:-.03em}
+.brand svg{flex:none}
+nav,footer{font-size:.91rem}
+p{max-width:70ch;color:var(--dim)}
+.eyebrow,legend,dt{font-size:.75rem;font-weight:760;letter-spacing:.1em;text-transform:uppercase;color:var(--green)}
+.intro{padding:clamp(1.7rem,4vw,2.9rem) 0 1.4rem}
+h1{font-size:clamp(2.1rem,4.7vw,3.4rem);max-width:25ch;letter-spacing:-.05em;line-height:1.05;margin:.58rem 0 .86rem;text-wrap:balance}
+.intro p{font-size:1.07rem}
+h2{font-size:clamp(1.25rem,2.7vw,1.6rem);letter-spacing:-.03em;line-height:1.22}
+h3{font-size:1.07rem;letter-spacing:-.012em}
+input,textarea,button,select{font:inherit;color:inherit}
+button,summary,select{cursor:pointer}
+button,.button{display:inline-flex;align-items:center;justify-content:center;line-height:1.3;min-height:2.85rem;border-radius:.47rem;border:1px solid var(--green);padding:.65rem .96rem;background:var(--green);color:white;font-weight:670;text-decoration:none;max-width:100%}
+button:hover,.button:hover{background:#064e43}
+button.light{background:white;color:var(--green);border-color:var(--line)}
+button.light:hover{border-color:var(--green)}
+.choices{gap:.48rem;margin-bottom:.86rem}
+.choices button{min-height:2.65rem;font-size:.94rem}
+.choices button[aria-pressed=false]{color:var(--dim);background:white;border-color:var(--line);font-weight:590}
+.choices button[aria-pressed=false]:hover{color:var(--green);border-color:var(--green)}
+#mine{margin-left:auto}
+section.panel,.box,.offer{border:1px solid var(--line);border-radius:.82rem;padding:clamp(1rem,2.8vw,1.45rem);background:#fff}
+section.panel,.offer{margin-bottom:1.05rem}
+.caption{justify-content:space-between;margin-bottom:.82rem}
+.badge{font-size:.78rem;line-height:1.45;border-radius:.33rem;font-weight:750;padding:.19rem .52rem;background:var(--mint);color:var(--green)}
+.badge.review{background:var(--wheat);color:var(--warn)}
+.sample p{margin:.32rem 0 1rem}
+#source{margin:.78rem 0 0;max-width:100%}
+#helpRows,#noID,#editor>p{max-width:92ch}
+#noID{margin-top:.35rem}
+[aria-invalid=true]:focus-visible{outline-color:var(--red)}
+.trace{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.82rem}
+.card{background:var(--paper);border:1px solid #d9e3df;border-radius:.56rem;padding:.88rem}
+.card h3{margin-bottom:.42rem;font-size:1rem}
+.tape{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin-bottom:.42rem}
+.tape span{padding:.64rem .34rem;text-align:center;background:#bde7d9;color:#094c41;border-radius:.32rem;font:650 .98rem/1.38 var(--mono);font-variant-numeric:tabular-nums}
+.tape span[data-fill="B"]{background:#cedff3;color:#193f66}
+.tape span.repeat{color:#713100;background:repeating-linear-gradient(135deg,#ffebcc,#ffebcc 7px,#ffe4b8 7px,#ffe4b8 14px)}
+.note{font-size:.91rem;color:var(--dim)}
+.results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;padding:.9rem 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:1rem 0}
+.results div{min-width:0}
+dd{font-size:clamp(1.2rem,2.3vw,1.48rem);line-height:1.25;letter-spacing:-.035em;font-weight:720;font-variant-numeric:tabular-nums;margin-top:.22rem}
+small{font-size:.82rem;color:var(--dim)}
+.actions{margin:.8rem 0;gap:.68rem 1.25rem}
+summary{color:var(--green);font-weight:660;padding:.6rem 0}
+details p+p,.box p+p{margin-top:.56rem}
+pre{font: .9rem/1.5 var(--mono);padding:1rem;background:#0f3030;color:#ecfffb;border-radius:.56rem;max-height:20rem;overflow:auto;tab-size:2}
+code{font-family:var(--mono);font-size:.95em}
+fieldset{border:0;min-width:0;padding:0}
+.top,.pair{display:grid;gap:.8rem;grid-template-columns:repeat(2,minmax(0,1fr))}
+.top{grid-template-columns:1fr .8fr 1.55fr;margin:1rem 0}
+label{display:block;font-weight:630}
+input:not([type=checkbox]),textarea,select{display:block;width:100%;min-width:0;margin-top:.28rem;padding:.56rem;border:1px solid #8ca9a2;background:white;border-radius:.36rem;min-height:2.75rem;font-weight:450;font-size:1rem}
+textarea{resize:vertical;font-family:var(--mono);min-height:6.7rem;white-space:pre;overflow:auto}
+input::placeholder,textarea::placeholder{color:#566e6c;opacity:1}
+.card label+label,.pair+label,.pair+.note{margin-top:.63rem}
+.card label{font-size:.91rem}
+.card p{margin:.56rem 0 0}
+.check{display:flex;gap:.58rem;align-items:flex-start;font-weight:520;margin:.92rem 0}
+input[type=checkbox]{min-width:1.22rem;width:1.22rem;height:1.22rem;accent-color:var(--green);margin:.13rem 0}
+[aria-invalid=true]{border-color:var(--red)!important}
+#error{margin:.55rem 0;color:var(--red);font-weight:660}
+#error:empty{margin:0}
+#warn{margin:.7rem 0;color:var(--warn)}
+.offer{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:1.45rem;background:var(--mint);padding-block:1.55rem}
+.offer p{margin:.54rem 0 .9rem}
+.offer section+section{border-left:1px solid #b6d1c6;padding-left:1.45rem}
+.guide{margin:.2rem 0 1.55rem}
+.guide p{margin-top:.34rem}
+.guide details{border-bottom:1px solid var(--line);padding:.26rem 0}
+.guide details[open]{padding-bottom:1rem}
+footer{border-top:1px solid var(--line);border-bottom:0;padding-bottom:1.75rem;color:var(--dim)}
+[hidden]{display:none!important}
+@media(max-width:49rem){.top{grid-template-columns:1fr 1fr}.top label:last-child{grid-column:1/-1}.pair{grid-template-columns:1fr}.offer{grid-template-columns:1fr;gap:1rem}.offer section+section{padding:1rem 0 0;border:0;border-top:1px solid #b6d1c6}}
+@media(max-width:40rem){body{padding:0 .85rem}.trace{grid-template-columns:1fr}.pair{grid-template-columns:1fr 1fr}.choices{display:grid;grid-template-columns:1fr 1fr}.choices button{height:100%}#mine{margin-left:0}.results{grid-template-columns:1fr 1fr}.results div:last-child{grid-column:1/-1}.brand{font-size:.96rem}.actions .button,.actions button:first-child{width:100%}.actions .button{font-size:.97rem}header,footer{gap:.45rem}.tape span{font-size:.91rem}.choices button{font-size:.87rem;padding:.5rem .3rem}.caption{gap:.5rem}}
+@media(max-width:29rem){.pair,.top,.results{grid-template-columns:1fr}.results div{display:grid;grid-template-columns:minmax(5rem,1fr) minmax(0,1.3fr);column-gap:.35rem;align-items:center}.results small{grid-column:2}.results dd{font-size:1.13rem;margin:0}.results dt{font-size:.7rem}.offer .button{width:100%}}
+</style>
+</head>
+<body>
+<header>
+<a class="brand" href="https://robbzzilla.github.io/order-reliability-sprint/">
+<svg width="27" height="27" viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#105a50"/><path d="m6 14 4 4 9-10M14 20l8-9" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+Order Reliability Sprint</a>
+<nav aria-label="Page links"><a href="#format">Input rules</a><a href="#next">Run the tester</a></nav>
+</header>
+<main>
+<div class="intro">
+<div class="eyebrow">Free converter · Runs locally</div>
+<h1>Turn fractional fills into a replay file</h1>
+<p>Prepare one broker order and the record your app recovered. This tool scales both lists to the same whole units and keeps every row, including repeats.</p>
+</div>
+<noscript><p>Turn on JavaScript for the local converter. The input rules and tester guide below work without it.</p></noscript>
+<div id="workspace" hidden>
+<div class="choices" role="group" aria-label="Choose a fictional example or prepare your own file">
+<button id="duplicate" aria-pressed="true">Repeated fill</button>
+<button id="reordered" aria-pressed="false">Reordered fills</button>
+<button id="unknown" aria-pressed="false">Unknown retry</button>
+<button id="mine" aria-pressed="false">Use my own rows</button>
+</div>
+<section class="panel sample" id="sample" aria-live="polite" aria-labelledby="headline">
+<div class="caption"><h2 id="headline"></h2><span id="status" class="badge"></span></div>
+<p id="takeaway"></p>
+<div class="trace">
+<div class="card"><h3>Broker record</h3><div class="tape" id="left"></div><div class="note">B17 · Filled · 1.25 shares</div></div>
+<div class="card"><h3>Recovered by app</h3><div class="tape" id="right"></div><div class="note" id="history"></div></div>
+</div>
+<p class="note" id="source">Fictional records. The offline Broker Order Recovery Tester produced the result shown here.</p>
+</section>
+<section class="panel" id="editor" aria-labelledby="enter" hidden>
+<h2 id="enter">Prepare one case</h2>
+<p>Use redacted aliases only. Omit names, account numbers, tokens and real order IDs. This page works in memory. Clear the inputs when you finish. Downloaded files stay on your device.</p>
+<form id="caseForm" autocomplete="off" spellcheck="false" autocapitalize="off" novalidate>
+<div class="top">
+<label>Case ID<input id="caseID" placeholder="case-42"></label>
+<label>Order size<input id="ordered" inputmode="decimal" placeholder="1.25"></label>
+<label>Was another order sent?<select id="sent"><option value="unknown">Unknown or incomplete history</option><option value="no">No, verified one submission</option><option value="yes">Yes, another submission recorded</option></select></label>
+</div>
+<p id="helpRows" class="note">Paste one execution ID and quantity per line. Separate them with a comma or tab. Keep every repeat. Enter <code>NONE</code> for a verified empty list. For a missing snapshot, choose <strong>Snapshot missing</strong> and leave its ID and fills blank.</p>
+<p id="noID" class="note">Leave an unknown order ID blank. Use the same original unit throughout. <a href="#format">See the row format</a>.</p>
+<div class="trace" style="margin-top:.85rem">
+<div class="card" role="group" aria-labelledby="brokerLabel">
+<h3 id="brokerLabel">Broker record</h3>
+<div class="pair">
+<label>Broker order ID<input id="brokerID" placeholder="Optional alias" aria-describedby="noID"></label>
+<label>State<select id="brokerState"><option value="">Select state</option><option>OPEN</option><option>PARTIALLY_FILLED</option><option>FILLED</option><option>CANCELED</option><option>REJECTED</option><option value="missing">Snapshot missing</option></select></label>
+</div>
+<label>Execution ID and quantity<textarea id="brokerFills" rows="5" aria-describedby="helpRows" placeholder="A,0.625&#10;B,0.625"></textarea></label>
+</div>
+<div class="card" role="group" aria-labelledby="appLabel">
+<h3 id="appLabel">Recovered by app</h3>
+<div class="pair">
+<label>Broker order ID<input id="appID" placeholder="Optional alias" aria-describedby="noID"></label>
+<label>State<select id="appState"><option value="">Select state</option><option>OPEN</option><option>PARTIALLY_FILLED</option><option>FILLED</option><option>CANCELED</option><option>REJECTED</option><option value="missing">Snapshot missing</option></select></label>
+</div>
+<label>Execution ID and quantity<textarea id="appFills" rows="5" aria-describedby="helpRows" placeholder="A,0.625&#10;B,0.625"></textarea></label>
+</div>
+</div>
+<label class="check"><input type="checkbox" id="confirm"><span>I matched the available records to one intent and cutoff, used the same original unit and included every recorded fill.</span></label>
+<p role="alert" id="error"></p>
+<div class="actions"><button type="submit">Prepare JSON</button><button type="button" class="light" id="clear">Clear my inputs</button></div>
+</form>
+</section>
+<div role="status" class="note" id="announce"></div>
+<section class="panel" id="result" aria-labelledby="fileHeading" hidden>
+<div class="caption"><h2 id="fileHeading" tabindex="-1">Your replay file</h2><span class="badge">JSON · Schema 1</span></div>
+<dl class="results">
+<div><dt>Original size</dt><dd id="size"></dd><small>In your source unit</small></div>
+<div><dt>Multiplier</dt><dd id="scale"></dd><small>Applied to every quantity</small></div>
+<div><dt>Order in file</dt><dd id="stored"></dd><small id="rows"></small></div>
+</dl>
+<p id="math"></p>
+<p id="warn" hidden></p>
+<p class="note">Keep the multiplier in the filename. Divide each reported quantity by that number to get back to the original unit.</p>
+<div class="actions"><a class="button" id="save" download>Download replay JSON</a><a id="evidence" download>Download tester result</a></div>
+<p class="note" id="caveat" hidden>Format only. Run the offline tester to compare order IDs, fills, states and retry evidence.</p>
+<details id="preview"><summary>Inspect the JSON before saving</summary><pre id="json" tabindex="0" aria-label="Prepared replay JSON"></pre></details>
+</section>
+</div>
+<aside class="offer" id="next" aria-label="Review options">
+<section>
+<h2>Check your own recovery</h2>
+<p>The $249 Broker Order Recovery Tester compares paired snapshots offline and returns a JSON report for a person or a CI job. One team, one payment. Requires Python 3.10 or newer.</p>
+<a class="button" href="https://order-reliability-sprint-shop.fourthwall.com/products/broker-order-recovery-tester?utm_source=github_pages&amp;utm_medium=converter&amp;utm_campaign=broker_fills">View the $249 tester</a>
+</section>
+<section>
+<h2>Need a second review?</h2>
+<p>For $2,500, get four replay cases and written findings for one adapter in ten business days after scope and inputs are agreed. Your team owns certification and release.</p>
+<a href="https://robbzzilla.github.io/order-reliability-sprint/#review-scope">See the written scope</a>
+</section>
+</aside>
+<section class="guide" id="format" aria-labelledby="rules">
+<h2 id="rules">Input rules and limits</h2>
+<details open><summary>What can I paste?</summary>
+<p>Prepare the two fill lists separately for one order at one cutoff. Use individual quantities. A cumulative total on each row will overcount. This example includes the optional header.</p>
+<pre tabindex="0" aria-label="Example two-column input">execution_id,quantity
+A,0.625
+B,0.625</pre>
+<p>Use plain text with two unquoted columns. Paste spreadsheet cells with tabs, or separate them with commas. Do not include spaces, currency symbols, grouping separators or blank lines inside the list. Each snapshot can have up to 2,500 fills.</p>
+<p>Use 1 to 80 characters per alias. Start with an English letter or digit. The rest can also include a period, underscore, colon or hyphen. Preserve capitalization. Map each execution to the same alias across both sides.</p>
+</details>
+<details><summary>How does the converter handle missing records?</summary>
+<p>A missing snapshot, missing order ID or unknown retry history becomes <code>null</code> in its field. Only mark a snapshot missing if the whole snapshot is unavailable. With incomplete fills, stop and reconcile the source first. Use <code>NONE</code> only when you know there were zero fills.</p>
+<p>Confirm order mapping, cutoff, complete histories, replacements and trade corrections upstream. A matching pair of snapshots cannot rule out a temporary position error between them. The converter never sends orders or approves a release.</p>
+</details>
+<details><summary>How are decimal quantities scaled?</summary>
+<p>Use positive decimal quantities with up to 18 digits on either side of the point. The converter removes trailing fractional zeros, then uses the smallest power of ten that converts all quantities to integers. It preserves repeated rows and their order.</p>
+<p>For example, 1.25 with fills of 0.625 each needs 1,000 units per share. The file contains 1250 and two rows of 625. Keep the scale alongside the JSON because the tester has no unit field. The exact integers may exceed the precision of a spreadsheet or JavaScript number.</p>
+</details>
+<details><summary>How do I run the file?</summary>
+<p>Extract your purchased tester and put the JSON in the same folder. Run this command for the repeated fill example. Substitute your actual filename for other cases.</p>
+<pre aria-label="Example command" tabindex="0">python check_recovery.py replay-17-1000-units.json</pre>
+<p>Exit code 0 means all supplied cases passed. Code 1 calls for review. Code 2 means the input was invalid or unreadable. Confirm that the runner captures both the report and exit code.</p>
+</details>
+</section>
+</main>
+<footer>
+<span>Local processing · No brokerage connection · Prices in USD</span>
+<nav aria-label="More examples"><a href="https://robbzzilla.github.io/order-reliability-sprint/trade-copier-replay.html">Trade copier examples</a><a href="https://robbzzilla.github.io/order-reliability-sprint/">Order recovery tests</a></nav>
+</footer>
+<script id="convert">
+function buildCase(fields) {
+  const fail=(id,why)=>{ const error=new Error(why); error.field=id; throw error; };
+  const idPattern=/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,79}$/;
+  function alias(value,id,label) {
+    if(!idPattern.test(value)) fail(id,label+' needs a redacted ID of 1–80 characters. Start with a letter or digit. Then use letters, digits, . _ : or -.');
+    return value;
+  }
+  let places=0;
+  function decimal(text,id,label) {
+    if(!/^(?:[0-9]{1,18}(?:\.[0-9]{1,18})?|\.[0-9]{1,18})$/.test(text) || !/[1-9]/.test(text))
+      fail(id,label+' needs a positive quantity, for example 0.625. Use up to 18 digits on each side of the decimal point. Skip commas, signs and exponents.');
+    const [whole,fraction='']=text.split('.');
+    const significant=fraction.replace(/0+$/,'');
+    places=Math.max(places,significant.length);
+    return [whole||'0',significant];
+  }
+  const states=['OPEN','PARTIALLY_FILLED','FILLED','CANCELED','REJECTED'];
+  function snapshot(key,title) {
+    const name=key+'ID', mode=key+'State', list=key+'Fills';
+    const state=fields[mode], id=fields[name], raw=fields[list];
+    if(state==='missing'){
+      if(id || raw) fail(mode,title+' is marked unavailable. Clear its ID and rows, or select its recorded state.');
+      return null;
+    }
+    if(!states.includes(state))fail(mode,title+' needs a recorded state or an explicit missing snapshot.');
+    const broker_order_id=id===''?null:alias(id,name,title+' order');
+    if(raw.length>400000)fail(list,title+' exceeds 400,000 characters. Use one smaller, complete case.');
+    const lines=raw.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n').replace(/\n+$/,'').split('\n');
+    if(!lines[0])fail(list,title+' needs the fill rows. Enter NONE only if you verified there were no fills.');
+    const fills=[];
+    if(lines.length===1 && lines[0]==='NONE')return {broker_order_id,state,fills};
+    const separator=lines[0].includes('\t')?'\t':',';
+    const first=lines[0]==='execution_id'+separator+'quantity'?1:0;
+    if(lines.length===first)fail(list,title+' has only a header. Add rows or replace the header with NONE for a verified empty list.');
+    if(lines.length-first>2500)fail(list,title+' exceeds 2,500 fills. Use one smaller, complete case.');
+    for(let i=first;i<lines.length;i++){
+      const column=lines[i].split(separator);
+      const label=title+', line '+(i+1);
+      if(column.length!==2)fail(list,label+' needs exactly two columns. Use a comma or a tab consistently and no thousands separators.');
+      fills.push({execution_id:alias(column[0],list,label),quantity:decimal(column[1],list,label)});
+    }
+    return {broker_order_id,state,fills};
+  }
+  const id=alias(fields.caseID,'caseID','Case');
+  const ordered=decimal(fields.ordered,'ordered','Order size');
+  const sent=fields.sent;
+  if(!['yes','no','unknown'].includes(sent))fail('sent','Choose a submission history, or leave it unknown.');
+  const expected=snapshot('broker','Broker');
+  const observed=snapshot('app','Application');
+  function units([whole,fraction]){
+    return BigInt(whole+fraction.padEnd(places,'0'));
+  }
+  const ordered_quantity=units(ordered);
+  let largest=ordered_quantity;
+  for(const item of [expected,observed]){
+    if(item===null)continue;
+    let sum=0n;
+    for(const fill of item.fills){
+      fill.quantity=units(fill.quantity);
+      sum+=fill.quantity;
+    }
+    if(sum>largest) largest=sum;
+  }
+  const row={case_id:id,ordered_quantity,expected,observed,resubmitted:sent==='unknown'?null:sent==='yes'};
+  // Emit digit strings as JSON integer tokens, using only the literal BigInt values
+  // produced above. The marker cannot occur in an allowed ID, key or state.
+  const json=JSON.stringify({schema:1,cases:[row]},(_,v)=>typeof v==='bigint'?'#'+v:v,2)
+    .replace(/"#([0-9]+)"/g,'$1')+'\n';
+  const multiplier=10n**BigInt(places);
+  return {json, row, multiplier, wide:largest>9007199254740991n,
+    file:'replay-'+multiplier+'-units.json'};
+}
+const baseExample=Object.freeze({
+  caseID:'replay-17',ordered:'1.25',sent:'no',
+  brokerID:'B17',brokerState:'FILLED',brokerFills:'A,0.625\nB,0.625',
+  appID:'B17',appState:'FILLED',appFills:'A,0.625\nA,0.625'
+});
+const examples=Object.freeze({
+  duplicate:baseExample,
+  reordered:{...baseExample,caseID:'replay-18',appFills:'B,0.625\nA,0.625'},
+  unknown:{...baseExample,caseID:'replay-19',appFills:'A,0.625\nB,0.625',sent:'unknown'}
+});
+</script>
+<script id="interface">
+const el=id=>document.getElementById(id);
+const form=el('caseForm');
+const reports={"duplicate":{"schema":1,"result":"REVIEW","passed":0,"review":1,"cases":[{"case_id":"replay-17","result":"REVIEW","ordered_quantity":1250,"expected_fill_quantity":1250,"observed_fill_quantity":1250,"findings":["observed records execution A 2 times","execution A quantities or record counts differ","observed snapshot is missing execution B"]}]},"reordered":{"schema":1,"result":"PASS","passed":1,"review":0,"cases":[{"case_id":"replay-18","result":"PASS","ordered_quantity":1250,"expected_fill_quantity":1250,"observed_fill_quantity":1250,"findings":[]}]},"unknown":{"schema":1,"result":"REVIEW","passed":0,"review":1,"cases":[{"case_id":"replay-19","result":"REVIEW","ordered_quantity":1250,"expected_fill_quantity":1250,"observed_fill_quantity":1250,"findings":["resubmission evidence is unavailable"]}]}};
+const titles={
+  duplicate:['Both sides show 1.25. Which fill is missing?', 'The app counted A twice and lost B. The quantities add up, but the execution IDs tell a different story.'],
+  reordered:['Same fills, different order', 'B arrived before A in the app. Each execution appears once with the matching quantity. The paired records pass this check.'],
+  unknown:['The fills match. Was there a second order?', 'The fill lists agree. The missing submission history leaves a possible retry unresolved. The tester keeps the case open for review.']
+};
+const own='mine';
+let view='duplicate';
+function removeLink(node){
+  if(node.hasAttribute('href'))URL.revokeObjectURL(node.href);
+  node.removeAttribute('href');
+  node.removeAttribute('download');
+}
+function download(node,text,name){
+  node.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));
+  node.download=name;
+}
+function invalidate(){
+  el('result').hidden=true;
+  el('preview').open=false;
+  el('json').textContent='';
+  for(const name of ['size','scale','stored','rows','math','warn','error','announce'])el(name).textContent='';
+  for(const control of form.querySelectorAll('[aria-invalid]'))control.removeAttribute('aria-invalid');
+  removeLink(el('save'));
+  removeLink(el('evidence'));
+}
+function detail(item){return !item?'missing':String(item.fills.length);}
+function paint(fields,example){
+  invalidate();
+  const data=buildCase(fields);
+  const {row,multiplier,json,wide}=data;
+  const m=multiplier.toLocaleString('en-US');
+  const ordered=row.ordered_quantity.toLocaleString('en-US');
+  el('fileHeading').textContent=example?'Inside the sample file':'Your file is ready';
+  el('size').textContent=fields.ordered;
+  el('scale').textContent='× '+m;
+  el('stored').textContent=ordered;
+  el('rows').textContent='Fill rows · Broker '+detail(row.expected)+' · App '+detail(row.observed);
+  el('math').textContent=multiplier===1n?'Every quantity is already a whole number.':fields.ordered+' × '+m+' = '+ordered+' units. Each fill uses that same multiplier.';
+  el('warn').hidden=!wide;
+  if(wide)el('warn').textContent='Large integers. Pass this file directly to Python. A spreadsheet or JavaScript editor could round the quantities.';
+  el('json').textContent=json;
+  el('caveat').hidden=!!example;
+  el('evidence').hidden=!example;
+  el('save').textContent=example?'Download sample JSON':'Download replay JSON';
+  download(el('save'),json,example?row.case_id+'-'+multiplier+'-units.json':data.file);
+  if(example){
+    const report=reports[example];
+    const [title,body]=titles[example];
+    el('headline').textContent=title;
+    el('takeaway').textContent=body;
+    el('status').textContent='Tester · '+report.result;
+    el('status').classList.toggle('review',report.result==='REVIEW');
+    el('history').textContent='B17 · Filled · '+(row.resubmitted===null?'Retry unknown':'No retry');
+    for(const [id,side] of [['left',row.expected],['right',row.observed]]){
+      const rail=el(id);
+      rail.replaceChildren();
+      for(const fill of side.fills){
+        const part=document.createElement('span');
+        const fraction=(fill.quantity%multiplier).toString().padStart(String(multiplier).length-1,'0').replace(/0+$/,'');
+        part.textContent=fill.execution_id+' · '+(fill.quantity/multiplier)+(fraction?'.'+fraction:'');
+        part.dataset.fill=fill.execution_id;
+        if(rail.children.length && rail.children[0].dataset.fill===fill.execution_id)part.className='repeat';
+        rail.append(part);
+      }
+    }
+    download(el('evidence'),JSON.stringify(report,null,2)+'\n',row.case_id+'-result.json');
+    el('announce').textContent='';
+  }
+  el('result').hidden=false;
+}
+function choose(key){
+  view=key;
+  invalidate();
+  const custom=key===own;
+  el('sample').hidden=custom;
+  el('editor').hidden=!custom;
+  for(const b of document.querySelectorAll('.choices button'))b.setAttribute('aria-pressed',String(b.id===key));
+  if(!custom)paint(examples[key],key);
+}
+for(const b of document.querySelectorAll('.choices button'))b.addEventListener('click',()=>choose(b.id));
+function changed(event){
+  if(event.target.id!=='confirm')el('confirm').checked=false;
+  if(view===own)invalidate();
+}
+form.addEventListener('paste',event=>{
+  if(event.target.type!=='text' || !event.clipboardData)return;
+  const pasted=event.clipboardData.getData('text/plain').replace(/(?:\r\n|\r|\n)$/,'');
+  if(/[\r\n\t]/.test(pasted)){
+    event.preventDefault();
+    event.target.value='';
+    changed(event);
+    showError(event.target.id,'Paste a single value here. Use the fill boxes for multiple rows or columns.');
+  }
+});
+form.addEventListener('input',changed);
+form.addEventListener('change',changed);
+el('clear').addEventListener('click',()=>{
+  form.reset();
+  invalidate();
+  el('caseID').focus();
+  el('announce').textContent='Inputs and prepared file cleared.';
+});
+function showError(field,message){
+  el('error').textContent=message;
+  el(field).setAttribute('aria-invalid','true');
+  el(field).focus();
+}
+function formValues(){
+  return Object.fromEntries(Object.keys(baseExample).map(key=>[key,el(key).value]));
+}
+form.addEventListener('submit',event=>{
+  event.preventDefault();
+  if(view!==own)return;
+  invalidate();
+  try{
+    const fields=formValues();
+    if(!el('confirm').checked){
+      buildCase(fields);
+      showError('confirm','Confirm the cutoff, units and fill history before preparing the file.');
+      return;
+    }
+    paint(fields,null);
+    el('fileHeading').focus();
+  }catch(e){
+    invalidate();
+    if(e.field)showError(e.field,e.message);
+    else el('error').textContent='This browser could not prepare a file. Try a current browser with local download support.';
+  }
+});
+window.addEventListener('pagehide',()=>{form.reset();invalidate()});
+window.addEventListener('pageshow',event=>{if(event.persisted)choose(view)});
+choose('duplicate');
+el('workspace').hidden=false;
+</script>
+</body>
+</html>
