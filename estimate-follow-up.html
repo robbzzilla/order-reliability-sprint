@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Should this estimate stay on the follow-up list? | Roofing and HVAC</title>
+<meta name="description" content="Try two fictional office checks. Resolve a new roof inspection beside an open quote, or a revised HVAC proposal beside the original. Print the one-page checklist for free.">
+<link rel="canonical" href="https://robbzzilla.github.io/order-reliability-sprint/estimate-follow-up.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Should this estimate stay on the follow-up list?">
+<meta property="og:description" content="Try two fictional roofing and HVAC decisions, then print the checklist. No customer data needed.">
+<meta property="og:url" content="https://robbzzilla.github.io/order-reliability-sprint/estimate-follow-up.html">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#182c28;--teal:#005d4c;--paper:#f6f6ef;--line:#cbd4cc;--muted:#495c56;--blue:#1f525a;--white:#fffffc}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.53 system-ui,"Segoe UI",sans-serif}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0}
+a{color:var(--teal);text-underline-offset:.18em;text-decoration-thickness:.07em}
+a:hover{text-decoration-thickness:.14em}
+:focus-visible{outline:3px solid #bc4f04;outline-offset:4px}
+button,select{font:inherit;color:inherit;cursor:pointer}
+button{background:var(--white);border:1px solid var(--line);border-radius:.45rem;padding:.67rem .95rem;font-weight:650}
+button:hover{border-color:var(--ink)}
+.wrap{width:min(69rem,92%);margin:auto}
+.bar,.brand,.print,.foot,.tabs,.row,.ticket-top,.result-head,.context{display:flex;align-items:center;gap:.7rem}
+.bar,.row,.foot,.context{justify-content:space-between}
+.bar{border-bottom:1px solid var(--line);padding:1.1rem 0}
+.brand{font-size:.95rem;font-weight:740;letter-spacing:-.02em;text-decoration:none;color:var(--ink)}
+.brand svg{width:2.2rem;flex:none}
+.print{font-size:.9rem}
+main{padding-top:clamp(1.9rem,5vw,3.6rem)}
+.eyebrow,dt,.ticket-top,.stamp,.number{font:700 .78rem/1.45 ui-monospace,"Cascadia Mono",Consolas,monospace;text-transform:uppercase;letter-spacing:.07em}
+.eyebrow,.number{color:var(--teal)}
+h1{font:normal clamp(2.4rem,5.2vw,4.65rem)/1.04 Georgia,serif;letter-spacing:-.05em;max-width:20ch;margin:.6rem 0 1rem;text-wrap:balance}
+.lead{color:var(--muted);font-size:1.12rem;max-width:63ch}
+.tabs{margin-top:1.95rem;gap:.4rem;flex-wrap:wrap}
+.tabs a{padding:.8rem 1rem;border:1px solid var(--line);border-radius:2rem;text-decoration:none;font-weight:700;font-size:.98rem}
+.tabs a[aria-current]{background:var(--teal);color:white;border-color:var(--teal)}
+.tabs a:hover{box-shadow:0 0 0 1px var(--teal)}
+.tabs a span{font-weight:400;margin-left:.35rem}
+#desk{margin-top:1.16rem;display:grid;grid-template-columns:minmax(0,1.38fr) minmax(0,1fr);border:1px solid var(--line);border-radius:1rem;overflow:hidden;background:var(--white)}
+.panel{padding:clamp(1.15rem,3vw,2.15rem);min-width:0}
+.ticket-top{color:var(--muted);gap:.6rem;margin-bottom:.8rem}
+.ticket-top:after{content:"";border-bottom:1px dashed var(--line);flex:1}
+h2{font-size:clamp(1.38rem,2.3vw,1.86rem);line-height:1.2;letter-spacing:-.035em;text-wrap:balance}
+.story{margin-top:.7rem;color:var(--muted)}
+label{display:block;font-weight:680;margin-top:1.2rem;font-size:.96rem}
+select{background:white;border:1px solid #81938b;border-radius:.4rem;width:100%;padding:.7rem .4rem .7rem .65rem;min-height:3rem;margin-top:.35rem}
+.context{margin-top:1.3rem;color:var(--muted);font-size:.87rem;flex-wrap:wrap}
+#reset{padding:.47rem .68rem}
+aside{background:#113f37;color:white;position:relative;align-self:stretch}
+aside[data-state="yes"]{background:#005544}
+aside[data-state="no"]{background:#493325}
+.stamp{color:#18392f;background:#f8d48a;border-radius:3px;display:inline-block;padding:.36rem .65rem}
+aside[data-state="yes"] .stamp{background:#c1f6ce}
+aside[data-state="no"] .stamp{background:#ffe0ca}
+aside h2{margin:1.2rem 0 .6rem}
+aside p{color:#f3f8f1}
+dl{border-top:1px dashed #ffffff7a;padding-top:1.2rem;margin-top:1.6rem}
+dt{color:#d2e8db}
+dd{font-size:2.65rem;letter-spacing:-.04em;font-weight:630;line-height:1.25;font-variant-numeric:tabular-nums}
+.note{font-size:.88rem;margin-top:.4rem}
+#guide{margin-top:2.55rem}
+.checks{margin:1.2rem 0 0;list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1.35rem}
+.checks li{border-top:2px solid var(--teal);padding:1.15rem 0}
+h3{font-size:1.1rem;margin-bottom:.45rem;line-height:1.3;letter-spacing:-.015em}
+.checks p,.sources,footer{color:var(--muted);font-size:.95rem}
+.number{margin-bottom:.48rem;display:block}
+.more{margin:1.45rem 0 1.4rem;padding:1.4rem;border-radius:.75rem;background:#e1eee5;display:flex;gap:1.5rem;align-items:center;justify-content:space-between}
+.more p{max-width:56ch}
+.more a{font-weight:700}
+.sources{padding:.3rem 0 1.6rem;max-width:81ch}
+.foot{flex-wrap:wrap;padding:1.3rem 0 2rem;font-size:.875rem;border-top:1px solid var(--line)}
+[hidden],.onpaper{display:none!important}
+@media(max-width:51rem){
+ #desk,.checks{grid-template-columns:1fr}
+ .checks{gap:.25rem}
+ .more{display:block}.more p+p{margin-top:.9rem}
+}
+@media(max-width:34rem){
+ .bar{align-items:center}.brand{font-size:.82rem;gap:.42rem}.brand svg{width:1.85rem}
+ .hide-sm{display:none}.print{padding:.6rem .85rem}.tabs{display:grid;grid-template-columns:1fr 1fr}
+ .tabs a{font-size:.93rem;padding:.61rem .7rem;border-radius:.55rem}.tabs a span{display:block;margin:0}
+ select{font-size:1rem;padding-left:.34rem}
+}
+@page{margin:15mm}
+@media print{
+ body{background:white;font:10.6pt/1.35 Arial,sans-serif;color:black}
+ .wrap{width:100%}.bar{padding:0 0 8pt}.brand{font-size:10pt}.brand svg{width:18pt}
+ .print,.tabs,#desk,.more,.sources,.foot,.lead,.eyebrow,noscript{display:none!important}
+ .onpaper{display:block!important}
+ main{padding-top:12pt}
+ h1{font-size:23pt;max-width:none;margin:0 0 12pt}
+ #guide{margin-top:14pt}
+ h2{font-size:14pt}
+ h3{font-size:11.5pt;margin-bottom:2pt}
+ .checks{display:block;margin-top:6pt}
+ .checks li{padding:6pt 0;border-top:1px solid #a1ada5;break-inside:avoid}
+ .checks p,.number{font-size:10pt;color:black}
+ .number{float:left;margin:1pt 8pt 0 0}
+ .onpaper section{margin:10pt 0;padding:10pt;border:1px solid #85938b;border-radius:4pt;break-inside:avoid}
+ .onpaper h2,.onpaper p{margin-bottom:5pt}
+ .onpaper section p:last-child{margin:0}
+ .line{border-top:1px solid #85938b;padding-top:8pt;margin-top:12pt}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="bar">
+  <a class="brand" href="field-service-worklist.html"><svg aria-hidden="true" viewBox="0 0 36 36"><rect width="36" height="36" rx="9" fill="#005d4c"/><path d="M8 12h9M8 18h6M8 24h7" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="m18 19 3.5 3.5L29 14" fill="none" stroke="#f8d48a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Order Reliability Sprint</a>
+  <button class="print" type="button" id="print" hidden><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM16 11h2"/></svg><span>Print<span class="hide-sm"> both examples</span></span></button>
+</header>
+<main>
+  <p class="eyebrow">Roofing &amp; HVAC &nbsp;/&nbsp; Office checklist</p>
+  <h1>Should this estimate stay on the follow-up list?</h1>
+  <p class="lead">Try two fictional office decisions. Change one fact to see who should act and which amount, if any, belongs on the list.</p>
+  <nav class="tabs" aria-label="Choose an example" id="tabs" hidden>
+    <a href="#roofing">Roofing <span>Inspection</span></a>
+    <a href="#hvac">HVAC <span>Revision</span></a>
+  </nav>
+  <div id="desk" hidden>
+    <section class="panel" aria-labelledby="story-title">
+      <p class="ticket-top" id="reference"></p>
+      <h2 id="story-title"></h2>
+      <p class="story" id="story"></p>
+      <label for="evidence" id="question"></label>
+      <select id="evidence"></select>
+      <label for="permission">What does the quote’s contact history show?</label>
+      <select id="permission">
+        <option value="due">Due, with permission</option>
+        <option value="recent">Recent reply</option>
+        <option value="unknown">Permission unclear</option>
+        <option value="deny">Recorded opt-out</option>
+      </select>
+      <div class="context"><span>Fictional data. No messages are sent.</span><button id="reset" type="button">Reset</button></div>
+    </section>
+    <aside class="panel" aria-live="polite" aria-atomic="true" aria-label="Review decision" id="outcome">
+      <span id="stamp" class="stamp"></span>
+      <h2 id="action"></h2>
+      <p id="reason"></p>
+      <dl>
+        <dt>Quote value for office review</dt>
+        <dd id="amount"></dd>
+      </dl>
+      <p class="note" id="note"></p>
+    </aside>
+  </div>
+  <div id="paper" class="onpaper">
+    <p>Use these fictional cases at the desk. The office decides whether to contact a customer. A quote amount is never a payment.</p>
+    <section>
+      <h2>Roofing · An inspection at the same address</h2>
+      <p>Garage quote Q84 is open for $4,800. Request R27 adds a new inspection. Compare the work and check the request’s linked records.</p>
+      <p><strong>Same work or unclear?</strong> Hold the reminder. Ask the estimator to review the inspection. An assessment alone does not prove approval or a job. <strong>Different work?</strong> The garage quote can return to office review for $4,800 only if the checks below pass.</p>
+    </section>
+    <section>
+      <h2>HVAC · A permit changes the proposal</h2>
+      <p>The office sent H21 for $8,200. It saved H22 for $8,650 after adding permits.</p>
+      <p><strong>Still a draft?</strong> Hold both until the estimator confirms the current offer. <strong>H22 sent and replaces H21?</strong> Count only $8,650 if the checks below pass. An approval, linked job or opt-out on H21 still needs attention.</p>
+    </section>
+  </div>
+  <noscript><style>#paper{display:block!important;margin-top:1.5rem}#paper section{margin-top:1.3rem}#paper p{margin-top:.6rem}</style><p>Use your browser’s print command to keep both examples.</p></noscript>
+  <section id="guide">
+    <h2>Three checks before any reminder</h2>
+    <ol class="checks">
+      <li><span class="number">01</span><h3>Match the work</h3><p>Compare the property, requested work and linked records. A shared address or a matching price alone leaves the connection uncertain.</p></li>
+      <li><span class="number">02</span><h3>Find the current version</h3><p>Confirm which offer was sent and is still open. Check earlier versions for approvals, jobs or visits. Resolve conflicts before counting anything.</p></li>
+      <li><span class="number">03</span><h3>Recheck permission</h3><p>Honor opt-outs across all linked versions. Recheck replies, timing and permission just before contact. If anything is unclear, hold the reminder.</p></li>
+    </ol>
+  </section>
+  <div class="onpaper line">
+    <p><strong>Office decision</strong> &nbsp; □ Review once &nbsp; □ Hold &nbsp; □ Exclude &nbsp; □ Internal handoff</p>
+    <p>Reviewer ____________________ &nbsp; Next check ____________________</p>
+    <p>robbzzilla.github.io/order-reliability-sprint/estimate-follow-up.html</p>
+  </div>
+  <div class="more">
+    <p><a href="field-service-worklist.html#office">See the ten-estimate worklist</a><br>See how one office separates reminders from scheduling and approvals.</p>
+    <p><a href="field-service-worklist.html#pilot">Request a written pilot scope</a><br>$1,500 · one office · five business days</p>
+  </div>
+  <p class="sources">For teams using Jobber, see how to <a href="https://help.getjobber.com/en/articles/schedule-an-assessment/">schedule an assessment</a> and <a href="https://help.getjobber.com/en/articles/converting-a-request-to-a-quote-or-job/">convert a request</a>. The decisions above illustrate an office procedure. Your own records determine the outcome.</p>
+</main>
+<footer class="foot"><span>Independent example by Order Reliability Sprint</span><a href="downloads.html">Browse offline tools</a></footer>
+</div>
+<script>
+(() => {
+  "use strict";
+  const byId = id => document.getElementById(id);
+  const write = (id, value) => { byId(id).textContent = value; };
+  const evidence = byId("evidence");
+  const permission = byId("permission");
+  const cases = {
+    roofing: {
+      reference: "Garage roof · Q84 / R27",
+      title: "One address, two records",
+      story: "A $4,800 garage quote is open. A new inspection appears at the same address. Check what the customer booked before following up.",
+      question: "What does the inspection cover?",
+      choices: [
+        ["unclear", "Work not yet matched", "Check the request first",
+          "Compare R27 with Q84. A shared address does not tell you which roof the customer wants inspected."],
+        ["same", "Same garage roof", "Give the inspection to the estimator",
+          "Pause the Q84 reminder. Revisit it after the inspection. A booked assessment alone does not prove that a customer approved the quote."],
+        ["other", "Separate work on the house", "Review Q84 once",
+          "R27 concerns the house. The office verified that Q84 is current and has no job. Keep the garage work separate.", 4800],
+        ["job", "Garage job already booked", "Use the existing garage job",
+          "The office verified a current garage job and visit covering Q84. Close the quote review. Check whether R27 is still needed before scheduling anything else."]
+      ]
+    },
+    hvac: {
+      reference: "System replacement · H21 / H22",
+      title: "Two PDFs, one replacement",
+      story: "The office sent H21 for $8,200. The estimator saved H22 for $8,650 after adding permits. Confirm what the customer received.",
+      question: "What happened to the revision?",
+      choices: [
+        ["draft", "H22 is still a draft", "Confirm the current price",
+          "The latest file may never have reached the customer. Ask the estimator which proposal still applies before referring to either amount."],
+        ["sent", "H22 sent and replaces H21", "Review H22 once",
+          "The office verified H22 is open and neither version has an approval or job. Count only the revised proposal.", 8650],
+        ["approved", "H21 already approved", "Reconcile the approved work",
+          "Ask the estimator to compare the approved scope with the permit change. Verify any existing job before creating another."],
+        ["job", "Job linked to H21", "Check the existing job",
+          "Confirm whether the job covers the revised work and has a visit. Keep both quotes off the reminder list while the office checks."]
+      ]
+    }
+  };
+  const restrictions = {
+    deny: ["Excluded", "Honor the opt-out", "Do not send a reminder. Apply the opt-out to the quote and its linked versions."],
+    unknown: ["Hold", "Verify permission", "Leave the quote off the list until the office verifies permission."],
+    recent: ["Hold", "Review the reply", "Read the reply before any reminder. Check for new instructions or a change in scope."]
+  };
+  let current;
+  function decide() {
+    const entry = current.choices.find(row => row[0] === evidence.value);
+    const [, , action, reason, amount = 0] = entry;
+    const stop = restrictions[permission.value];
+    const eligible = !stop && amount > 0;
+    write("stamp", stop ? stop[0] : eligible ? "Office review" : "Internal check");
+    write("action", stop ? stop[1] : action);
+    write("reason", stop ? stop[2] + (amount ? "" : " Internally, " + action.charAt(0).toLowerCase() + action.slice(1) + ".") : reason);
+    write("amount", eligible ? "$" + amount.toLocaleString("en-US") : "$0");
+    write("note", eligible ? "One quote to consider. The office decides whether to contact the customer. This amount is not cash collected." :
+      "No quote goes on the reminder list. This does not change the quoted price.");
+    byId("outcome").dataset.state = eligible ? "yes" : permission.value === "deny" ? "no" : "wait";
+  }
+  function choose() {
+    const name = location.hash === "#hvac" ? "hvac" : "roofing";
+    current = cases[name];
+    for (const link of document.querySelectorAll("#tabs a")) {
+      if (link.hash === "#" + name) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    }
+    for (const key of ["reference", "story", "question"]) write(key, current[key]);
+    write("story-title", current.title);
+    evidence.replaceChildren(...current.choices.map(([value, label]) => new Option(label, value)));
+    permission.value = "due";
+    decide();
+  }
+  evidence.addEventListener("change", decide);
+  permission.addEventListener("change", decide);
+  byId("reset").addEventListener("click", choose);
+  byId("print").addEventListener("click", () => window.print());
+  window.addEventListener("hashchange", choose);
+  choose();
+  for (const item of ["print", "tabs", "desk"]) byId(item).hidden = false;
+})();
+</script>
+</body>
+</html>
