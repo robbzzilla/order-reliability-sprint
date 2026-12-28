@@ -2,6 +2,8 @@
 
 **Two invoices. Three receipts. The balance is zero. Which $80 belongs to I2?**
 
+[Try the three fictional batches in your browser](https://robbzzilla.github.io/order-reliability-sprint/split-payment-review.html). Switch between the two answers, then add a remittance reference to see which one holds. No installation or upload required.
+
 A fictional office has invoices I1 for $120 and I2 for $80. It sees R1 for $40, R2 for $80 and R3 for $80. If each receipt goes to exactly one invoice, both of these answers balance.
 
 | Complete allocation | I1 · $120 | I2 · $80 |

@@ -126,7 +126,7 @@ Fourthwall emails the ZIP. Check the file requirements and license on the produc
 
 ### Split payment review
 
-**Which $80 payment belongs to the second invoice?** [Compare three $200 batches](SPLIT-PAYMENTS.md) with a free, read-only agent skill or run the Python helper on its own. See when matching totals leave two answers, one or none.
+**Which $80 payment belongs to the second invoice?** [Try three $200 batches in your browser](https://robbzzilla.github.io/order-reliability-sprint/split-payment-review.html) to see why matching totals can leave two answers, one or none. [Run the free Python helper or agent skill locally](SPLIT-PAYMENTS.md).
 
 ### Mailbox and SharePoint migrations
 
