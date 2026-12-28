@@ -124,6 +124,10 @@ wants reviewed. Keep customer details and exports out of your first email.
 [Choose a download by task](https://robbzzilla.github.io/order-reliability-sprint/downloads.html) or start with a fictional example. Prices are one-time amounts in USD.
 Fourthwall emails the ZIP. Check the file requirements and license on the product page before ordering.
 
+### Split payment review
+
+**Which $80 payment belongs to the second invoice?** [Compare three $200 batches](SPLIT-PAYMENTS.md) with a free, read-only agent skill or run the Python helper on its own. See when matching totals leave two answers, one or none.
+
 ### Mailbox and SharePoint migrations
 
 If you only need to turn folder counts into JSON, use the [free CSV converter](https://robbzzilla.github.io/mailbox-evidence-checker-demo/#converter).

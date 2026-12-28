@@ -1,0 +1,4 @@
+interface:
+  display_name: "Split Payment Review"
+  short_description: "Check whether more than one payment allocation fits"
+  default_prompt: "Use $review-split-payments to check this redacted invoice and receipt batch for ambiguous matches and show what evidence would resolve them."
