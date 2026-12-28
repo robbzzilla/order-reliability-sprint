@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-eKC1p+YZUhNfDeOYBEqL2ZDUtuWq6+OLtgpR92Af8Ko=' 'sha256-Vw/c6sVC76liqDOht6Ozfo6JMDcmvXMR7/cIoxqBonI='; base-uri 'none'; form-action 'none'">
+<title>Compare purchase orders and receipts by SKU | Free Sheets function</title>
+<link rel="canonical" href="https://robbzzilla.github.io/order-reliability-sprint/po-receipt-check.html">
+<meta name="description" content="Find short, excess, missing or repeated lines by PO and SKU. Try a 12-unit example, paste two lists locally or copy the free Apps Script function for Google Sheets.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Compare purchase orders and receipts by SKU | Free Sheets function">
+<meta property="og:description" content="Find short, excess, missing or repeated lines by PO and SKU. Try a 12-unit example, paste two lists locally or copy the free Apps Script function for Google Sheets.">
+<meta property="og:url" content="https://robbzzilla.github.io/order-reliability-sprint/po-receipt-check.html">
+<meta property="og:site_name" content="Order Reliability Sprint">
+<meta property="og:image" content="https://robbzzilla.github.io/order-reliability-sprint/previews/po-receipt-check.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fictional delivery of 12 units with four mismatched lines. PO-37 ordered four frames and received two.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#15362e">
+<meta name="color-scheme" content="light">
+<style>
+.skip{position:fixed;z-index:2;top:8px;left:7px;background:white;padding:10px;transform:translateY(-180%)}.skip:focus{transform:none}
+:root{--ink:#15362e;--leaf:#11614d;--sage:#dff3e7;--paper:#f6f5ec;--edge:#c6d2c9;--ember:#803913;--clay:#ffeace;--cod:ui-monospace,"Cascadia Mono",Consolas,monospace;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+*{box-sizing:border-box}body,h1,h2,h3,p,pre{margin:0}
+a{color:var(--leaf);text-underline-offset:.22em;text-decoration-thickness:1px}a:hover{text-decoration-thickness:2px}
+button,a,summary,textarea{touch-action:manipulation}button,a.button{appearance:none;background:white;color:var(--ink);font:inherit;font-size:.925rem;font-weight:650;display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:9px 16px;border:1px solid #acbeb5;border-radius:8px;cursor:pointer;text-decoration:none}
+button:hover,a.button:hover{border-color:var(--leaf);background:#edf6ef}
+button[aria-pressed=true],button.go,a.button{background:var(--ink);color:white;border-color:var(--ink)}
+button.go:hover,button[aria-pressed=true]:hover,a.button:hover{background:var(--leaf);color:white}
+:focus-visible{outline:3px solid #127a93;outline-offset:3px}
+header,main,footer{width:min(1050px,92%);margin:auto}
+header,footer,.bar,.choices,.act,.topline,.actions{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+header,footer{min-height:70px;padding:16px 0;font-size:.895rem}
+header{border-bottom:1px solid var(--edge)}.brand{display:flex;align-items:center;gap:11px;font-weight:760;letter-spacing:-.022em;text-decoration:none;color:var(--ink)}
+.brand:before{content:"";width:20px;height:23px;display:inline-block;background:linear-gradient(90deg,var(--ink) 0 39%,transparent 39% 52%,#bf5626 52% 100%);clip-path:polygon(0 0,100% 0,100% 68%,53% 100%,0 68%)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 220px;align-items:center;gap:18px;padding:34px 0}
+.eyebrow{font:700 .76rem/1.4 var(--cod);letter-spacing:.13em;text-transform:uppercase;color:var(--leaf)}
+h1{font-size:clamp(2.1rem,5vw,3.75rem);font-weight:720;letter-spacing:-.054em;line-height:1.04;margin:11px 0 16px;text-wrap:balance}
+.lead{max-width:655px;font-size:1.085rem;color:#3a544d}
+.art{width:100%;height:auto;display:block}
+h2{font-size:clamp(1.35rem,3vw,1.8rem);line-height:1.17;letter-spacing:-.035em}
+.box,.sheet,.end{background:#fff;border-radius:18px;border:1px solid var(--edge);padding:clamp(16px,3.4vw,32px);margin:0 0 24px}
+.choices,.act,.actions{justify-content:flex-start;gap:8px}
+.choices button{font-size:.87rem;min-height:39px;padding:9px 13px}
+.how,small,.caption,.tip,footer{font-size:.907rem;color:#425c54}
+.how{margin:13px 0 16px}
+.twoup{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+label{display:block;font-weight:710}label span{display:block;margin:6px 0;font:600 .79rem/1.5 var(--cod);color:var(--leaf)}
+textarea{font:1rem/1.43 var(--cod);display:block;border:1px solid #acbeb5;background:#f8faf8;color:var(--ink);padding:10px 12px;width:100%;border-radius:8px;resize:vertical;tab-size:7;min-height:108px;white-space:pre;overflow:auto}
+.act{margin:16px 0 20px}.act small{margin-left:auto}
+#summary{padding:16px 18px;border-radius:10px;background:var(--paper)}
+#summary[data-state=review]{background:var(--clay);color:#73350f}
+#summary[data-state=match]{background:var(--sage);color:#095941}
+#summary p:not(:empty){margin-top:6px;font-size:.96rem}
+#counts{font:550 .865rem/1.4 var(--cod)}#status{font-size:1.18rem;letter-spacing:-.01em}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;table-layout:fixed}
+th,td{padding:11px 6px;text-align:right;border-bottom:1px solid #dfe7e1;overflow-wrap:anywhere}
+th{font-size:.84rem;color:#4b5f58}td{font:500 .948rem/1.4 var(--cod)}
+:is(th,td):is(:first-child,:nth-child(2),:last-child){text-align:left}
+:is(th,td):last-child{width:24%;padding-left:19px}
+td:last-child{font:700 .91rem/1.38 system-ui,sans-serif}
+tr[data-kind=review] td:last-child{color:var(--ember)}tr[data-kind=match] td:last-child{color:var(--leaf)}
+.caption,#more{margin-top:12px}#more{font-weight:700;color:var(--ember)}
+details{margin-top:15px}summary{font-weight:660;color:var(--leaf);cursor:pointer;width:fit-content}
+.tip{margin-top:9px;max-width:81ch}
+.sheet p,.end p{margin:12px 0;max-width:77ch}
+.sheet ol{margin:15px 0 8px;padding:0 0 0 23px}
+li{padding:0 0 16px 3px}li::marker{font-weight:750}
+li .actions{margin-top:11px}.actions span{font-size:.91rem;color:var(--leaf)}
+pre,code{font-family:var(--cod)}code{background:#eef2ec;padding:2px 5px;overflow-wrap:anywhere}
+pre{padding:13px 15px;background:#12342e;color:#f6fff8;font-size:.87rem;line-height:1.52;overflow:auto;tab-size:8;max-height:364px;border-radius:10px;margin-top:10px}
+.sheet .eyebrow{margin:0 0 8px}.end{background:#e7f1e9}
+.end a{overflow-wrap:anywhere}.end .extra{margin:20px 0 0;padding-top:16px;border-top:1px solid #b9d0bf;font-size:.94rem}
+footer{border-top:1px solid var(--edge);overflow-wrap:anywhere;gap:14px}
+@media(max-width:870px){.hero{grid-template-columns:minmax(0,1fr) 152px}.topline{gap:13px}.twoup{gap:11px}.act small{margin-left:0}textarea{padding:9px;tab-size:6}th,td{font-size:.85rem}}
+@media(max-width:760px){
+ .art{display:none}.hero,.twoup{display:block}.hero{padding:25px 0}.twoup label+label{margin-top:14px}
+ .choices{display:grid;width:100%;grid-template-columns:repeat(2,minmax(0,1fr))}.choices button{padding:8px 5px}
+ header,footer{font-size:.815rem}.box,.sheet,.end{border-radius:12px}
+ thead{position:absolute;clip-path:inset(50%);height:1px;overflow:hidden;width:1px}
+ table,tbody{display:block}tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 4px;padding:13px 0;border-bottom:1px solid var(--edge)}
+ td,td:last-child{font-size:.9rem;display:block;padding:0;border:0;text-align:left}
+ td:before{content:attr(data-label);display:block;font:560 .76rem/1.4 system-ui,sans-serif;color:#4b5f58;margin-bottom:2px}
+ td:last-child{width:auto!important;grid-area:1/3;padding:0!important}
+ td:nth-child(4){grid-column:2}td:nth-child(5){grid-column:3}td:nth-child(3){grid-column:1}
+ .act small{width:100%}.sheet ol{padding-left:18px}pre{padding:12px}#counts{font-size:.81rem}
+}
+@media(max-width:390px){textarea{tab-size:5;padding:7px}.choices{gap:6px}button,a.button{padding:8px 11px}.act button{font-size:.84rem}#summary{padding:13px}}
+@media print{header a:not(.brand),.art,.how,.choices,textarea,.twoup,.act,details,.sheet,.end,footer,.eyebrow,.lead{display:none}*{color:black!important;background:white!important}.box{padding:0;border:0}.hero{padding:8px 0}h1{font-size:1.55rem}.topline h2{font-size:1.1rem}tr{break-inside:avoid}}
+</style>
+</head>
+<body>
+<a class="skip" href="#compare-box">Skip to comparison</a>
+<header><a class="brand" href="index.html">Order Reliability Sprint</a><a href="#sheets">Get the Sheets function ↓</a></header>
+<main>
+<section class="hero" aria-labelledby="title">
+<div><p class="eyebrow">Receiving desk &nbsp; / &nbsp; Free comparison</p>
+<h1 id="title">Did each order get the right items?</h1>
+<p class="lead">Check purchase orders against receipts by PO and SKU. In the first example, all 12 units arrived. Both orders still need attention.</p></div>
+<svg class="art" aria-hidden="true" viewBox="0 0 240 154" fill="none">
+<path d="M16 131h211" stroke="#adc3b8" stroke-width="2" stroke-dasharray="3 5"/>
+<g stroke="#173e33" stroke-width="2.3" stroke-linejoin="round">
+<path fill="#bddac8" d="m12 63 45-22 53 18v56l-48 25-50-21Z"/><path fill="#fcffef" d="m12 63 51 19 47-23-53-18Z"/>
+<path d="M63 82v58m-20-89 49 17v17l-12 6V74L30 55Z" fill="#75b596"/>
+<path fill="#ffd69a" d="m126 44 44-22 55 18v72l-47 25-52-21Z"/><path fill="#fff7db" d="m126 44 52 19 47-23-55-18Z"/>
+<path d="M178 63v74m-21-108 51 20v19l-13 6V55l-51-20Z" fill="#d78e50"/>
+<path fill="#fffff4" d="m21 79 30 11v25L21 103ZM135 68l30 11v25l-30-12Z"/>
+<path stroke-width="3" d="m26 89 19 7m-19 0 9 3m105-21 19 7m-19 0 9 3"/>
+</g>
+<g stroke="#126650" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><path d="M63 26c15-17 48-21 66-9m-13 4 14-4-6-13M132 119c-12 13-29 19-50 16m14-10-15 10 11 12"/></g></svg>
+</section>
+<section class="box" id="compare-box" aria-labelledby="tool-title">
+<div class="topline"><h2 id="tool-title">Compare two lists</h2>
+<div class="choices" id="presets" role="group" aria-label="Replace both lists with a fictional example">
+<button type="button">Same totals</button><button type="button">Split receipt</button><button type="button">Wrong SKU</button><button type="button">Matched</button>
+</div></div>
+<p class="how" id="how">Each example replaces both lists. To try your own data, paste three columns from a spreadsheet without headers. Use one line per PO and SKU.</p>
+<div class="twoup">
+<label for="orders">Orders<span>PO &nbsp;·&nbsp; SKU &nbsp;·&nbsp; Units ordered</span>
+<textarea id="orders" rows="5" wrap="off" autocapitalize="off" autocomplete="off" spellcheck="false" aria-describedby="how limits"></textarea></label>
+<label for="receipts">Receipts<span>PO &nbsp;·&nbsp; SKU &nbsp;·&nbsp; Units received</span>
+<textarea id="receipts" rows="5" wrap="off" autocapitalize="off" autocomplete="off" spellcheck="false" aria-describedby="how limits"></textarea></label>
+</div>
+<div class="act"><button type="button" id="compare" class="go">Compare lines</button><button type="button" id="clear">Clear both</button><small>This page checks the lists in your browser. No uploads.</small></div>
+<div id="summary" role="status" aria-atomic="true"><div class="bar"><strong id="status">Enable JavaScript to compare these lists.</strong><span id="counts"></span></div><p id="note"></p></div>
+<div id="report" hidden>
+<table aria-label="PO and SKU differences, lines needing review first"><thead><tr><th scope="col">PO</th><th scope="col">SKU</th><th scope="col">Ordered</th><th scope="col">Received</th><th scope="col">Difference</th><th scope="col">Result</th></tr></thead><tbody id="records"></tbody></table>
+<p id="more" hidden>Showing 100 lines, with exceptions first. Use the Sheets function below for the complete list.</p>
+<p class="caption">Difference is received minus ordered. A dash means a missing or repeated line prevents a comparison.</p></div>
+<details><summary>Input rules and limits</summary>
+<p class="tip" id="limits">Use two tab-separated lists of 1–1,000 rows each. Both must have data. Blank rows are skipped. IDs are case-sensitive text, 1–64 characters. Start with an English letter or digit. After that, dots, dashes, underscores, colons and slashes also work. Use 1–9 digits for units, including zero. Omit commas, decimals, currency signs and spaces.</p>
+<p class="tip">Use the same cutoff and units on both sides. Check repeated keys against the original line IDs or receipt slips. This check leaves those rows unresolved, even if the quantities could add up. It evaluates only the records supplied and makes no inventory changes.</p></details>
+</section>
+<section class="sheet" id="sheets" aria-labelledby="sheets-title">
+<p class="eyebrow">Use the same check in Google Sheets</p>
+<h2 id="sheets-title">Copy a three-column comparison into your sheet</h2>
+<p>Start in a blank spreadsheet with the fictional 12-unit example. This optional step uses Google Sheets. Keep real data in systems your organization approves.</p>
+<ol>
+<li>In the spreadsheet, open <strong>Extensions → Apps Script</strong>. Paste this function in the script editor and save. It uses the supplied cells, with no calls to external services.
+<div class="actions"><button type="button" data-copy="source">Copy function</button><span role="status"></span></div>
+<details><summary>Read the Apps Script code</summary><pre id="source" tabindex="0" aria-label="Function source"></pre></details></li>
+<li>Paste the sample into <strong>A1</strong>. It places orders in A through C, leaves D blank and puts receipts in E through G.
+<div class="actions"><button type="button" data-copy="sample">Copy example rows</button><span role="status"></span></div>
+<details><summary>See the sample cells</summary><pre id="sample" tabindex="0" aria-label="Example cells"></pre></details></li>
+<li>In <strong>A9</strong>, enter <code id="formula">=CHECK_PO_LINES(A2:C5,E2:G5)</code>. Keep space through F13 clear for the results. If your locale uses a semicolon between arguments, change the comma.
+<div class="actions"><button type="button" data-copy="formula">Copy formula</button><span role="status"></span></div></li>
+</ol>
+<p><strong>Expected result.</strong> Two short lines and two overages. In this sheet, change G2:G5 to 4, 4, 2, 2 from top to bottom. All four should now match.</p>
+<p class="tip">For your own ranges, format ID columns as plain text before entering IDs and use numeric cells for units. Adjust the range endpoints. Leave enough empty space for the header and every distinct PO and SKU pair. Sheets lists results by key. This page puts exceptions first.</p>
+<p class="tip">Tested with fictional arrays in JavaScript outside Google Sheets. See Google’s <a href="https://developers.google.com/apps-script/guides/sheets/functions">custom function guide</a> for setup and recalculation.</p>
+</section>
+<section class="end" aria-labelledby="ask"><h2 id="ask">Do your orders arrive in several shipments?</h2>
+<p>I can scope a paid, written check for one receiving workflow. Tell me which fields identify an order line, which identify each delivery, and how your team handles partial receipts. Column names are enough. Leave out customer records and credentials.</p>
+<a class="button" href="mailto:orderreliabilitysprint@gmail.com?subject=Written%20PO%20receipt%20check&amp;body=Order%20line%20fields%3A%20%0AReceipt%20fields%3A%20%0APartial%20shipment%20rule%3A%20">Request a written scope ↗</a>
+<p class="extra">Checking a Shopify product catalog instead? <a href="shopify-csv-preflight.html">See the $39 Product CSV Preflight</a> for product imports, or <a href="shopify-returns-reconciliation.html">try the free returns example</a>.</p></section>
+<noscript>This page needs JavaScript for comparisons and example code.</noscript>
+</main>
+<footer><span>Robert Hampton · AI-assisted engineering example</span><a href="mailto:orderreliabilitysprint@gmail.com">orderreliabilitysprint@gmail.com</a></footer>
+<script id="logic">/**
+ * Compare ordered and received quantities, once per purchase order and SKU.
+ * Pass two three-column ranges without headers. IDs must be plain text.
+ * @param {Array<Array<*>>} orders PO, SKU and ordered units.
+ * @param {Array<Array<*>>} receipts PO, SKU and received units.
+ * @return {Array<Array<*>>} One result per key, including duplicates and missing lines.
+ * @customfunction
+ */
+function CHECK_PO_LINES(orders, receipts) {
+  const lines = new Map();
+  const validID = value => typeof value === "string" &&
+    /^[A-Za-z0-9][A-Za-z0-9._:/-]{0,63}$/.test(value);
+  function collect(range, name, side) {
+    if (!Array.isArray(range) || !range.length || range.length > 1000) {
+      throw new Error(name + " needs a range of 1 to 1,000 rows.");
+    }
+    let used = 0;
+    for (let i = 0; i < range.length; i++) {
+      const row = range[i];
+      const where = name + ", row " + (i + 1) + " in the range. ";
+      if (!Array.isArray(row) || row.length !== 3) {
+        throw new Error(where + "Use exactly three columns.");
+      }
+      const [po, sku, count] = row;
+      if (po === "" && sku === "" && count === "") continue;
+      if (!validID(po) || !validID(sku)) {
+        throw new Error(where + "Check that PO and SKU are plain text IDs.");
+      }
+      if (!Number.isInteger(count) || count < 0 || count > 999999999) {
+        throw new Error(where + "Use a whole number from 0 to 999999999.");
+      }
+      const key = JSON.stringify([po, sku]);
+      if (!lines.has(key)) lines.set(key, {po, sku, ordered: [], received: []});
+      lines.get(key)[side].push(count);
+      used++;
+    }
+    if (!used) throw new Error(name + " has no data rows.");
+  }
+  collect(orders, "Orders", "ordered");
+  collect(receipts, "Receipts", "received");
+
+  const report = [["PO", "SKU", "Ordered", "Received", "Difference", "Result"]];
+  function value(list) {
+    if (!list.length) return "Missing";
+    return list.length === 1 ? list[0] : list.length + " rows";
+  }
+  for (const key of Array.from(lines.keys()).sort()) {
+    const {po, sku, ordered, received} = lines.get(key);
+    const flags = [];
+    if (!ordered.length) flags.push("No order");
+    if (!received.length) flags.push("No receipt");
+    if (ordered.length > 1) flags.push("Repeated order");
+    if (received.length > 1) flags.push("Repeated receipt");
+    const diff = flags.length ? "" : received[0] - ordered[0];
+    const result = flags.length ? flags.join(" / ") :
+      diff < 0 ? "Short" : diff > 0 ? "Over" : "Match";
+    report.push([po, sku, value(ordered), value(received), diff, result]);
+  }
+  return report;
+}</script>
+<script>"use strict";
+const examples = {"orders":[["PO-37","FRAME",4],["PO-37","SHADE",2],["PO-38","FRAME",2],["PO-38","SHADE",4]],"sets":[["Same totals",[["PO-38","SHADE",2],["PO-37","FRAME",2],["PO-37","SHADE",4],["PO-38","FRAME",4]]],["Split receipt",[["PO-37","FRAME",4],["PO-37","SHADE",2],["PO-38","FRAME",2],["PO-38","SHADE",1],["PO-38","SHADE",3]]],["Wrong SKU",[["PO-37","FRAME",4],["PO-37","CORD",2],["PO-38","FRAME",2],["PO-38","SHADE",4]]],["Matched",[["PO-38","FRAME",2],["PO-37","FRAME",4],["PO-38","SHADE",4],["PO-37","SHADE",2]]]]};
+const get = id => document.getElementById(id);
+const orders = get("orders"), receipts = get("receipts");
+const rowLabels = ["PO", "SKU", "Ordered", "Received", "Difference", "Result"];
+let selected = -1;
+
+function asText(rows) {
+  return rows.map(row => row.join("\t")).join("\n");
+}
+function parse(box, side) {
+  if (box.value.length > 150000) throw new Error(side + " is too large. Use at most 1,000 short rows.");
+  const text = box.value.replace(/\r\n?/g,"\n").replace(/\n$/, "");
+  if (!text) throw new Error("Paste at least one row in " + side + ".");
+  const rows = text.split("\n");
+  if (rows.length > 1000) throw new Error(side + " exceeds 1,000 rows.");
+  return rows.map((raw, i) => {
+    if (!raw) return ["", "", ""];
+    const parts = raw.split("\t");
+    if (parts.length !== 3) throw new Error(side + ", row " + (i + 1) + ". Paste three tab-separated cells without headers.");
+    if (/^[0-9]{1,9}$/.test(parts[2])) parts[2] = Number(parts[2]);
+    return parts;
+  });
+}
+function clearResult(message) {
+  get("records").replaceChildren();
+  get("report").hidden = true;
+  get("more").hidden = true;
+  get("counts").textContent = "";
+  get("note").textContent = "";
+  get("status").textContent = message;
+  get("summary").dataset.state = "idle";
+}
+function check() {
+  clearResult("");
+  try {
+    const left = parse(orders, "Orders"), right = parse(receipts, "Receipts");
+    const lines = CHECK_PO_LINES(left, right).slice(1);
+    const issues = lines.filter(row => row[5] !== "Match");
+    const repeated = issues.some(row => row[5].includes("Repeated"));
+    const add = rows => rows.reduce((sum, row) => sum + (row[2] || 0), 0).toLocaleString("en-US");
+    get("summary").dataset.state = issues.length ? "review" : "match";
+    get("status").textContent = issues.length
+      ? (lines.length === 1 ? "1 line needs review" : issues.length + " of " + lines.length + " lines " + (issues.length === 1 ? "needs" : "need") + " review")
+      : (lines.length === 1 ? "1 line matches" : "All " + lines.length + " lines match");
+    get("counts").textContent = add(left) + " ordered  /  " + add(right) + " received · raw totals";
+    get("note").textContent = selected === 0
+      ? "Each order totals six units. Each SKU totals six too. Both orders have the wrong mix."
+      : repeated ? "Raw totals include repeated rows. Check whether these represent split receipts or copies before combining them."
+      : issues.some(row => row[4] === "") ? "Check missing records before treating an absent quantity as zero."
+      : issues.length ? "Check each short or excess quantity against the packing slip."
+      : "Every supplied pair agrees on units. A line missing from both lists stays invisible.";
+    const display = [...issues, ...lines.filter(row => row[5] === "Match")].slice(0,100);
+    for (const row of display) {
+      const tr = document.createElement("tr");
+      tr.dataset.kind = row[5] === "Match" ? "match" : "review";
+      row.forEach((v, i) => {
+        const td = document.createElement("td");
+        td.dataset.label = rowLabels[i];
+        td.textContent = v === "" ? "—" : i === 4 && v > 0 ? "+" + v : v;
+        tr.append(td);
+      });
+      get("records").append(tr);
+    }
+    get("more").hidden = lines.length <= display.length;
+    get("report").hidden = false;
+  } catch(e) {
+    clearResult(e.message);
+    get("summary").dataset.state = "review";
+  }
+}
+const presets = Array.from(document.querySelectorAll("#presets button"));
+function selectSample(index) {
+  selected = index;
+  presets.forEach((btn,i) => btn.setAttribute("aria-pressed",String(i === index)));
+  orders.value = asText(examples.orders);
+  receipts.value = asText(examples.sets[index][1]);
+  check();
+}
+presets.forEach((btn,i) => btn.addEventListener("click", () => selectSample(i)));
+function edited() {
+  selected = -1;
+  presets.forEach(btn => btn.setAttribute("aria-pressed","false"));
+  clearResult("Select Compare lines to check both lists.");
+}
+[orders,receipts].forEach(box => box.addEventListener("input", edited));
+get("compare").addEventListener("click",check);
+get("clear").addEventListener("click",() => {
+  orders.value = receipts.value = "";
+  edited();
+  orders.focus();
+});
+get("source").textContent = get("logic").textContent.trim();
+get("sample").textContent = "PO\tSKU\tOrdered\t\tPO\tSKU\tReceived\n" +
+  examples.orders.map((row,i) => row.concat("",examples.sets[0][1][i]).join("\t")).join("\n");
+for (const btn of document.querySelectorAll("[data-copy]")) {
+  btn.addEventListener("click", async () => {
+    const target = get(btn.dataset.copy);
+    const feedback = btn.nextElementSibling;
+    try {
+      await navigator.clipboard.writeText(target.textContent);
+      feedback.textContent = "Copied";
+    } catch {
+      const parent = target.closest("details");
+      if (parent) parent.open = true;
+      const selection = window.getSelection();
+      const range = document.createRange();
+      range.selectNodeContents(target);
+      selection.removeAllRanges();
+      selection.addRange(range);
+      feedback.textContent = "Text selected. Use your device’s Copy command.";
+    }
+  });
+}
+selectSample(0);</script>
+</body>
+</html>
