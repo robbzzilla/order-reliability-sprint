@@ -18,7 +18,7 @@ For TWS adapters, see [two IBKR clients with the same order number](#two-ibkr-cl
 | --- | --- | --- | --- |
 | R1 Duplicate delivery | One fill for execution F101 | The broker shows F101 for 10 shares. The application books F101 for 10 shares twice. | Failed. The execution contributes twice to the application total. |
 | R2 Reconnect recovery | Every execution appears after reconnection | The broker shows 10 shares filled, including six on F202. The application shows four shares and omits F202 in the covered batch. | Failed. F202 accounts for the six missing shares. |
-| R3 Fill during cancellation | Record the fill and the canceled balance | Both records show three shares filled and the remaining quantity canceled. | Passed for the sample quantities and final status. |
+| R3 Fill during cancellation | Record the fill and the canceled balance | Both records show three shares filled and the remaining quantity canceled. | Passed for the sample quantities and final status. [Try the two-order case](#four-units-after-two-cancels). |
 | R4 Submission timeout | Resolve the lost response against the original client order ID | The original ID resolves to one open broker order with zero fills, consistent with the application quantity. | Order match verified. A send journal is still needed to verify whether the application attempted a second submission. |
 
 In R2, a report with missing or uncertain coverage would leave recovery
@@ -36,6 +36,50 @@ unverified. Check the original ID and the broker order state.
 - For R4, retain the original client order ID, broker lookup result and
   redacted send journal. Check the number of submissions separately
   from order matching.
+
+## Four units after two cancels
+
+A paper test shows four units at the end. Did the application book each
+execution once? Did the position read begin after both orders settled?
+These are separate questions. Try this second R3 case with
+[`cancel_window.py`](cancel_window.py). Run `python cancel_window.py`
+with Python 3.10 or later. All twelve cases are offline.
+
+Start flat with one fictional instrument in one isolated account. B is
+a buy for ten. S is an existing sell for three placed after the first
+fill. The numbers below are observation steps in a single test journal.
+
+| Step | What the reviewer sees | Position in the clean run |
+| --- | --- | ---: |
+| 1–2 | B receives b1 for three. The app books it. | 3 |
+| 3–5 | A cancellation is requested for B. A second fill b2 adds two. | 5 |
+| 6–7 | A replay delivers b2 again. B ends canceled with five filled. | 5 |
+| 8–13 | Cancellation is requested for S. One unit fills on s1 before S ends canceled. | 4 |
+| 14–15 | The test starts a position read and records the reply. It reports four held and four available. | 4 |
+
+Count **3 + 2 − 1 = 4**. The two terminal totals reconcile those fills.
+Adding the totals again would double count them. In the hidden reversal
+case, the app books b2 a second time at step 9 and reverses that change
+at step 10. The path reaches seven, returns to five and ends at four.
+The complete journal **fails** even though the final quantity agrees.
+A net-only export leaves that test **unverified**.
+
+A read begun at step 7 and received at step 15 overlaps the sell fill.
+Its arrival time cannot establish freshness. If a later read reports
+four held but only two available, keep availability **unverified**.
+Inspect open reservations and the scope of the read before attributing
+a cause. Equal values pass only this controlled checkpoint.
+
+The harness assumes a reviewer confirmed the observation order, complete
+individual changes, execution links and absence of other activity.
+It expects the app to book in first-observed order for this test. Keep
+both receipts for b2. A matching quantity alone cannot identify a replay.
+
+For an Alpaca paper adapter, compare [trade update events](https://docs.alpaca.markets/us/docs/websocket-streaming)
+with the [order lifecycle](https://docs.alpaca.markets/us/docs/orders-at-alpaca)
+and the optional [available quantity](https://alpaca.markets/sdks/python/api_reference/trading/models.html#alpaca.trading.models.Position.qty_available).
+The example uses invented rows. It makes no assumption of an atomic
+snapshot across endpoints and gives no instruction to place an order.
 
 ## Can one approval create two orders?
 
