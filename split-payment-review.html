@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-OLxWKnYgevViLpbxGzG8rdZRsle+b9K8rW78Saxsx90='; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Match split payments to invoices | Free interactive example</title>
+<meta name="description" content="Test three $200 batches with one rule. Trace every receipt, compare matching possibilities and see what a payment reference changes. Fictional examples only.">
+<link rel="canonical" href="https://robbzzilla.github.io/order-reliability-sprint/split-payment-review.html">
+<meta property="og:title" content="Match split payments to invoices | Free interactive example">
+<meta property="og:description" content="Test three $200 batches with one rule. Trace every receipt, compare matching possibilities and see what a payment reference changes. Fictional examples only.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Order Reliability Sprint">
+<meta property="og:url" content="https://robbzzilla.github.io/order-reliability-sprint/split-payment-review.html">
+<meta property="og:image" content="https://robbzzilla.github.io/order-reliability-sprint/previews/split-payment-review.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Two $80 receipts can trade places between the $120 and $80 invoices. Both totals still balance.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#12362f">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#12362f;--dim:#445f58;--paper:#f6f5ed;--edge:#c7d5cd;--green:#0a6955;--quiet:#e7f2e9;--red:#97391d;--warm:#fff0dc;--blue:#3052a0;--mono:"Cascadia Mono",Consolas,"Liberation Mono",monospace;color:var(--ink);background:var(--paper);font:16px/1.52 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body,h1,h2,h3,p,fieldset,figure{margin:0}
+a{color:#075d4e;text-underline-offset:.21em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #ab4913;outline-offset:4px;z-index:4}
+[hidden]{display:none!important}
+main,header,footer{max-width:1160px;width:92%;margin:auto}
+header,footer,.flex{display:flex;justify-content:space-between;gap:12px;align-items:center}
+header{padding:20px 0;border-bottom:1px solid var(--edge);font-size:.9rem;font-weight:620}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-size:1rem;letter-spacing:-.02em}
+.brand svg{flex:none}
+header>a:last-child{text-align:right}
+.intro{padding:clamp(22px,3.5vw,50px) 0 26px;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:end}
+.kicker{font:700 .76rem/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--green)}
+h1,h2{letter-spacing:-.045em;line-height:1.08;font-weight:635;text-wrap:balance}
+h1{font:normal clamp(2.35rem,5.05vw,4.8rem)/1.03 Georgia,"Times New Roman",serif;letter-spacing:-.047em;margin:8px 0 12px}
+.intro p{max-width:680px;font-size:1.04rem;color:var(--dim)}
+.stamp{align-self:center;margin-right:18px}
+#demo{background:#fff;border:1px solid var(--edge);border-radius:17px;box-shadow:0 5px 16px #163d2e09;overflow:clip}
+.top{padding:15px 22px;gap:18px;border-bottom:1px solid var(--edge);background:#fafcf9}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;background:none;border:0;font-weight:625;padding:0}
+.select{display:flex;gap:5px;align-items:center;border:0;padding:0}
+.select button{padding:9px 19px;border-radius:8px;line-height:1.32}
+.select button:not([aria-pressed=true]):hover{background:var(--quiet)}
+.select button[aria-pressed=true]{background:var(--ink);color:white}
+.select small{font:.77em var(--mono);margin-right:.56em;opacity:.85}
+.bal{font-size:.93rem;font-variant-numeric:tabular-nums;color:var(--dim)}
+.bal b{color:var(--ink)}
+.inside{display:grid;grid-template-columns:1.54fr 1fr}
+figure{min-width:0;padding:26px clamp(18px,3.2vw,44px) 23px}
+.cols{display:flex;justify-content:space-between;align-items:start;font-size:.88rem;font-weight:625}
+.cols span{font-family:var(--mono);font-size:.96em;color:var(--dim);font-weight:400;margin-left:6px}
+.net{display:grid;grid-template-columns:minmax(0,1fr) 37% minmax(0,1fr);height:265px;align-items:stretch;margin:4px 0}
+.net>div{display:flex;flex-direction:column;justify-content:space-around;min-width:0}
+.net svg{height:100%;width:100%;overflow:visible;align-self:center}
+.net .lane{stroke-width:2.9;stroke-linecap:round;fill:none;vector-effect:non-scaling-stroke}
+.slip{background:var(--tint);border:1px solid var(--border);border-left:4px solid var(--tone);border-radius:9px;min-height:52px;display:flex;align-items:center;gap:7px;justify-content:space-between;padding:9px 13px;font:600 1.2rem/1.16 var(--mono);position:relative;isolation:isolate}
+.invoices .slip{border-left:1px solid var(--border);border-right:4px solid var(--tone);height:auto;min-height:69px;display:block}
+.slip span{font-size:.79rem;font-weight:700;color:var(--tone);letter-spacing:.03em}
+.slip small{display:block;margin-top:6px;font:500 .81rem/1.2 system-ui;color:var(--tone)}
+.slip .flex{gap:4px}
+figcaption{border-top:1px dashed var(--edge);padding-top:12px;font-size:.86rem;color:var(--dim);min-height:40px}
+.panel{border-left:1px solid var(--edge);background:#f6faf6;padding:clamp(19px,2.65vw,36px);display:flex;flex-direction:column;align-items:stretch;gap:14px}
+.panel h2{font-size:clamp(1.6rem,2.64vw,2.1rem);margin:7px 0 11px}
+.panel p{color:#304e48;font-size:.99rem}
+.panel .eyebrow{font:700 .76rem/1.4 var(--mono);letter-spacing:.095em;text-transform:uppercase;color:var(--green)}
+#demo[data-batch=EAST] .panel{background:#fff9f2}
+#demo[data-batch=EAST] .eyebrow{color:var(--red)}
+.choices{gap:5px;display:flex;flex-wrap:wrap}
+.choices button{background:white;border:1px solid #96aba0;color:var(--ink);border-radius:8px;padding:7px 13px;font-size:.93rem}
+.choices button:hover{border-color:#15362e}
+.choices button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:white}
+.choices button:disabled{cursor:default;color:#62736c;background:#f5f8f4;border:1px dashed #8d9e95;text-decoration:line-through}
+.opt{display:flex;align-items:start;gap:9px;font-size:.95rem;font-weight:560;cursor:pointer;line-height:1.35;padding:4px 0}
+input{width:18px;height:18px;flex:none;margin:1px 0;accent-color:var(--green);cursor:pointer}
+.note{border-top:1px solid var(--edge);padding-top:12px;margin-top:auto;line-height:1.43}
+.panel .note p{font-size:.92rem;margin-top:4px}
+h3{font-size:1rem;letter-spacing:-.02em}
+.more{display:grid;grid-template-columns:1fr 1fr;gap:8%;padding:36px 12px}
+.more h2{font-family:Georgia,serif;font-size:1.75rem;font-weight:400;letter-spacing:-.025em}
+.more p{margin:9px 0 14px;color:var(--dim)}
+.cta{display:inline-block;background:var(--ink);color:white;border-radius:9px;font-size:.94rem;padding:.65em 1em;font-weight:600;text-decoration:none}
+.cta:hover{background:var(--green)}
+.extra,footer{font-size:.87rem;color:var(--dim)}
+.extra{padding:0 12px 19px}
+footer{padding:17px 0 23px;border-top:1px solid var(--edge);flex-wrap:wrap;overflow-wrap:anywhere}
+.sr,.skip:not(:focus){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.skip:focus{position:absolute;background:white;padding:8px}
+@media(max-width:990px){.stamp{width:122px;margin-right:0}.inside{grid-template-columns:1.31fr 1fr}.net{grid-template-columns:minmax(0,1fr) 31% minmax(0,1fr)}.slip{padding:9px}.top{padding:12px 16px}.select button{padding:9px 15px}.more{gap:6%;padding:30px 0}.extra{padding-left:0}}
+@media(max-width:798px){.inside{grid-template-columns:100%}.panel{border-left:0;border-top:1px solid var(--edge);padding:22px;gap:12px}.intro{display:block}.stamp{display:none}.net{height:241px;grid-template-columns:minmax(0,1fr) 38% minmax(0,1fr)}figure{padding:18px 22px 14px}.top{display:block}.select button{flex:1}.bal{text-align:center;margin-top:10px;font-size:.87rem}.intro p{font-size:1rem}.more{gap:24px}.net:has(.slip:nth-child(4)){height:263px}}
+@media(max-width:600px){.more{grid-template-columns:100%;padding:25px 0}.brand{font-size:.89rem;line-height:1.15;gap:7px}.brand svg{width:25px}header{padding:15px 0;font-size:.84rem}.intro{padding:24px 0 18px}.intro p{font-size:.94rem}.top{padding:9px}.net{grid-template-columns:minmax(0,1fr) 30% minmax(0,1fr);height:184px}.net:has(.slip:nth-child(4)){height:228px}.slip{min-height:44px;font-size:1.02rem;padding:8px}.invoices .slip{min-height:57px}.slip small{font-size:.76rem}.select button{font-size:.93rem;padding:11px 8px}.choices button{min-height:44px}.opt{padding:8px 0}figure{padding:13px 14px 9px}.cols,.bal,figcaption{font-size:.8rem}.cols span{margin-left:1px}.panel{padding:17px 15px;gap:11px}figcaption{padding-top:9px}.panel p{font-size:.94rem}.panel .eyebrow,.kicker{font-size:.72rem}.note{padding-top:10px}footer{gap:7px}}
+@media(max-width:410px){.slip{font-size:.96rem;padding:6px;gap:3px}.slip span{font-size:.72rem}.slip small{font-size:.7rem}.select small{display:none}.select button{padding:10px 2px}.cols{font-size:.75rem}.brand{max-width:144px}.net{grid-template-columns:minmax(0,1fr) 26% minmax(0,1fr)}}
+@media(max-width:335px){.cols span{display:none}.net{grid-template-columns:minmax(0,1fr) 23% minmax(0,1fr)}figure{padding:12px 9px}.slip{padding:6px 4px;font-size:.91rem}.slip span{font-size:.69rem}.slip small{font-size:.69rem}.top{padding:9px 5px}.bal{font-size:.73rem}.select button{font-size:.87rem}h1{font-size:2.06rem}}
+@media print{body{background:white}header>a:last-child,.more,.extra,.choices,.opt,.select button:not([aria-pressed=true]){display:none}#demo,.panel{break-inside:avoid;background:white;border-color:#999;box-shadow:none}.net{height:236px}.inside{grid-template-columns:100%}*{print-color-adjust:exact}.intro{padding:12px 0}.top{padding:6px 14px}h1{font-size:2.3rem}.stamp{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#demo">Skip to examples</a>
+<header>
+<a class="brand" href="https://robbzzilla.github.io/order-reliability-sprint/"><svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#12362f"/><path d="M6 21v-9h6v9h7v-9h7" stroke="#f3f4d8" stroke-width="2.3" fill="none" stroke-linejoin="round"/><circle cx="25" cy="12" r="3" fill="#ffc071"/></svg>Order Reliability Sprint</a>
+<a href="#python">Free Python checker ↓</a>
+</header>
+<main>
+<div class="intro"><div>
+<div class="kicker">Split payment review &nbsp; / &nbsp; Demo</div>
+<h1>The totals match. Do the payments?</h1>
+<p>Each fictional batch has $200 in invoices and $200 in receipts. Assign each receipt to one invoice. Can you cover every invoice in full?</p>
+</div>
+<svg class="stamp" viewBox="0 0 151 124" width="157" height="129" aria-hidden="true">
+<g stroke="#17463a" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+<path fill="#b5d4bd" d="M28 20 103 6l17 94-10-5-8 8-11-4-8 8-10-5-8 9-9-6-11 8z"/>
+<path fill="#e4eddf" d="m22 23 76-7 9 91-10-5-10 8-9-5-9 7-10-6-9 8-10-6-10 7z"/>
+<g transform="rotate(7 68 72)"><path fill="#fffdf6" d="M21 28h81v84l-10-6-10 6-10-6-10 6-10-6-10 6-10-6-11 6z"/>
+<path d="M33 44h24m-24 9h52m-52 13h23m-23 9h31m-31 12h18m19-21h15m-8 9h8" fill="none"/>
+<circle cx="101" cy="82" r="24" fill="#fbc576"/>
+<path d="M93 76c0-10 17-10 17-1 0 7-9 6-9 12" fill="none" stroke-width="3.2"/><circle cx="101" cy="94" r="1.1" fill="#17463a"/></g><path fill="none" d="M125 40l5-11m2 18 11-6m-7 16 9 1"/>
+</g></svg>
+</div>
+<section id="demo" aria-label="Fictional payment batches" hidden>
+<div class="top flex"><div role="group" aria-label="Choose a fictional batch" class="select" id="batches">
+<button type="button" data-key="NORTH"><small>01</small>North</button>
+<button type="button" data-key="EAST"><small>02</small>East</button>
+<button type="button" data-key="WEST"><small>03</small>West</button>
+</div><div id="balance" class="bal"></div></div>
+<div class="inside">
+<figure aria-label="Receipt and invoice assignments">
+<div class="cols"><div>Receipts <span id="total-in"></span></div><div>Invoices <span id="total-out"></span></div></div>
+<div class="net">
+<div id="receipts"></div>
+<svg id="lines" aria-hidden="true" viewBox="0 0 200 240" preserveAspectRatio="none"></svg>
+<div class="invoices" id="invoices"></div>
+</div>
+<figcaption id="caption"></figcaption>
+</figure>
+<div class="panel">
+<div><div class="eyebrow" id="status"></div><h2 id="finding"></h2><p id="reason"></p></div>
+<div id="choices" class="choices" role="group" aria-label="Choose an assignment"></div>
+<label class="opt" id="ref-panel"><input type="checkbox" id="ref">Add a payment note linking R2 to I2</label>
+<section class="note"><h3 id="next-heading">What to verify</h3><p id="next"></p></section>
+</div>
+</div>
+<div class="sr" id="spoken" role="status" aria-atomic="true"></div>
+</section>
+<noscript><p>North has two possible matches, East has none and West has one. Enable JavaScript to trace the payments or <a href="https://github.com/robbzzilla/order-reliability-sprint/blob/main/SPLIT-PAYMENTS.md">see all three examples in writing</a>.</p></noscript>
+<div class="more" id="python">
+<section>
+<h2>Run the check locally</h2>
+<p>Use the free Python script on a redacted CSV. It checks up to ten invoices and ten receipts per group and currency. You can also run the three examples without preparing a file.</p>
+<a class="cta" href="https://github.com/robbzzilla/order-reliability-sprint/blob/main/SPLIT-PAYMENTS.md">Get the script and examples ↗</a></section>
+<section>
+<h2>Different matching rules?</h2>
+<p>If one payment covers several invoices or fees change the amounts, this rule won’t fit. Describe the exception with fictional amounts for a written engineering scope. Leave out private records.</p>
+<a href="mailto:orderreliabilitysprint@gmail.com?subject=Split%20Payment%20Review&amp;body=Our%20matching%20rule%3A%20%0AFictional%20example%3A%20%0AExpected%20result%3A%20">Request a written scope ↗</a></section>
+</div>
+<p class="extra">This example uses fictional US dollar amounts and has no account connection. No records are changed. Checking delivered items? <a href="https://robbzzilla.github.io/order-reliability-sprint/po-receipt-check.html">Compare purchase order quantities by SKU</a>.</p>
+</main>
+<footer><span>Robert Hampton · AI-assisted engineering example</span><a href="mailto:orderreliabilitysprint@gmail.com">orderreliabilitysprint@gmail.com</a></footer>
+<script>
+'use strict';
+// These identifiers are fictional and mirror the Python helper's --demo.
+const batches={
+ NORTH:{label:'North',bills:[['I1',120],['I2',80]],money:[['R1',40],['R2',80],['R3',80]]},
+ EAST:{label:'East',bills:[['I3',120],['I4',80]],money:[['R4',50],['R5',50],['R6',100]]},
+ WEST:{label:'West',bills:[['I5',60],['I6',90],['I7',50]],money:[['R7',20],['R8',40],['R9',50],['R10',90]]}
+};
+const $=id=>document.getElementById(id);
+const colors=[
+ ['#09644e','#e8f6ed','#b9dccb'],['#304f9e','#edf1fc','#c5d1f0'],
+ ['#79447c','#f6edfa','#dfc6e3'],['#903619','#fff1df','#edcfb0']
+];
+const usd=n=>'$'+n;
+const sum=rows=>rows.reduce((t,r)=>t+r[1],0);
+// Enumerate independently by receipt. A complete match requires zero residual on every bill.
+function enumerate({bills,money},pin=false){
+ const rows=[],values=bills.map(()=>0),path=[];
+ function visit(i){
+  if(i===money.length){
+   const delta=values.map((n,j)=>n-bills[j][1]);
+   rows.push({path:path.slice(),delta,error:delta.reduce((a,x)=>a+Math.abs(x),0)});
+   return;
+  }
+  const [id,amount]=money[i];
+  for(let j=0;j<bills.length;j++){
+   if(pin&&id==='R2'&&bills[j][0]!=='I2')continue;
+   path[i]=j;
+   values[j]+=amount;
+   visit(i+1);
+   values[j]-=amount;
+  }
+ }
+ visit(0);
+ return rows;
+}
+let key='NORTH',view=0;
+function tag(name,amount,color,note=''){
+ const [line,tint,border]=colors[color];
+ const body='<div class="flex"><span>'+name+'</span>'+usd(amount)+'</div>';
+ return '<div class="slip" style="--tone:'+line+';--tint:'+tint+';--border:'+border+'">'+
+  (note?body+'<small>'+note+'</small>':'<span>'+name+'</span>'+usd(amount))+'</div>';
+}
+function trace(b,shown){
+ const {money,bills}=b,{path,delta}=shown;
+ const assigned=bills.map((_,j)=>money.filter((_,i)=>path[i]===j).map(x=>x[0]));
+ const tone=j=>shown.error?3:j;
+ $('receipts').innerHTML=money.map(([name,amount],i)=>tag(name,amount,tone(path[i]))).join('');
+ $('invoices').innerHTML=bills.map(([name,amount],j)=>{
+  const d=delta[j],desc=d?usd(Math.abs(d))+(d<0?' short':' over'):assigned[j].join(' + ');
+  return tag(name,amount,tone(j),desc);
+ }).join('');
+ const y=(i,n)=>(i+.5)*240/n;
+ const curves=path.map((j,i)=>{
+  const ids=assigned[j],offset=ids.indexOf(money[i][0])-(ids.length-1)/2;
+  const start=y(i,money.length),end=y(j,bills.length)+offset*16;
+  return 'M0 '+start+' C95 '+start+' 105 '+end+' 200 '+end;
+ });
+ // A white underlay keeps the two crossing paths visually separate.
+ $('lines').innerHTML=curves.map((d,i)=>'<path d="'+d+'" fill="none" stroke="#fff" stroke-width="9" vector-effect="non-scaling-stroke"/><path class="lane" d="'+d+'" stroke="'+colors[tone(path[i])][0]+'"'+(shown.error?' stroke-dasharray="5 6"':'')+'/>').join('');
+ const explanation=bills.map(([id],j)=>id+' gets '+assigned[j].join(' + ')).join('. ')+'.';
+ $('caption').textContent=(shown.error?'Failed example. ':'')+explanation;
+}
+function update(){
+ const b=batches[key],north=key==='NORTH',pin=north&&$('ref').checked;
+ const rows=enumerate(b,pin),solutions=rows.filter(v=>v.error===0),count=solutions.length;
+ const east=key==='EAST',west=key==='WEST';
+ let options=solutions.slice();
+ if(east){
+   // Show the two best attempts that differ in which receipt group goes to I3.
+   const closest=Math.min(...rows.map(r=>r.error));
+   options=rows.filter(v=>v.error===closest);
+ }else if(pin){
+   options=enumerate(b).filter(v=>!v.error);
+   view=options.findIndex(v=>v.path[1]===1);
+ }
+ const shown=options[view];
+ const paid=sum(b.money),due=sum(b.bills);
+ $('demo').dataset.batch=key;
+ for(const btn of $('batches').children)btn.setAttribute('aria-pressed',String(btn.dataset.key===key));
+ $('total-in').textContent=usd(paid);
+ $('total-out').textContent=usd(due);
+ $('balance').innerHTML='Total difference &nbsp;<b>'+usd(paid-due)+'</b> &nbsp;·&nbsp; '+b.money.length+' receipts, '+b.bills.length+' invoices';
+ $('status').textContent=b.label+(pin?' / Payment note included':' / Amounts only');
+ $('finding').textContent=count===0?'No exact match':pin?'One match left':count===1?'One possible match':count+' possible matches';
+ $('reason').textContent=east?'I3 needs $120. Every receipt is a multiple of $50. Even the closest assignments leave $20 on the wrong invoice.':west?'Only $20 plus $40 can make $60. That leaves the $90 and $50 receipts for I6 and I7.':pin?'The reference names I2 on receipt R2. The other $80 receipt, R3, now has to join the $40 on I1.':'Either $80 receipt can go to I2. Switch between A and B. The receipts trade places and the totals stay the same.';
+ $('next').textContent=east?'Check whether a receipt was split across invoices, a fee changed an amount or a line is missing. An exact match requires a different input or rule.':west?'The amounts fit one way. Confirm the payer, invoice references and completeness of the records before relying on it.':pin?'Confirm the reference against the payer’s original note. A reference resolves this example only if it is reliable.':'Check whether the payer named an invoice. Add the payment note to see how one reference rules out a match.';
+ $('ref-panel').hidden=!north;
+ const buttons=$('choices');
+ buttons.hidden=west;
+ const labels=east?['Attempt A','Attempt B']:['Match A','Match B'];
+ for(let i=0;i<buttons.children.length;i++){
+   const button=buttons.children[i];
+   button.textContent=labels[i];button.setAttribute('aria-pressed',String(view===i));
+   button.disabled=pin&&i!==view;
+ }
+ trace(b,shown);
+ $('spoken').textContent=[b.label,$('finding').textContent,$('caption').textContent.slice(0,-1),shown.error?'I3 is $20 short and I4 is $20 over.':''].join('. ');
+}
+for(const btn of $('batches').children)btn.onclick=()=>{
+ if(key===btn.dataset.key)return;
+ key=btn.dataset.key;view=0;$('ref').checked=false;update();
+};
+for(let i=0;i<2;i++){
+ const button=document.createElement('button');
+ button.type='button';button.onclick=()=>{view=i;update()};
+ $('choices').append(button);
+}
+$('ref').checked=false;
+$('ref').onchange=update;
+update();
+$('demo').hidden=false;
+</script>
+</body>
+</html>
