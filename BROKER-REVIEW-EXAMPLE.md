@@ -280,6 +280,24 @@ Alpaca documents this visibility limit and expects no partner API
 changes for the December 6 transition.
 [Alpaca overnight integration FAQ](https://docs.alpaca.markets/us/docs/nms-exchanges-235-overnight-dec-6-2026).
 
+## MIAX Options closed-order checks
+
+[Try five fictional FIX histories and download three JSON test files](https://robbzzilla.github.io/order-reliability-sprint/miax-options-closed-orders.html).
+These examples cover the MIAX Options venue. Its [December 22 notice](https://www.miaxglobal.com/alert/2026/12/22/miax-options-exchange-roll-out-schedule-and-updated-interface)
+lists January 8, 2027 for FTB2 and late February as the start of the
+production rollout. Verify the applicable behavior with the member.
+
+A status request on a closed order can return a rejection with
+`39=8` and `103=5`. In the first example, two earlier executions filled
+four and two contracts. The adapter loses both when it treats the status
+reply as an entry rejection. Keep the six filled contracts and record
+the failed query separately.
+
+In three more cases, the totals match but the recovered state is wrong.
+The final case stays in review because the only fill has a different
+order ID. The member maps the requests and supplies evidence through
+one agreed cutoff. The tester compares normalized snapshots offline.
+
 ## Closed-order responses in MIAX Sapphire
 
 MIAX Sapphire [scheduled the FIX Order Interface change for December 9–14, 2026](https://www.miaxglobal.com/alert/2026/12/07/miax-sapphire-options-exchange-reminder-roll-out-schedule-and-updated).
