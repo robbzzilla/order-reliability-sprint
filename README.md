@@ -37,6 +37,11 @@ expected results, evidence gaps and written retest steps.
 
 For a version-specific rehearsal, see the [IBKR overnight routing example](BROKER-REVIEW-EXAMPLE.md#ibkr-overnight-routing-transition).
 
+[Try five MIAX Options cases](https://robbzzilla.github.io/order-reliability-sprint/miax-options-closed-orders.html).
+Two fills account for all six contracts. A later status request comes back
+with “unknown order.” See how to keep the fills and flag a history that
+lacks evidence. These fictional cases follow the [December 22 exchange notice](https://www.miaxglobal.com/alert/2026/12/22/miax-options-exchange-roll-out-schedule-and-updated-interface).
+
 [Open the order recovery walkthrough](https://robbzzilla.github.io/order-reliability-sprint/) and choose
 **Save this free walkthrough for offline use**. The [standalone HTML](order-recovery-walkthrough.html)
 includes the same fictional examples and two downloadable JSON files
@@ -144,6 +149,8 @@ Both options cover one location. Your office handles customer contact.
 - **Work by hand.** The [Open Estimate Review Playbook · $29](https://order-reliability-sprint-shop.fourthwall.com/products/open-estimate-review-playbook?utm_source=github&utm_medium=catalog&utm_campaign=open-estimate-review-playbook) has a guide, a blank CSV worklist and a worked example with ten estimates. [See the method](FIELD-SERVICE.md#open-estimate-review-playbook).
 - **Generate the worklist in a browser.** The [Open Estimate Queue Checker · $99](https://order-reliability-sprint-shop.fourthwall.com/products/open-estimate-queue-checker?utm_source=github&utm_medium=catalog&utm_campaign=open-estimate-queue-checker) uses a [prepared USD estimate CSV](FIELD-SERVICE.md#open-estimate-queue-checker). If you use Jobber, [check the four export columns](FIELD-SERVICE.md#preparing-a-jobber-quotes-export) and complete the draft before review.
 
+**Revised a quote?** The $99 checker can miss a job or opt-out recorded only on an earlier version. [Check every revision](https://robbzzilla.github.io/order-reliability-sprint/field-service-worklist.html#linked-estimates) before scheduling, opening a job or contacting anyone.
+
 ### Orders, fills and trading journals
 
 Choose by what you can verify. [Two replays can both total ten shares](https://robbzzilla.github.io/order-reliability-sprint/#execution-check) even when one repeats a fill.
@@ -156,6 +163,8 @@ Choose by what you can verify. [Two replays can both total ten shares](https://r
 
 For column names alone, use the [free header check](https://robbzzilla.github.io/order-reliability-sprint/shopify-csv-header-check.html).
 For row differences, [open the example](https://robbzzilla.github.io/order-reliability-sprint/shopify-csv-preflight.html) and [try a fictional SKU change](https://robbzzilla.github.io/order-reliability-sprint/shopify-csv-preflight.html#sku-recheck).
+**Changing SKUs or weights?** Keep [the Option1 name and value](https://robbzzilla.github.io/order-reliability-sprint/shopify-csv-preflight.html#option-pairs) in both files. Missing options can produce zero findings even when a variant needs review. Check any blank SKU before an overwrite.
+
 [Shopify Product CSV Preflight · $39](https://order-reliability-sprint-shop.fourthwall.com/products/shopify-product-csv-preflight?utm_source=github&utm_medium=catalog&utm_campaign=shopify-csv-preflight) compares the current Products export with the proposed CSV in your browser.
 Both files need `Title` and `URL handle`.
 
@@ -229,6 +238,11 @@ and the correct fills.
 **[$249 one-team download on Fourthwall](https://order-reliability-sprint-shop.fourthwall.com/products/broker-order-recovery-tester?utm_source=github&utm_medium=readme&utm_campaign=broker-order-recovery-tester).** Run a local check
 before releasing a broker adapter. Compare an independently verified broker
 snapshot with the application's recovered order and fills at the same cutoff.
+
+**Snapshots show the final state.** A three-share position can briefly
+rise to six and return to three between checks. To detect a temporary
+double booking, review each position change in order, including changes
+within a single delivery.
 
 The ZIP includes a Python command-line checker, an input guide and two
 fictional example files. One returns a clean pass. The other shows the

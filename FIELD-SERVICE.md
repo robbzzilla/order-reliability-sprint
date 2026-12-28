@@ -205,6 +205,12 @@ credentials out of the initial inquiry.
 
 ## Open Estimate Queue Checker
 
+**Check linked quotes before buying.** The checker can miss a job or an
+opt-out recorded only on an earlier revision. [See a two-quote example](https://robbzzilla.github.io/order-reliability-sprint/field-service-worklist.html#linked-estimates).
+If one version shows a scheduled job and another says it still needs a
+visit, have the office resolve the conflict before acting. Honor an opt-out
+recorded on either version.
+
 **[$99 one-time on Fourthwall](https://order-reliability-sprint-shop.fourthwall.com/products/open-estimate-queue-checker?utm_source=github&utm_medium=guide&utm_campaign=open-estimate-queue-checker)** for one roofing or HVAC
 location's internal use. Open a prepared, redacted USD CSV in your
 browser. The checker groups estimates by next action, totals the quoted
