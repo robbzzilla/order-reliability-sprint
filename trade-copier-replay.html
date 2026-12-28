@@ -149,6 +149,7 @@ Order Reliability Sprint</a>
 <div><h3>What the IDs establish</h3>
 <p>In these fixtures, each account uses the same fill label, E7. A41 and B73 identify the two broker orders. Pair each record with the correct destination <strong>before</strong> running the comparison. Keep both copies of E7 when they belong to different accounts.</p>
 <p>All five replays show filled orders in both accounts. A status check alone would miss every difference.</p>
+<p>Missing an order altogether? <a href="https://robbzzilla.github.io/order-reliability-sprint/alert-to-order.html#gap">Trace a webhook with an incomplete send log</a>.</p>
 </div>
 <div><h3>What the tester can verify</h3>
 <p>The offline Broker Order Recovery Tester produced these reports. Your team supplies paired snapshots and identifies whether another order was sent. A missing log leaves that question open. Matching snapshots can hide a temporary double booking.</p>

@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Webhook accepted. Did the broker get the order? | Order Reliability Sprint</title>
+<meta name="description" content="Follow one fictional trading alert through a relay, two destinations and broker acknowledgments. See when duplicate webhooks, retries or missing evidence change the answer.">
+<link rel="canonical" href="https://robbzzilla.github.io/order-reliability-sprint/alert-to-order.html">
+<meta property="og:url" content="https://robbzzilla.github.io/order-reliability-sprint/alert-to-order.html">
+<meta property="og:title" content="Did the broker get the order?">
+<meta property="og:description" content="Compare seven fictional webhook traces. Find the missing handoff, then check which facts a broker reply actually proves.">
+<style>
+:root{--ink:#102f30;--pine:#105a50;--paper:#f7f8f4;--rule:#ced9d3;--muted:#49605f;--mono:ui-monospace,Consolas,monospace;--warn:#9d3b10;--ok:#08634e;--hold:#5d469a;color-scheme:light}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.54 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--pine);text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid #bc550c;outline-offset:4px}
+header,main,footer{width:min(1120px,92%);margin:auto}
+header,footer,.brand,.lab,.traceHead,.sectionHead,.tools{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+header,footer,.traceHead,.sectionHead{justify-content:space-between}
+header{padding:1.05rem 0;border-bottom:1px solid var(--rule);font-size:.91rem}
+.brand{gap:.64rem;font-weight:740;color:var(--ink);text-decoration:none;letter-spacing:-.025em}
+nav{display:flex;gap:1.45rem;flex-wrap:wrap}
+nav a{font-weight:580}
+.hero{margin:clamp(2.2rem,5vw,3.6rem) auto 1.65rem;display:grid;grid-template-columns:1.5fr .94fr;align-items:end;gap:4%}
+h1,h2,h3,p{margin:0}
+.kicker,.head,.counter,.small,.stage dt{font:650 .76rem/1.4 var(--mono);letter-spacing:.075em;text-transform:uppercase}
+.kicker{color:var(--pine);display:flex;align-items:center;gap:.69rem}
+.kicker::before{content:"";display:block;background:currentColor;width:22px;height:2px}
+h1{font-size:clamp(2.23rem,5.1vw,4.15rem);letter-spacing:-.063em;line-height:1.02;margin:.85rem 0 .08rem;text-wrap:balance;font-weight:700}
+.hero p{font-size:clamp(1.02rem,1.42vw,1.17rem);line-height:1.56;color:var(--muted);max-width:45ch}
+.hero strong{color:var(--ink)}
+.lab{gap:1.1rem;align-items:stretch;flex-wrap:nowrap}
+.choices{flex:0 0 22%;min-width:212px;background:#e8efea;border-radius:18px;padding:1rem .62rem .7rem}
+.head{display:block;padding:.35rem .72rem .8rem;color:var(--muted)}
+button,select{font:inherit;color:inherit;cursor:pointer}
+#scenarios{display:grid;gap:3px}
+#scenarios button{display:flex;align-items:center;gap:.76rem;width:100%;background:none;border:1px solid transparent;border-radius:10px;text-align:left;font-size:.9375rem;line-height:1.28;min-height:3.22rem;padding:.6rem;font-weight:590}
+#scenarios button span{font:500 .8rem/1 var(--mono);opacity:.83}
+#scenarios button:hover{background:#dbe7df}
+#scenarios [aria-pressed=true],#scenarios [aria-pressed=true]:hover{background:var(--ink);color:#fff}
+#scenarios [aria-pressed=true]::after{content:"";width:6px;height:6px;border-top:2px solid;border-right:2px solid;transform:rotate(45deg);margin-left:auto}
+.mobile{display:none}
+.trace{min-width:0;flex:1;background:white;border-radius:18px;border:1px solid var(--rule);box-shadow:0 4px 12px #24433106}
+.traceHead{padding:1rem clamp(.9rem,2.25vw,1.6rem);background:var(--ink);border-radius:17px 17px 0 0;color:#f6faf8;gap:.42rem .9rem}
+.topic{display:flex;gap:.65rem;align-items:center;font-weight:650;line-height:1.4}
+.counter{display:flex;align-items:center;color:#c3e5d9;font-size:.74rem;letter-spacing:.045em}
+.inside{padding:1.2rem clamp(.91rem,2.25vw,1.6rem) 1.25rem}
+.stage{display:grid;grid-template-columns:.82fr repeat(3,1fr);margin:0;gap:.45rem;position:relative;padding-bottom:1rem}
+.stage+.stage{border-top:1px dashed var(--rule);padding-top:1rem;padding-bottom:0}
+.stage dt{color:var(--muted);font-weight:520;letter-spacing:.012em;font-size:.73rem}
+.stage dd{margin:0;font-size:1rem;font-weight:655;letter-spacing:-.025em;line-height:1.35}
+.stage dd small{display:block;font:400 .79rem/1.44 var(--mono);color:var(--muted);letter-spacing:0;margin-top:.15rem}
+.point{display:flex;align-items:center;gap:.37rem;margin:.5rem 0 .4rem;height:22px}
+.point::after{content:"";display:block;flex:1;border-top:2px solid #ccd8d5}
+.stage>div:last-child .point::after{display:none}
+.point svg{display:block;flex-shrink:0}
+.ok{color:var(--ok)}.review{color:var(--warn)}.unknown{color:var(--hold)}
+.outcome{border-radius:12px;padding:1rem 1.15rem;margin-top:1.25rem;background:#fcf1e8}
+.outcome.unknown{background:#f4f1fc}.outcome.ok{background:#e7f5ee}
+h2{font-size:clamp(1.35rem,2.38vw,1.82rem);line-height:1.16;letter-spacing:-.039em;font-weight:690}
+.outcome h2{font-size:clamp(1.15rem,2vw,1.46rem)}
+.outcome p{margin-top:.42rem;color:var(--ink);line-height:1.48;font-size:.96rem;max-width:80ch}
+.sectionHead{margin:1.32rem 0 0;gap:1rem 1.3rem}
+.tools{gap:.58rem 1.45rem}
+.tools button,summary{font-weight:630;color:var(--pine);line-height:1.42;font-size:.93rem;cursor:pointer}
+.tools button{border:0;background:transparent;padding:.4rem 0;text-decoration:underline;text-underline-offset:4px}
+summary{padding:.38rem 0}
+pre{font:400 .87rem/1.5 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;max-height:33rem;overflow:auto;background:#eaf0ec;border:1px solid var(--rule);border-radius:12px;padding:1rem}
+#evidence{margin-top:1.13rem;border-top:1px solid var(--rule);padding-top:1.35rem;display:grid;grid-template-columns:1fr 1fr;gap:6%}
+h3{line-height:1.27;letter-spacing:-.02em;font-size:1.19rem}
+#evidence p,.offer p{margin-top:.51rem;color:var(--muted)}
+.offer{margin:2.4rem 0 2rem;background:white;border:1px solid var(--rule);display:grid;grid-template-columns:1.15fr 1fr;gap:5%;border-radius:18px;padding:clamp(1.18rem,2.9vw,2rem)}
+.offer>div+div{border-left:1px solid var(--rule);padding-left:9%}
+.offer h2{margin-top:.65rem}
+.action{display:inline-block;padding:.7rem 1rem;background:var(--pine);color:white;border-radius:9px;text-decoration:none;line-height:1.36;font-weight:620;margin-top:1.15rem}
+.action:hover{background:var(--ink)}
+.offer .sub{background:white;border:1px solid var(--pine);color:var(--pine)}
+.offer .sub:hover{background:#e6f1e9}
+.offer .fine,footer,.note{font-size:.89rem;line-height:1.55;color:var(--muted)}
+.offer .fine{overflow-wrap:anywhere}
+footer{border-top:1px solid var(--rule);padding:1.22rem 0 2rem;gap:.65rem}
+@media(max-width:935px){
+ .hero{grid-template-columns:1.2fr 1fr;gap:3%}
+ .lab{display:block}
+ .choices{display:none}.mobile{display:flex;align-items:center;gap:.36rem 1rem;flex-wrap:wrap;margin-bottom:.98rem}
+ .mobile .head{padding:0}.mobile select{font-weight:600;font-size:1rem;border:1px solid #96aba4;border-radius:9px;background:#fff;padding:.74rem .7rem;flex:1;max-width:100%}
+ .stage{grid-template-columns:.81fr repeat(3,1fr)}
+}
+@media(max-width:700px){
+ header{gap:.6rem}header nav a:first-child{display:none}
+ .hero{display:block;margin:1.75rem 0 1.25rem}.hero p{margin-top:.95rem;max-width:100%}
+ .offer,#evidence{display:block}.offer>div+div{padding:1.22rem 0 0;border-top:1px solid var(--rule);margin-top:1.28rem;border-left:0}
+ #evidence>div+div{margin-top:1.33rem}
+ .traceHead{gap:.5rem 1rem}.stage dd{font-size:.9rem}.stage dd small{font-size:.73rem}
+}
+@media(max-width:560px){
+ .stage{grid-template-columns:1fr;gap:.63rem;padding-bottom:.85rem}
+ .stage+.stage{padding-top:.85rem}
+ .stage>div{display:grid;grid-template-columns:26px minmax(5.2rem,28%) auto;gap:.42rem;align-items:center}
+ .stage dt{grid-area:1/2;letter-spacing:0}
+ .stage .point{grid-area:1/1;margin:0;position:relative;height:100%}
+ .point::after{position:absolute;border-left:2px solid #ccd8d5;border-top:0;height:calc(100% - 13px);left:10px;top:calc(50% + 12px)}
+ .stage dd{display:contents}.stage dd>span:nth-child(2){grid-area:1/3}.stage dd small{grid-area:1/4;text-align:right}.stage>div{grid-template-columns:25px 5rem auto minmax(4.7rem,auto)}
+ .stage dd small{margin-top:0;font-size:.75rem}.stage dd{font-size:.925rem}
+ .inside{padding:.96rem .83rem}.outcome{margin-top:1.1rem;padding:.85rem}
+ .mobile .head{font-size:.72rem}.traceHead{padding:.86rem .93rem}
+ .sectionHead{gap:.34rem}.tools{gap:.23rem 1.12rem}
+ .hero p{font-size:1rem}
+}
+@media(max-width:413px){
+ header nav{display:none}.mobile{display:block}.mobile select{margin-top:.42rem;width:100%}
+ h1{font-size:clamp(2rem,9.4vw,2.47rem)}
+ .stage>div{grid-template-columns:22px 4.34rem auto;gap:.15rem .32rem;grid-template-rows:auto auto}.stage dd{font-size:.88rem}.stage dd small{grid-area:2/3;text-align:left}.stage dt{grid-area:1/2/3/3}.stage .point{grid-area:1/1/3/2}
+ .stage .point::after{top:calc(50% + 13px);height:calc(100% - 16px)}
+ .kicker{font-size:.71rem}.counter{font-size:.71rem}
+}
+@media print{
+ @page{margin:13mm}
+ body{font-size:11pt;color:#152e2f;background:white}header,main,footer{width:100%}
+ .choices,.mobile,nav,.sectionHead,details,.offer,footer,.hero .kicker{display:none!important}
+ .hero,.lab,.trace,#evidence{display:block}.hero{margin:1rem 0}
+ h1{font-size:20pt;letter-spacing:-.03em;margin-bottom:.5rem}
+ .hero p{max-width:none;font-size:11pt}
+ .traceHead,.counter{background:none;color:var(--ink)}
+ .traceHead{border-bottom:1px solid var(--rule)}
+ .stage dd{font-size:10pt}.stage dd small{font-size:8.5pt}
+ #evidence div{margin-bottom:.9rem}
+ .outcome{border:1px solid currentColor}
+}
+</style>
+</head>
+<body>
+<header>
+<a class="brand" href="https://robbzzilla.github.io/order-reliability-sprint/">
+<svg width="27" height="27" viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#105a50"/><path d="m6 14 4 4 9-10M14 20l8-9" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+Order Reliability Sprint</a>
+<nav aria-label="Review links"><a href="#evidence">Read the evidence</a><a href="#scope">Written review</a></nav>
+</header>
+<main>
+<section class="hero" aria-labelledby="title">
+ <div><div class="kicker">Webhook replay · Fictional data</div>
+ <h1 id="title">Did the broker get the order?</h1></div>
+ <p>A webhook came back <strong>202 Accepted</strong>. The plan called for one send to each of two accounts before the alert expired. Follow the records to see how far it got.</p>
+</section>
+<noscript><p>This offline exercise needs JavaScript. A webhook receipt confirms arrival at the relay. To verify a broker submission, match each destination to its own send log and broker record at the same cutoff.</p></noscript>
+<section class="lab" aria-label="Compare fictional order traces" hidden id="lab">
+ <div class="choices">
+  <span class="head">Choose a replay</span>
+  <div id="scenarios" role="group" aria-label="Choose a replay"></div>
+ </div>
+ <label class="mobile"><span class="head">Choose a replay</span><select id="pick"></select></label>
+ <div class="trace">
+  <div class="traceHead">
+   <div class="topic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#b1e2ce" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l3-8 5 16 3-8h5"/></svg><span id="topic"></span></div>
+   <div class="counter">Alert H7 · Cutoff 09:01 UTC</div>
+  </div>
+  <div class="inside">
+   <div id="lanes"></div>
+   <div class="outcome" id="finding" role="status" aria-atomic="true"><h2 id="answer"></h2><p id="why"></p></div>
+  </div>
+ </div>
+</section>
+<div class="sectionHead" id="actions" hidden>
+ <div class="tools">
+  <button type="button" id="download">Save fictional JSON</button>
+  <button type="button" id="print">Print case notes</button>
+ </div>
+ <div class="note">Runs locally · No sign-in, uploads or live orders</div>
+</div>
+<details id="raw" hidden>
+ <summary>Inspect this trace</summary>
+ <pre id="records" tabindex="0" aria-label="Synthetic records as JSON"></pre>
+</details>
+<section id="evidence" aria-label="How to read the evidence">
+ <div><h3 id="question">What evidence would settle it?</h3>
+ <p id="next">Match the original instructions to each outbound attempt and each independent broker reply by the same adapter, account and order reference.</p></div>
+ <div><h3>How to read the trace</h3>
+ <p>Here, 202 means the relay received H7 at 09:00 UTC. It could deliver until 09:00:30. The example uses adapter K1 and two planned orders, A7 and B7. An acknowledgment establishes receipt. Fills and later cancellations need their own checks.</p></div>
+</section>
+<section class="offer" id="scope" aria-label="Next steps">
+ <div><div class="kicker">Written engineering review</div>
+ <h2>Can you trace one timeout?</h2>
+ <p>Tell me which adapter you use and what evidence survives a timeout. A description of the fields is enough. Please keep credentials, webhook URLs and account details private.</p>
+ <p>My introductory $2,500 sprint covers one adapter over ten business days after written scope approval and complete sandbox evidence or redacted traces. You get reproducible cases and prioritized findings for submission timeouts, duplicate fills, reconnects and cancellation races.</p>
+ <a class="action" id="ask" href="mailto:orderreliabilitysprint@gmail.com?subject=Written%20adapter%20scope">Ask Robert for a written scope</a>
+ <p class="fine">orderreliabilitysprint@gmail.com · I use AI assistance for test design and reporting. Your team owns certification and release.</p>
+ </div>
+ <div><div class="kicker">Offline software</div>
+ <h2>Already have both snapshots?</h2>
+ <p>The Broker Order Recovery Tester compares paired broker and application records at the same cutoff. You supply the account mapping, normalized JSON and evidence of any retry.</p>
+ <p>It checks recovered orders and fills. It can’t infer a dispatch from a webhook, reconstruct missing logs or read the teaching format above.</p>
+ <a class="action sub" href="https://order-reliability-sprint-shop.fourthwall.com/products/broker-order-recovery-tester?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=alert_to_order">View the $249 tester</a>
+ <p class="fine">One-time purchase for one team · Python 3.10+</p>
+ <p><a href="https://robbzzilla.github.io/order-reliability-sprint/trade-copier-replay.html">Compare fills across two accounts</a></p>
+ </div>
+</section>
+</main>
+<footer><span>Robert Hampton · Order Reliability Sprint</span><nav aria-label="Other resources"><a href="https://robbzzilla.github.io/order-reliability-sprint/">Order recovery examples</a><a href="https://robbzzilla.github.io/order-reliability-sprint/about.html">About the work</a></nav></footer>
+<script>
+'use strict';
+(() => {
+const $ = id => document.getElementById(id);
+const rec = (account, extra) => ({adapter:'K1', account, reference:account+'7', ...extra});
+const send = (account, attempt) => rec(account,{attempt, at:attempt==='D3'?'09:00:12':'09:00:04'});
+const reply = (account, attempt, order) => rec(account,{attempt, order, status:'accepted'});
+const receipt = (id,at) => ({id,at,alert:'H7',instructions:'plan-12',http_status:202});
+const planned = ['A','B'].map(a => rec(a,{}));
+const base = {
+  example:'Fictional alert trace for teaching only', timezone:'UTC', cutoff:'09:01:00',
+  alert:'H7', instructions:'plan-12', expires:'09:00:30', receipts:[receipt('R1','09:00:00')],
+  policy:'One outbound attempt per planned destination before expiry. No automatic retry.',
+  planned, relay:{A:'deliver 09:00:02',B:'deliver 09:00:02'}, send_log:{A:'complete',B:'complete'},
+  attempts:[send('A','D1'),send('B','D2')],
+  broker_records:[reply('A','D1','X41'), reply('B','D2','X73')]
+};
+const onlyA = {attempts:base.attempts.slice(0,1),broker_records:base.broker_records.slice(0,1)};
+const retry = send('A','D3');
+const cases = [
+ ['expired','Relay expiry',{
+    ...onlyA,receiver_B:'offline',relay:{A:'deliver 09:00:02',B:'expired'}},
+    'Only A reached the broker in this trace',
+    'B’s delivery window closed while its receiver was offline. The complete outbound log shows zero sends for B. The expiry rule worked as specified.',
+    'Check the relay’s expiry record against receiver availability and a complete outbound log for B. A missing broker reply alone would leave the send count open.'],
+ ['gap','Missing send log',{
+    ...onlyA,send_log:{A:'complete',B:'gap'}},
+    'Did B send? The evidence is incomplete',
+    'The receiver logged delivery for B. Its outbound records have a gap. The missing broker reply cannot tell us whether the send happened.',
+    'Request the missing time range for B and a broker lookup using K1, account B and reference B7. A broker match can confirm receipt while the attempt count stays unknown.'],
+ ['repeat','Repeated webhook',{receipts:[receipt('R1','09:00:00'),receipt('R2','09:00:05')]},
+    'Two receipts, one send per account',
+    'Both webhook deliveries carry the same alert ID. Each complete outbound log has one attempt. Each account has one linked broker acknowledgment.',
+    'Confirm that both receipts refer to the same instructions and that H7 is stable across deliveries. Compare the planned destinations with separate, complete outbound records.'],
+ ['retry','Second send',{
+    attempts:[...base.attempts,retry],
+    broker_records:[{...base.broker_records[0],received:'09:00:18'},base.broker_records[1],{...reply('A','D3',null),status:'rejected',received:'09:00:13'}]},
+    'A sent twice. The broker accepted one order for A.',
+    'A’s first acknowledgment arrived after the retry. The second attempt for A7 was rejected. A clean final snapshot would still hide the extra attempt under the agreed single-send rule.',
+    'Compare D1 and D3 at the adapter boundary. They are separate transmissions for the same intent. Keep both broker responses, including the rejection.'],
+ ['other','Wrong account',{
+    broker_records:[base.broker_records[0],{...base.broker_records[1],account:'C'}]},
+    'The reply belongs to a different account',
+    'The second broker record says C. The attempt ID and reference match B’s, but that conflict prevents a match. Receipt for B remains unverified.',
+    'Preserve the conflicting reply for C. Check the account mapping independently and request broker history for B7 in account B before attributing the reply.'],
+ ['offset','Same total, wrong split',{
+    ...onlyA,attempts:[base.attempts[0],retry],broker_records:[base.broker_records[0],reply('A','D3','X44')]},
+    'Two orders, both in A',
+    'The broker acknowledged two orders in total. A had two attempts and B had none. The combined count hides both exceptions.',
+    'Start with the two destinations in the original plan. Count sends for A7 and B7 separately, then map each reply to one specific attempt.'],
+ ['late','Late acknowledgment',{broker_records:[base.broker_records[0],{...base.broker_records[1],received:'09:00:54'}]},
+    'B’s original send reached the broker',
+    'B sent once at 09:00:04. Its acknowledgment came back after the relay window closed but before the review cutoff. It still links to D2. There is no second send in the complete log.',
+    'Separate the send time from the acknowledgment time. Confirm that the delayed response matches adapter K1, account B, reference B7 and the original attempt D2.']
+];
+const matches = (row,plan) => ['adapter','account','reference'].every(k => row[k]===plan[k]);
+function readLane(trace,plan){
+  const account = plan.account;
+  const events = trace.attempts.filter(row => matches(row,plan));
+  const ids = [...new Set(events.map(row=>row.attempt))];
+  const replies = trace.broker_records.filter(row => matches(row,plan) && ids.includes(row.attempt) && row.status==='accepted');
+  const orders = [...new Set(replies.map(row=>row.order))];
+  const conflict = trace.broker_records.some(row => ids.includes(row.attempt) && !matches(row,plan));
+  const complete = trace.send_log[account]==='complete';
+  const expired = trace.relay[account]==='expired';
+  const sending = ids.length>1?'review':!complete?'unknown':ids.length===0?'review':'ok';
+  const result = conflict?'unknown':orders.length>1?'review':orders.length===1?'ok':(complete&&!ids.length?'review':'unknown');
+  return [
+    ['Account',account+' · '+plan.reference, 'K1','ok'],
+    ['Relay',expired?'Expired':'Delivered', expired?trace.expires:trace.relay[account].slice(8),expired?'review':'ok'],
+    ['Outbound',complete?(ids.length===1?'1 send':ids.length+' sends'):'Unknown',
+      complete?(ids.join(' + ')||'Log complete'):'Log gap',sending],
+    ['Broker',conflict?'Conflict':orders.length ? (orders.length===1?'Accepted':'2 accepted') : (complete&&!ids.length?'No send':'Unverified'),
+      conflict?'Check ID':orders.join(' + ')||'No match',result]
+  ];
+}
+const icons = {ok:'M6 11l3.3 3.4L16 7.8',review:'M11 5.6v6.5M11 16v.1',unknown:'M7.7 8.3a3.3 3 0 1 1 5 2.7Q11 12 11 13.2M11 16v.1'};
+function lane(steps){
+  const row = document.createElement('dl');
+  row.className='stage';
+  row.setAttribute('aria-label','Account '+steps[0][1][0]);
+  steps.forEach(([key,value,detail,kind])=>{
+    const col=document.createElement('div');
+    col.innerHTML='<dt></dt><dd><span class="point" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="10.7" fill="currentColor"/><path d="'+icons[kind]+'" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span><span></span><small></small></dd>';
+    const dd=col.querySelector('dd');
+    dd.className=kind;
+    col.querySelector('dt').textContent=key;
+    dd.children[1].textContent=value;
+    dd.lastChild.textContent=detail;
+    row.append(col);
+  });
+  return row;
+}
+const pad = n => String(n+1).padStart(2,'0');
+let active=0,selected;
+function render(i){
+ active=i;
+ const [id,name,delta,answer,why,next]=cases[i];
+ selected={...base,...delta,case:id};
+ const lanes=selected.planned.map(plan=>readLane(selected,plan));
+ const state=lanes.flat().map(row=>row[3]);
+ $('lanes').replaceChildren(...lanes.map(lane));
+ $('topic').textContent=pad(i)+' / '+name+' · '+selected.receipts.length+(selected.receipts.length===1?' receipt':' receipts');
+ $('finding').className='outcome '+(state.includes('review')?'review':state.includes('unknown')?'unknown':'ok');
+ $('answer').textContent=answer;
+ $('why').textContent=why;
+ $('next').textContent=next;
+ $('records').textContent=JSON.stringify(selected,null,2);
+ $('records').scrollTop=0;
+ $('pick').value=id;
+ Array.from($('scenarios').children).forEach((el,n)=>el.setAttribute('aria-pressed',String(i===n)));
+ $('ask').href='mailto:orderreliabilitysprint@gmail.com?subject='+encodeURIComponent('Written adapter scope | '+name)+'&body='+encodeURIComponent('I would like a written scope for one adapter.\r\n\r\nAdapter name and sandbox availability\r\n\r\nOrder problem to reproduce\r\n\r\nFields available after a timeout (names only)\r\n');
+}
+function choose(i){
+ render(i);
+ try{history.replaceState(null,'','#'+cases[i][0])}catch{}
+}
+function locate(){render(Math.max(0,cases.findIndex(c=>'#'+c[0]===location.hash)))}
+cases.forEach(([id,label],i)=>{
+ const b=document.createElement('button');
+ b.type='button';
+ const num=document.createElement('span');
+ num.textContent=pad(i);num.setAttribute('aria-hidden','true');
+ b.append(num,label);
+ b.addEventListener('click',()=>choose(i));
+ $('scenarios').append(b);
+ $('pick').add(new Option(pad(i)+'  '+label,id));
+});
+$('pick').addEventListener('change',()=>choose($('pick').selectedIndex));
+$('download').addEventListener('click',()=>{
+ const a=document.createElement('a');
+ const u=URL.createObjectURL(new Blob([$('records').textContent+'\n'],{type:'application/json'}));
+ a.href=u;
+ a.download='example-h7-'+cases[active][0]+'.json';
+ document.body.append(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(u),1500);
+});
+$('print').addEventListener('click',()=>window.print());
+window.addEventListener('hashchange',()=>{if(cases.some(c=>'#'+c[0]===location.hash)||!location.hash)locate()});
+locate();
+['lab','actions','raw'].forEach(id=>$(id).hidden=false);
+})();
+</script>
+</body>
+</html>
