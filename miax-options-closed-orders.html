@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>MIAX Options closed orders | Five FIX recovery examples</title>
+<meta name="description" content="Try five fictional MIAX Options FOI cases. See why a rejected status query can hide a fill. Download free JSON snapshots and expected results for testing.">
+<link rel="canonical" href="https://robbzzilla.github.io/order-reliability-sprint/miax-options-closed-orders.html">
+<meta property="og:title" content="Can “unknown order” erase a fill?"><meta property="og:type" content="website"><meta property="og:description" content="Five fictional MIAX Options FIX examples, three free JSON inputs and the expected results."><meta property="og:url" content="https://robbzzilla.github.io/order-reliability-sprint/miax-options-closed-orders.html"><meta property="og:image" content="https://robbzzilla.github.io/order-reliability-sprint/previews/miax-options-closed-orders.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="A fictional app shows zero filled after a status rejection. The matched order record shows all six contracts filled."><meta name="twitter:card" content="summary_large_image"><style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#132e32;--deep:#063f3a;--teal:#006755;--green:#087765;--paper:#f4f6f1;--line:#cedbd4;--muted:#4a6263;--rust:#9d3918;--mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;font:100%/1.52 system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--paper)}
+body,h1,h2,h3,p{margin:0}main,body>header,footer{width:min(70rem,100% - 2.5rem);margin:auto}a{color:var(--teal);text-decoration-thickness:.08em;text-underline-offset:.17em}a:hover{text-decoration-thickness:.14em}a:focus-visible,summary:focus-visible{outline:.2rem solid #074cba;outline-offset:.2rem}code,.mono,.eyebrow{font-family:var(--mono)}p+p{margin-top:.7rem}
+body>header{display:flex;align-items:center;justify-content:space-between;padding:1.15rem 0;border-bottom:1px solid var(--line);gap:1rem}.brand,.skip{text-decoration:none;font-weight:710;font-size:.94rem;letter-spacing:-.02em;display:flex;align-items:center;gap:.6rem;color:var(--deep)}.brand svg{width:1.9rem;height:1.9rem;flex:none}.skip{color:var(--teal);font-size:.88rem}.skip:hover,.brand:hover{text-decoration:underline}
+.intro{display:grid;grid-template-columns:1fr 17.5rem;align-items:center;gap:2.7rem;padding:2.3rem 0 2rem}.eyebrow{font-size:.76rem;letter-spacing:.078em;font-weight:700;line-height:1.45;text-transform:uppercase;color:var(--teal)}
+h1{font-size:clamp(2.05rem,4.25vw,3.7rem);font-weight:740;letter-spacing:-.053em;line-height:1.07;max-width:23ch;margin:.53rem 0 .72rem;text-wrap:balance}
+@media(min-width:20rem){h1 span{white-space:nowrap}}.intro p{font-size:1.04rem;color:var(--muted);max-width:62ch}
+.dates{align-self:center;padding:1.1rem 0 1.1rem 1.4rem;border-left:3px solid #78b6a3;font-size:.875rem;color:var(--muted)}
+.dates b{display:block;font-size:1.01rem;color:var(--ink);margin:.15rem 0}.dates p{font-size:.89rem;margin-top:.38rem}
+h2,.case h3{font-size:clamp(1.35rem,2.25vw,1.87rem);line-height:1.16;letter-spacing:-.036em}
+.lab{border:1px solid #becfc6;background:white;border-radius:1rem;overflow:clip;box-shadow:0 .3rem .85rem #153d3510}
+.caseNav{display:grid;grid-template-columns:repeat(5,1fr);background:#e6ece8;border-bottom:1px solid #b8cec3;gap:1px}
+.caseNav a{background:#f6f9f6;display:flex;gap:.6rem;align-items:center;padding:1rem .9rem;font-weight:670;font-size:.9rem;text-decoration:none;color:var(--ink);line-height:1.3;letter-spacing:-.015em}
+.caseNav span{font:650 .83rem/1 var(--mono);color:var(--teal)}
+.caseNav a:hover{background:#e4f2ed}.caseNav [aria-current],.caseNav [aria-current]:hover{background:var(--deep);color:white}.caseNav [aria-current] span{color:#9dedcf}.caseNav a:focus-visible{outline-offset:-.24rem;outline-color:#298ae7}
+.case{padding:clamp(1.15rem,2.6vw,2rem);scroll-margin-top:1rem}.case+.case{border-top:1px solid var(--line)}.case h3{margin:.22rem 0 1.2rem}
+.compare{display:grid;grid-template-columns:1fr 1.12fr;gap:clamp(1rem,3.5vw,3rem)}
+.evidence{display:grid;align-content:start;gap:1.2rem}.evidence section{position:relative;padding-left:1.7rem}
+.evidence section:before{content:"";position:absolute;left:0;top:.43rem;width:.6rem;height:.6rem;border:2px solid var(--teal);border-radius:50%;background:#fff;z-index:1}
+.evidence section:first-child:after{content:"";position:absolute;left:.39rem;top:.8rem;height:calc(100% + 1.25rem);border-left:1px solid #8baea0}
+.evidence p{font-size:.94rem;color:#3e5658;margin:.22rem 0 0}.fields{display:flex;flex-wrap:wrap;gap:.38rem;margin:.47rem 0}.fields code{padding:.16rem .4rem;background:#edf1ef;border:1px solid #d8e1db;border-radius:.28rem;display:block;font-size:.89rem;color:#173f40;font-weight:600}
+.snapshot{align-self:start;padding:1.1rem 1.25rem;background:#f5f8f5;border:1px solid #dae5df;border-radius:.72rem}
+.snaphead,.barrow{display:flex;justify-content:space-between;align-items:center;gap:.65rem;flex-wrap:wrap}.snaphead{font-size:.8rem;font-weight:640;color:var(--muted)}
+.metric{margin-top:.77rem;color:var(--teal)}.snaphead+.metric{color:var(--rust)}.metric>div:first-child{display:flex;justify-content:space-between;align-items:baseline;gap:.32rem;flex-wrap:wrap}.metric b{font-size:.93rem}
+.metric strong{font-size:.95rem;font-family:var(--mono);overflow-wrap:anywhere}
+.bar{flex:1;display:grid;grid-template-columns:repeat(6,1fr);gap:.2rem;min-width:4rem}.bar i{height:.78rem;border:1px solid #b5c6be;border-radius:.17rem;background:white}.bar .on{background:currentColor;border-color:currentColor}.metric .barrow{display:flex;align-items:center;margin:.33rem 0 .1rem;font-size:.85rem;font-weight:650}.metric small{font-size:.8rem;color:var(--muted)}.metric+.metric{margin-top:.85rem;padding-top:.85rem;border-top:1px solid var(--line)}.unknown{font-size:1.25rem;font-weight:700;margin:.45rem 0;color:var(--rust)}
+.verdict{margin-top:1.35rem;display:flex;align-items:baseline;gap:.85rem;background:#e8f5ed;padding:1rem 1.1rem;border-radius:.5rem;line-height:1.45;font-size:.965rem;color:#0b423a}.verdict b{white-space:nowrap}.hold{background:#fff3dc;color:#663a0e}
+.labnote{font-size:.86rem;line-height:1.48;color:var(--muted);padding:.8rem .16rem 0}.labnote a{font-weight:600}
+#files{margin:2.6rem 0 2rem;scroll-margin-top:1.2rem}#files>p{margin:.55rem 0 1.1rem;max-width:80ch;color:var(--muted)}
+.downloads,.offers{display:grid;gap:.95rem;grid-template-columns:repeat(3,minmax(0,1fr))}.pack{display:flex;flex-direction:column;gap:.42rem;border-radius:.68rem;background:white;border:1px solid var(--line);padding:1.12rem 1.18rem}
+.pack h3,.offers h3{font-size:1.13rem;letter-spacing:-.027em;line-height:1.25}.pack p,.offers p{font-size:.93rem;color:var(--muted)}.pack strong{font-family:var(--mono);font-size:.8rem;margin-top:auto;color:var(--rust);padding:.45rem 0}.pack.ok strong{color:var(--teal)}
+.pack a{display:flex;justify-content:space-between;gap:.32rem;align-items:center;border-top:1px solid var(--line);padding:.74rem 0 0;font-weight:700;font-size:.94rem}.pack a span{font-size:1.1rem}
+details{border-bottom:1px solid var(--line);padding:1rem .06rem;font-size:.94rem}
+summary{cursor:pointer;font-weight:680;color:var(--teal)}details p,details ol,details ul{margin:.61rem 0 0;max-width:83ch}details code{font-size:.91em;overflow-wrap:anywhere}li+li{margin-top:.45rem}ol,ul{padding-left:1.5rem}pre{font-size:.89rem;background:var(--ink);color:#f2f7f1;padding:1rem;border-radius:.53rem;white-space:pre-wrap;overflow-wrap:anywhere}
+.offers{grid-template-columns:1fr 1fr;gap:0;background:var(--deep);color:white;border-radius:.87rem;padding:1.6rem 0}.offers>section{padding:0 clamp(1.1rem,2.3vw,1.8rem);display:flex;flex-direction:column;align-items:flex-start;gap:.68rem}.offers section+section{border-left:1px solid #52857d}.offers p{color:#e3f0e9;margin:0 0 .36rem}.offers a{margin-top:auto;display:inline-flex;align-items:center;min-height:2.78rem;font-size:.946rem;color:#073e33;background:#a4efc9;text-decoration:none;font-weight:700;border-radius:.45rem;padding:.61rem 1rem}.offers a:hover{background:#dcffe7}.offers a:focus-visible{outline-color:white}.offers section+section a{background:transparent;border:1px solid #bbe0cd;color:#fff}.offers section+section a:hover{background:#19564f}
+footer{font-size:.88rem;color:var(--muted);padding:1.6rem 0 2.15rem}footer p{max-width:90ch}footer a{font-weight:600}footer nav{display:flex;flex-wrap:wrap;gap:.65rem 1.5rem;margin-top:1rem}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:59rem){.intro{gap:1.35rem;grid-template-columns:1fr 15rem}.caseNav a{display:block;font-size:.84rem;padding:.73rem}.caseNav span{display:block;margin-bottom:.3rem}.compare{grid-template-columns:1fr 1fr}.snapshot{padding:1rem}.downloads{gap:.62rem}.pack{padding:.95rem}.verdict{display:block}.verdict b{display:block;margin-bottom:.18rem}}
+@media(max-width:45rem){body>header,main,footer{width:calc(100% - 1.55rem)}body>header{gap:.6rem;padding:.95rem 0}.brand,.skip{font-size:.83rem}.brand svg{width:1.6rem;height:1.6rem}.intro,.compare,.offers,.downloads{grid-template-columns:1fr}.intro{padding:1.55rem .18rem 1.15rem;gap:1rem}.intro h1{font-size:clamp(1.99rem,8vw,2.9rem)}.intro p{font-size:.98rem}.dates{border-width:2px;padding:.18rem .7rem}.dates b,.dates p{display:block;font-size:.85rem}.dates p{margin-top:.27rem}.dates br{display:none}.caseNav{grid-template-columns:repeat(6,1fr)}.caseNav a{grid-column:span 2;font-size:.8rem;line-height:1.18;padding:.72rem .53rem;min-height:2.8rem}.caseNav span{display:inline-block;margin:0 .27rem 0 0;font-size:.7rem}.caseNav a:nth-last-child(-n+2){grid-column:span 3}.case h3{font-size:1.4rem;margin-bottom:.85rem}.evidence{gap:.97rem}.evidence section:first-child:after{height:calc(100% + 1rem)}.case{padding:1.06rem .88rem}.snapshot{padding:.85rem;order:-1}.metric b,.metric strong{font-size:.89rem}.pack{padding:1.1rem}.offers{padding:1.25rem}.offers section{padding:0}.offers section+section{margin-top:1.3rem;padding:1.3rem 0 0;border-left:0;border-top:1px solid #52857d}.verdict{padding:.9rem;font-size:.92rem}.labnote{font-size:.82rem}}
+@media(max-width:22.5rem){.caseNav a{font-size:.76rem;padding:.65rem .38rem}.brand{max-width:11rem}h1{overflow-wrap:anywhere}.evidence section{padding-left:1.25rem}.eyebrow{font-size:.71rem}.labnote{padding:.6rem .1rem}.bar{min-width:2.7rem}.snapshot{padding:.8rem .67rem}}
+@media print{details:not([open]){display:none}footer:before{content:"https://robbzzilla.github.io/order-reliability-sprint/miax-options-closed-orders.html";display:block;overflow-wrap:anywhere;font-size:9pt;margin-bottom:.5rem}body>header,.caseNav,.skip,.offers,.bar,.downloads a,footer nav,.labnote a{display:none}main,footer{width:100%}.lab{overflow:visible;box-shadow:none}.case,.case[hidden]{display:block!important;break-inside:avoid;border-top:1px solid #999;padding:1rem .6rem}.compare{grid-template-columns:1fr 1.12fr;gap:1rem}body,.intro p,.evidence p,.case h3,.verdict,.snapshot{color:#111;background:white;font-size:10pt}.case h3{font-size:14pt;margin-bottom:.6rem}.snapshot{padding:.6rem}h1{font-size:21pt}.intro{padding:0 0 .65rem;grid-template-columns:1fr 14rem}.verdict{padding:.3rem 0;margin-top:.35rem}.metric+.metric{padding-top:.3rem;margin-top:.3rem}.metric{margin-top:.32rem}.downloads{grid-template-columns:1fr 1fr 1fr}.downloads,.pack,details,footer{break-inside:avoid}.pack{padding:.62rem}#files{margin-top:1rem}a{color:#111}}
+</style>
+</head>
+<body>
+<header>
+<a class="brand" href="https://robbzzilla.github.io/order-reliability-sprint/"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none"><rect width="32" height="32" rx="7" fill="#05493f"/><path d="M6 10h20M6 16h9m-9 6h7" stroke="#e8fff0" stroke-width="2.2"/><path d="M17 20l3 3 6-7" stroke="#97efbe" stroke-width="2.5"/></svg>Order Reliability Sprint</a>
+<a class="skip" href="#files">Free test files <span aria-hidden="true">↓</span></a>
+</header>
+<main>
+<div class="intro">
+<div>
+<div class="eyebrow">MIAX Options · FIX Order Interface</div>
+<h1>Can <span>“unknown order”</span> erase a fill?</h1>
+<p>No. The reply belongs to a later request. Try five fictional cases to see what your app should preserve.</p>
+</div>
+<aside class="dates" aria-label="MIAX Options schedule">
+<b>FTB2 test target · Jan 8, 2027</b>
+<b>Production target · Late Feb 2027</b>
+<p><a href="https://www.miaxglobal.com/alert/2026/12/22/miax-options-exchange-roll-out-schedule-and-updated-interface">December 22 notice</a> · Verify your session’s rollout before testing.</p>
+</aside>
+</div>
+<section class="lab" aria-labelledby="cases">
+<h2 class="sr" id="cases">Five fictional order histories</h2>
+<nav class="caseNav" aria-label="Choose a fictional case">
+<a href="#filled"><span>01</span>Filled before query</a>
+<a href="#canceled"><span>02</span>Canceled after two</a>
+<a href="#rejected"><span>03</span>Rejected at entry</a>
+<a href="#live"><span>04</span>Still working</a>
+<a href="#unknown"><span>05</span>No matching record</a>
+</nav>
+<div id="selection" class="sr" aria-live="polite" aria-atomic="true"></div>
+<article class="case" id="filled" aria-labelledby="h-filled">
+<div class="eyebrow">Case 01 / 05 · M601 · 6 contracts</div>
+<h3 id="h-filled">All six filled. The app shows zero.</h3>
+<div class="compare">
+<div class="evidence">
+<section><b>Order evidence</b><p>Executions F11 and F12 account for four and two contracts. A matching report confirms the order filled.</p></section>
+<section><b>Order status request</b><div class="fields" aria-label="Selected FIX fields"><code>35=8</code><code>20=3</code><code>39=8</code><code>103=5</code></div><p>The status response says unknown order. It cannot tell us which terminal state came first.</p></section>
+</div>
+<div class="snapshot">
+<div class="snaphead"><span>At the same cutoff</span><span class="mono">M601</span></div>
+<div class="metric"><div><b>Faulty app</b><strong>Rejected</strong></div>
+<div class="barrow"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><span>0 of 6 filled</span></div>
+<small>No executions recorded</small></div>
+<div class="metric"><div><b>Verified order</b><strong>Filled</strong></div>
+<div class="barrow"><div class="bar" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div><span>6 of 6 filled</span></div>
+<small>F11 × 4  +  F12 × 2</small></div>
+</div></div>
+<p class="verdict"><b>Expected behavior</b><span>Keep both executions. Record the rejected status request separately so it cannot overwrite the six filled contracts.</span></p>
+</article>
+<article class="case" id="canceled" aria-labelledby="h-canceled">
+<div class="eyebrow">Case 02 / 05 · M602 · 6 contracts</div>
+<h3 id="h-canceled">Two fill and the other four are canceled</h3>
+<div class="compare">
+<div class="evidence">
+<section><b>Order evidence</b><p>Execution F21 accounts for two contracts. A matched cancellation closes the remaining four. No replacement was accepted.</p></section>
+<section><b>Late cancel/replace</b><div class="fields" aria-label="Selected FIX fields"><code>35=9</code><code>434=2</code><code>102=1</code></div><p>The attempt to replace a closed order is rejected as unknown. The app incorrectly reopens the remainder.</p></section>
+</div>
+<div class="snapshot">
+<div class="snaphead"><span>At the same cutoff</span><span class="mono">M602</span></div>
+<div class="metric"><div><b>Faulty app</b><strong>Partially filled</strong></div>
+<div class="barrow"><div class="bar" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div><span>2 of 6 filled</span></div>
+<small>F21 × 2</small></div>
+<div class="metric"><div><b>Verified order</b><strong>Canceled</strong></div>
+<div class="barrow"><div class="bar" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div><span>2 of 6 filled</span></div>
+<small>F21 × 2</small></div>
+</div></div>
+<p class="verdict"><b>Expected behavior</b><span>Keep the two filled contracts and the cancellation. Matching totals alone would miss that the app shows the remainder as working.</span></p>
+</article>
+<article class="case" id="rejected" aria-labelledby="h-rejected">
+<div class="eyebrow">Case 03 / 05 · M603 · 6 contracts</div>
+<h3 id="h-rejected">The original order was rejected at entry</h3>
+<div class="compare">
+<div class="evidence">
+<section><b>Order evidence</b><p>An independent response confirms the original six-contract order was rejected. No executions followed.</p></section>
+<section><b>Late cancel</b><div class="fields" aria-label="Selected FIX fields"><code>35=9</code><code>434=1</code><code>102=1</code></div><p>The cancel request for the closed order gets an unknown-order response. The app mistakes the request for a completed cancellation.</p></section>
+</div>
+<div class="snapshot">
+<div class="snaphead"><span>At the same cutoff</span><span class="mono">M603</span></div>
+<div class="metric"><div><b>Faulty app</b><strong>Canceled</strong></div>
+<div class="barrow"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><span>0 of 6 filled</span></div>
+<small>No executions recorded</small></div>
+<div class="metric"><div><b>Verified order</b><strong>Rejected</strong></div>
+<div class="barrow"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><span>0 of 6 filled</span></div>
+<small>No executions recorded</small></div>
+</div></div>
+<p class="verdict"><b>Expected behavior</b><span>Preserve the initial rejection reason with the original order. Record this later cancel rejection on the cancel request.</span></p>
+</article>
+<article class="case" id="live" aria-labelledby="h-live">
+<div class="eyebrow">Case 04 / 05 · M604 · 6 contracts</div>
+<h3 id="h-live">A failed cancel leaves four contracts working</h3>
+<div class="compare">
+<div class="evidence">
+<section><b>Order evidence</b><p>Execution F41 fills two contracts. A cancel is rejected while the original order is live.</p></section>
+<section><b>Live-order cancel reject</b><div class="fields" aria-label="Selected FIX fields"><code>35=9</code><code>434=1</code></div><p>A separate matched readback confirms two filled and four still open at the cutoff. The cancel reason is omitted from this illustration.</p></section>
+</div>
+<div class="snapshot">
+<div class="snaphead"><span>At the same cutoff</span><span class="mono">M604</span></div>
+<div class="metric"><div><b>Faulty app</b><strong>Canceled</strong></div>
+<div class="barrow"><div class="bar" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div><span>2 of 6 filled</span></div>
+<small>F41 × 2</small></div>
+<div class="metric"><div><b>Verified order</b><strong>Partially filled</strong></div>
+<div class="barrow"><div class="bar" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div><span>2 of 6 filled</span></div>
+<small>F41 × 2</small></div>
+</div></div>
+<p class="verdict"><b>Expected behavior</b><span>Keep the open remainder confirmed by the readback. A rejected cancel cannot establish that the order closed.</span></p>
+</article>
+<article class="case" id="unknown" aria-labelledby="h-unknown">
+<div class="eyebrow">Case 05 / 05 · M605 · 6 contracts</div>
+<h3 id="h-unknown">The only fill belongs to another order</h3>
+<div class="compare">
+<div class="evidence">
+<section><b>Order evidence</b><p>The status request concerns M605. An earlier fill belongs to M650. No verified snapshot or retry record for M605 is available.</p></section>
+<section><b>Order status request</b><div class="fields" aria-label="Selected FIX fields"><code>35=8</code><code>20=3</code><code>39=8</code><code>103=5</code></div><p>The status response reports unknown order. A similar identifier on an unrelated fill gives no evidence about M605.</p></section>
+</div>
+<div class="snapshot">
+<div class="snaphead"><span>Evidence check</span><span class="mono">M605</span></div>
+<p class="unknown">Fill count unknown</p><ul><li>Order snapshot missing</li><li>Application snapshot missing</li><li>Retry history missing</li></ul>
+</div></div>
+<p class="verdict hold"><b>Keep in review</b><span>Hold the case for review. Ask for a matching order history, the application snapshot at the same cutoff and evidence of any second submission. Do not infer zero fills.</span></p>
+</article>
+</section>
+<p class="labnote">Each case shows selected FIX fields and a fictional outcome. In cases 01–04 the records cover the full period through the cutoff and show no resubmission or later correction. <a href="#tags">Read the fields</a> or print this page for all five cases.</p>
+<section id="files" aria-labelledby="filesHeading">
+<h2 id="filesHeading">Run the same cases in your test suite</h2>
+<p>Download any of the three free JSON files. Each pairs the expected order with the application record at the same cutoff. The results below come from the offline Broker Order Recovery Tester.</p>
+<div class="downloads">
+<section class="pack">
+<h3>Four faulty records</h3>
+<p>Cases 01–04 reproduce the four incorrect states. Three still have the right fill totals.</p>
+<strong>4 REVIEW · exit 1</strong>
+<a href="examples/miax-options/miax-regressions.json" download="miax-regressions.json">Faulty JSON <span aria-hidden="true">↓</span></a>
+</section>
+<section class="pack ok">
+<h3>Four corrected records</h3>
+<p>The application now matches each verified order, including both executions in the first case.</p>
+<strong>4 PASS · exit 0</strong>
+<a href="examples/miax-options/miax-corrected.json" download="miax-corrected.json">Corrected JSON <span aria-hidden="true">↓</span></a>
+</section>
+<section class="pack">
+<h3>Missing evidence</h3>
+<p>Case 05 keeps both snapshots and the retry flag unknown. A blank record must never imply zero fills.</p>
+<strong>1 REVIEW · exit 1</strong>
+<a href="examples/miax-options/miax-missing.json" download="miax-missing.json">Missing evidence JSON <span aria-hidden="true">↓</span></a>
+</section>
+</div>
+<details id="run">
+<summary>How to run the files and interpret the results</summary>
+<p>Use the snapshots as examples in your own tests. If you own the tester, save the three JSON files beside <code>check_recovery.py</code>. Run each command separately with Python 3.10 or later.</p>
+<pre><code>python check_recovery.py miax-regressions.json
+python check_recovery.py miax-corrected.json
+python check_recovery.py miax-missing.json</code></pre>
+<p>For cases 01–04, the tester should flag each state mismatch in the faulty file. Only case 01 should also flag missing executions F11 and F12. In case 05, both snapshots and the resubmission flag are <code>null</code>. A review is the expected result.</p>
+<p>The tester compares normalized snapshots. Your team maps requests to orders, checks sequence, replacements and corrections, and confirms the cutoff. Passing snapshots cannot establish how the app behaved between records. These JSON files contain no wire messages.</p>
+</details>
+<details id="tags">
+<summary>How to read the FIX fields</summary>
+<p>After the announced change, a status query on a closed order can produce <code>35=8</code> (execution report), <code>20=3</code> (status), <code>39=8</code> (rejected) and <code>103=5</code> (unknown order). Use the matched earlier evidence to distinguish a fill, a cancellation and an order rejected at entry.</p>
+<p>A cancel reject uses <code>35=9</code>. The field <code>434=1</code> refers to a cancel and <code>434=2</code> to a cancel/replace. For a closed order, look for <code>102=1</code> (unknown order). A live order remains open when its cancel is rejected. Check for subsequent fills and other changes.</p>
+<p>See <a href="https://www.miaxglobal.com/FIX_Order_Interface_FOI_v2.7b.pdf">FOI v2.7b, sections 5.9 and 5.11 (PDF)</a> and the <a href="https://www.miaxglobal.com/markets/us-options/miax-options/interface-specifications">current specification list</a>. The separate optional precision change is outside this exercise.</p>
+</details>
+</section>
+<aside class="offers" aria-label="Paid engineering options">
+<section>
+<h3>Check your own snapshots</h3>
+<p>The Broker Order Recovery Tester compares the two snapshots in each JSON case locally in Python 3.10+. One team can use it in offline tests or continuous integration.</p>
+<a href="https://order-reliability-sprint-shop.fourthwall.com/products/broker-order-recovery-tester?utm_source=github_pages&amp;utm_medium=example&amp;utm_campaign=miax_closed_orders">Get the tester · $249 USD</a>
+</section>
+<section>
+<h3>Rehearse one adapter</h3>
+<p>Agree on four scenarios in writing. The ten business days start once the scope is approved and all agreed sandbox results or redacted records are in hand.</p>
+<a href="https://robbzzilla.github.io/order-reliability-sprint/#review-scope">Written review · $2,500 USD</a>
+</section>
+</aside>
+</main>
+<footer>
+<p>Independent engineering examples from Order Reliability Sprint. No exchange affiliation or live connection. The page takes no order data. The member owns conformance testing and the release decision.</p>
+<nav aria-label="Other examples"><a href="https://robbzzilla.github.io/order-reliability-sprint/broker-fill-converter.html">Prepare fill snapshots</a><a href="https://robbzzilla.github.io/order-reliability-sprint/trade-copier-replay.html">Compare two accounts</a><a href="https://robbzzilla.github.io/order-reliability-sprint/">See the tester report</a></nav>
+</footer>
+<script>
+(function(){
+  const links = Array.from(document.querySelectorAll('.caseNav a'));
+  const cards = Array.from(document.querySelectorAll('.case'));
+  const nav = document.querySelector('.caseNav');
+  function select(scroll) {
+    const id = location.hash.slice(1);
+    const hit = cards.find(card => card.id === id);
+    const current = hit || (id && cards.find(card => !card.hidden)) || cards[0];
+    const selection = document.getElementById('selection');
+    const headline = current.querySelector('h3').textContent;
+    if (selection.textContent !== headline) selection.textContent = headline;
+    cards.forEach(card => { card.hidden = card !== current; });
+    links.forEach(link => {
+      if (link.hash === '#' + current.id) link.setAttribute('aria-current','true');
+      else link.removeAttribute('aria-current');
+    });
+    if (id === 'tags' || id === 'run') document.getElementById(id).open = true;
+    if (hit && scroll && nav.getBoundingClientRect().top < 0) nav.scrollIntoView({block:'start'});
+  }
+  links.forEach(link => link.addEventListener('click',event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    if (location.hash === link.hash) { event.preventDefault(); select(true); return; }
+    if (location.protocol === 'https:' || location.protocol === 'http:') {
+      try { history.pushState(null,'',link.hash); } catch (_) { return; }
+      event.preventDefault();
+      select(true);
+    }
+  }));
+  select(true);
+  addEventListener('hashchange',() => select(true));
+  addEventListener('pageshow',() => select(true));
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "cases": [
+    {
+      "case_id": "M605-unknown",
+      "ordered_quantity": 6,
+      "expected": null,
+      "observed": null,
+      "resubmitted": null
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "cases": [
+    {
+      "case_id": "M601-filled",
+      "ordered_quantity": 6,
+      "expected": {
+        "broker_order_id": "M601",
+        "state": "FILLED",
+        "fills": [
+          {
+            "execution_id": "F11",
+            "quantity": 4
+          },
+          {
+            "execution_id": "F12",
+            "quantity": 2
+          }
+        ]
+      },
+      "observed": {
+        "broker_order_id": "M601",
+        "state": "REJECTED",
+        "fills": []
+      },
+      "resubmitted": false
+    },
+    {
+      "case_id": "M602-canceled",
+      "ordered_quantity": 6,
+      "expected": {
+        "broker_order_id": "M602",
+        "state": "CANCELED",
+        "fills": [
+          {
+            "execution_id": "F21",
+            "quantity": 2
+          }
+        ]
+      },
+      "observed": {
+        "broker_order_id": "M602",
+        "state": "PARTIALLY_FILLED",
+        "fills": [
+          {
+            "execution_id": "F21",
+            "quantity": 2
+          }
+        ]
+      },
+      "resubmitted": false
+    },
+    {
+      "case_id": "M603-rejected",
+      "ordered_quantity": 6,
+      "expected": {
+        "broker_order_id": "M603",
+        "state": "REJECTED",
+        "fills": []
+      },
+      "observed": {
+        "broker_order_id": "M603",
+        "state": "CANCELED",
+        "fills": []
+      },
+      "resubmitted": false
+    },
+    {
+      "case_id": "M604-live",
+      "ordered_quantity": 6,
+      "expected": {
+        "broker_order_id": "M604",
+        "state": "PARTIALLY_FILLED",
+        "fills": [
+          {
+            "execution_id": "F41",
+            "quantity": 2
+          }
+        ]
+      },
+      "observed": {
+        "broker_order_id": "M604",
+        "state": "CANCELED",
+        "fills": [
+          {
+            "execution_id": "F41",
+            "quantity": 2
+          }
+        ]
+      },
+      "resubmitted": false
+    }
+  ]
+}
