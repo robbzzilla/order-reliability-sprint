@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Can these CSVs match by fill? Free broker and journal header check</title>
+<meta name="description" content="Check two CSV header rows for execution IDs, dates, quantities and fees before comparing a broker export with your trading journal. Free, local and no sign-in.">
+<link rel="canonical" href="https://robbzzilla.github.io/order-reliability-sprint/fill-header-check.html">
+<style>
+:root{--ink:#153634;--green:#005e53;--paper:#f6f7f3;--muted:#435e5b;--line:#cad8d2;--rust:#9a3416;--gold:#7d4807;--soft:#dff3eb}
+*{box-sizing:border-box}
+body{color:var(--ink);background:var(--paper);margin:0 auto;padding:0 clamp(1rem,4vw,3rem);max-width:76rem;font:1rem/1.5 system-ui,sans-serif}
+a{color:var(--green);font-weight:650;text-underline-offset:.22em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid #005fbc;outline-offset:3px}
+header,footer,.line,.actions,.nav{display:flex;align-items:center;justify-content:space-between;gap:.65rem 1rem;flex-wrap:wrap}
+header,footer{padding:1.1rem 0;font-size:.93rem}
+header{border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:.6rem;font-weight:770;text-decoration:none;color:var(--ink)}
+.brand svg{width:1.65rem;height:1.65rem}
+main{margin:2rem 0}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 19rem;align-items:center;gap:2rem;margin:0 0 1.6rem}
+.eyebrow{font-size:.78rem;letter-spacing:.13em;text-transform:uppercase;font-weight:750;color:var(--green);margin:0}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:clamp(2rem,4vw,3.25rem);line-height:1.07;letter-spacing:-.05em;margin:.55rem 0 .75rem;text-wrap:balance}
+h2{font-size:1.22rem;line-height:1.25;letter-spacing:-.02em}
+.hero p:last-child{max-width:59ch;color:var(--muted);font-size:1.07rem}
+figure{display:grid;grid-template-columns:auto 3.1rem 1fr;align-items:center;border-radius:.9rem;padding:1.12rem;background:#123e39;color:white}
+figure svg{height:4rem;width:100%}
+.tickets{display:grid;gap:.42rem}
+.ticket{font:650 .85rem/1.45 ui-monospace,monospace;border-radius:.26rem;background:#ecfaf6;color:#153634;text-align:center;padding:.28rem .4rem}
+.order{background:#ffdc92}
+figcaption{grid-column:1/-1;font-size:.82rem;text-align:center;margin-top:.75rem;color:#e2f1e9}
+.workspace{background:white;border:1px solid var(--line);border-radius:1rem;padding:clamp(1rem,2.5vw,1.7rem);box-shadow:0 3px 7px #17342c04}
+.nav{justify-content:flex-start;gap:.48rem}
+button,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:2.75rem;background:#fff;border:1px solid #9bb3ab;border-radius:.5rem;padding:.5rem .9rem;font-size:.92rem;font-weight:650}
+button:hover{background:#ecf5ef;border-color:#376960}
+button[aria-pressed=true],.primary{background:var(--green);color:white;border-color:var(--green)}
+.primary:hover,button[aria-pressed=true]:hover{background:#104641}
+#hint,.muted,small,details{font-size:.93rem;color:var(--muted)}
+#hint{margin:.92rem 0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+label{min-width:0;display:block;font-weight:650}
+textarea{display:block;background:#f8faf8;resize:vertical;width:100%;font: .94rem/1.5 ui-monospace,monospace;min-height:5.8rem;padding:.62rem .7rem;margin-top:.32rem;border:1px solid #92a9a3;border-radius:.4rem;overflow-wrap:anywhere;tab-size:2}
+textarea[readonly]{background:#f1f5f3;border-color:#d0ddd8}
+textarea[aria-invalid=true]{border-color:var(--rust)}
+.errors{color:var(--rust);font-size:.92rem;font-weight:600;display:block}
+.errors:not(:empty){margin-top:.38rem}
+.actions{justify-content:flex-start;gap:.6rem;margin-top:.9rem}
+#report{scroll-margin-top:1.5rem}
+.ribbon{margin:1.2rem 0 0;display:flex;align-items:baseline;gap:.46rem 1rem;justify-content:space-between;flex-wrap:wrap;padding:1rem 1.2rem;border-radius:.55rem .55rem 0 0;background:var(--soft);color:#104a41}
+.ribbon[data-tone=stop]{background:#fff0e8;color:#852e15}
+.ribbon[data-tone=map]{background:#fff4d8;color:#6e430c}
+#count{font-size:.91rem;font-weight:650}
+#next{flex-basis:100%;max-width:91ch}
+.row{display:grid;grid-template-columns:1fr 1.25fr 1.25fr 2.15fr;gap:.9rem;padding:.8rem .3rem;align-items:start;border-bottom:1px solid var(--line);font-size:.94rem}
+.row>*{min-width:0;overflow-wrap:anywhere}
+.row .label{font-weight:710}
+.heads{line-height:1.3;color:var(--muted);font-size:.83rem;font-weight:680;padding:.82rem .3rem;background:#f8faf8}
+code{font: .93em/1.5 ui-monospace,monospace;overflow-wrap:anywhere}
+.bad{color:var(--rust);font-weight:680}
+.warn{color:var(--gold);font-weight:650}
+.ok{color:var(--green)}
+.sc{display:block;font:600 .78rem/1.5 system-ui,sans-serif;margin:0 0 .08rem}
+.mobile{display:none}
+#extras:not(:empty){margin-top:.88rem;font-size:.92rem;overflow-wrap:anywhere}
+.support{display:grid;grid-template-columns:1.2fr 1fr;gap:1.5rem;margin:1.5rem 0;line-height:1.6}
+.support p,details p{margin:.6rem 0 0}
+.support article{padding:1.45rem;border-radius:.8rem;background:#e7efea}
+.support section{padding:.95rem .25rem}
+ul{padding-left:1.3rem;margin:.7rem 0 0}
+li+li{margin-top:.4rem}
+summary{cursor:pointer;min-height:2.5rem;font-weight:700;color:var(--green)}
+footer{border-top:1px solid var(--line);margin-top:1.4rem;color:var(--muted)}
+[hidden]{display:none!important}
+@media(max-width:56rem){.hero{grid-template-columns:minmax(0,1fr) 16.5rem;gap:1rem}figure{padding:.86rem;grid-template-columns:auto 2rem 1fr}.ticket{font-size:.75rem}.row{grid-template-columns:1fr 1.25fr 1.25fr 1.7fr;gap:.68rem}}
+@media(max-width:45rem){
+header,footer{font-size:.86rem;padding:.9rem 0}
+main{margin:1.35rem 0}
+.hero,.pair,.support{grid-template-columns:minmax(0,1fr);gap:.95rem}
+.hero p:last-child{font-size:1rem}
+figure{grid-template-columns:auto 2.2rem auto 1fr;padding:.7rem;gap:.18rem}
+figure svg{height:3.25rem}
+figcaption{grid-column:auto;margin:0;font-size:.78rem;padding-left:.3rem;text-wrap:balance}
+.ticket{font-size:.74rem;padding:.2rem .3rem}
+.nav{display:grid;grid-template-columns:1fr 1fr;align-items:stretch}
+button{padding:.5rem .35rem;font-size:.88rem}
+textarea{font-size:1rem;min-height:7.4rem}
+.row{grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem .85rem;font-size:.94rem;padding:.9rem 0}
+.heads{display:none}
+.mobile{display:block;font:600 .77rem/1.35 system-ui,sans-serif;color:var(--muted)}
+.row .label,.row .note{grid-column:1/-1}
+.ribbon{padding:.9rem}
+.support{gap:.65rem}
+.support article{padding:1.1rem}
+}
+@media(max-width:21rem){figure{grid-template-columns:auto 2.2rem 1fr}figcaption{grid-column:1/-1}.nav,.row{grid-template-columns:1fr}}
+@media print{body{background:white;color:black}.nav,button,header,footer,.hero figure,textarea,.pair,.actions,#hint{display:none!important}.hero,.row,.support{display:block}.row>div{display:inline-block;margin-right:.8rem}.workspace{padding:0;border:0}.mobile{display:inline;margin-right:.3rem}.heads{display:none}.row{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="https://robbzzilla.github.io/order-reliability-sprint/"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#153e39"/><path d="M6 9h10M6 14h7M6 19h4" stroke="white" stroke-width="2.4" stroke-linecap="round"/><path d="m14 18 3 3 6-9" fill="none" stroke="#ffdc92" stroke-linecap="round" stroke-width="2.4"/></svg> Order Reliability Sprint</a>
+  <a href="https://robbzzilla.github.io/order-reliability-sprint/trading-journal-import.html">Try the comparison &rarr;</a>
+</header>
+<main>
+  <div class="hero">
+    <div>
+      <p class="eyebrow">Free CSV header check</p>
+      <h1>Can these CSVs match by fill?</h1>
+      <p>One order can fill in two parts. To find the missing part, your broker and journal need a way to identify each execution.</p>
+    </div>
+    <figure aria-label="One fictional order O17 split into two fills, E1 for six units and E2 for four.">
+      <span class="ticket order">O17 &middot; 10</span>
+      <svg aria-hidden="true" viewBox="0 0 50 64" preserveAspectRatio="none"><path d="M0 32H11 C30 32 20 14 39 14H50 M11 32 C30 32 20 50 39 50H50" fill="none" stroke="#b8e7d6" stroke-width="2"/></svg>
+      <div class="tickets"><span class="ticket">E1 &middot; 6 units</span><span class="ticket">E2 &middot; 4 units</span></div>
+      <figcaption>One order ID. Two execution IDs.</figcaption>
+    </figure>
+  </div>
+  <div class="workspace">
+    <div class="nav" role="group" aria-label="Choose an example or use your headers">
+      <button type="button" data-set="missing" aria-pressed="true">Order ID only</button>
+      <button type="button" data-set="flex" aria-pressed="false">Flex example</button>
+      <button type="button" data-set="ready" aria-pressed="false">Mapped pair</button>
+      <button type="button" data-set="own" aria-pressed="false">Use my headers</button>
+    </div>
+    <p id="hint">Fictional example. The journal kept the order ID and lost the two fill IDs.</p>
+    <noscript><p>This check needs JavaScript. The example and field guide below also work without it.</p></noscript>
+    <div class="pair">
+      <label for="source">Broker CSV
+        <textarea id="source" rows="3" aria-describedby="hint e-source" autocomplete="off" autocorrect="off" autocapitalize="off" readonly spellcheck="false">account,fill_id,executed_at,quantity,fee_cents</textarea><span id="e-source" class="errors" aria-live="polite"></span>
+      </label>
+      <label for="saved">Journal CSV
+        <textarea id="saved" rows="3" aria-describedby="hint e-saved" autocomplete="off" autocorrect="off" autocapitalize="off" readonly spellcheck="false">account,order_id,trade_day,quantity,fee_cents</textarea><span id="e-saved" class="errors" aria-live="polite"></span>
+      </label>
+    </div>
+    <div class="actions" id="buttons" hidden>
+      <button type="button" class="primary" id="check">Check both headers</button>
+      <button type="button" id="clear">Clear both</button>
+      <small>Local only. No files or trade rows.</small>
+    </div>
+    <div id="report" hidden>
+      <div class="ribbon" id="ribbon" role="status" aria-atomic="true" tabindex="-1">
+        <h2 id="summary"></h2><span id="count"></span>
+        <p id="next"></p>
+      </div>
+      <div class="row heads" aria-hidden="true"><div>Required field</div><div>Broker</div><div>Journal</div><div>What to verify</div></div>
+      <div id="matrix"></div>
+      <p id="extras"></p>
+      <div class="actions"><button type="button" id="save">Save field notes (.txt)</button><small>Includes column names. Keep your copy private.</small></div>
+    </div>
+  </div>
+  <div class="support">
+    <section>
+      <h2>Before you compare</h2>
+      <ul>
+        <li>Check one partially filled order. Confirm both exports have a separate row for every fill and use the same identifiers.</li>
+        <li>Use stable redacted codes. Match capitalization and preserve leading zeros in IDs. Keep the originals private.</li>
+        <li>Check both exports cover the same window and the journal uses calendar days at one fixed UTC offset.</li>
+      </ul>
+    </section>
+    <article>
+      <h2>Have both sets of fills?</h2>
+      <p><a href="https://robbzzilla.github.io/order-reliability-sprint/trading-journal-import.html#fit">Check fit for Trade Import Verifier</a>. The $299 offline Python tool compares the mapped files for one team. Try the free fictional CSVs first.</p>
+      <p>If the journal groups fills into trades, ask for an execution export before buying. For a written fit check, <a href="mailto:orderreliabilitysprint@gmail.com?subject=Question%20about%20two%20CSV%20exports">send the export names only</a>.</p>
+    </article>
+  </div>
+  <details>
+    <summary>How does the Flex example work?</summary>
+    <p>Interactive Brokers lists <code>ExecID</code> for an execution and <code>OrderID</code> for an order. It also distinguishes <code>Date/Time</code> from <code>OrderTime</code>. See the <a href="https://ibkrguides.com/reportingreference/reportguide/trade%20confirmation%20configuration.htm">Trade Confirmation field definitions</a> and <a href="https://www.ibkrguides.com/adminportal/performanceandstatements/tradeflex.htm">Flex Query settings</a>.</p>
+    <p>The column selection here is illustrative. Check your actual format, time zone, fee coverage, currency and sign. A commission field alone cannot establish an integer fee in USD cents. This independent worksheet never accesses a brokerage or imports a Flex file.</p>
+  </details>
+  <details>
+    <summary>Which names does this check recognize?</summary>
+    <p>For the broker use <code>account, fill_id, executed_at, quantity, fee_cents</code>. In the journal replace <code>executed_at</code> with <code>trade_day</code>. Use the exact lowercase names without spaces around commas in the finished files. Any column order works.</p>
+    <p>Common variants such as <code>ExecID</code>, <code>qty</code> and <code>commission</code> are suggestions to investigate. A single plausible column gets a suggestion. Multiple plausible columns need a choice. Some valid fields may go unrecognized. Verify meanings before renaming or converting anything.</p>
+    <p>The check reads one header per side in this tab. Switching examples keeps your headers available under “Use my headers”. It cannot verify values, export completeness, matching IDs or whether a file will pass the offline tool. It sends no input to the server. Clear both boxes when done.</p>
+  </details>
+</main>
+<footer><span>Fictional examples · Independent engineering tool</span><a href="https://robbzzilla.github.io/order-reliability-sprint/">More free checks</a></footer>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const boxes=[el("source"),el("saved")];
+const schemas=[
+  ["account","fill_id","executed_at","quantity","fee_cents"],
+  ["account","fill_id","trade_day","quantity","fee_cents"]
+];
+const examples={
+  missing:[schemas[0].join(","),"account,order_id,trade_day,quantity,fee_cents","Fictional example. The journal kept the order ID and lost the two fill IDs."],
+  flex:["ClientAccountID,OrderID,ExecID,Date/Time,Quantity,Commission,CommissionCurrency","account,execution_id,trade_day,quantity,fee_cents","Illustrative IBKR Flex columns and a fictional journal. Check the proposed mapping before changing any field."],
+  ready:[...schemas.map(a=>a.join(",")),"Fictional example. These names match the two templates. Values still need checking."],
+  own:["","","Paste column names only, separated by commas or tabs. Omit data rows, personal names, account numbers and private labels."]
+};
+const fields=[
+  ["Account","Use the same redacted account code in both files."],
+  ["Fill ID","Verify one unique execution ID within each account. Check that the journal preserves it."],
+  ["Time & day","Use the execution time with a UTC offset and the saved journal day in YYYY-MM-DD format."],
+  ["Quantity","Use a positive whole number per fill. Check both sides use the same unit."],
+  ["Fee","Use integer USD cents. Check coverage, currency and sign. Keep unknown fees blank and known zero fees at 0."]
+];
+const synonyms={
+  account:["account","accountid","accountcode","clientaccountid","brokeraccount","brokeraccountid"],
+  fill_id:["fillid","execid","executionid","ibexecid","brokerexecutionid","brokerfillid"],
+  executed_at:["executedat","exectime","executiontime","filltime","filledat","datetime","executiondatetime"],
+  trade_day:["tradeday","tradedate","journaldate","journalday"],
+  quantity:["quantity","qty","fillqty","filledquantity","fillquantity","executedquantity","executionqty"],
+  fee_cents:["feecents","feescents","commissioncents","fee","fees","commission","commissions","ibcommission"]
+};
+const key=s=>s.toLowerCase().replace(/[\s_.\/-]+/g,"");
+function parseHeader(line){
+  line=line.replace(/^\uFEFF/,"").replace(/(?:\r\n|\n|\r)$/,"");
+  if(!line.trim())throw Error("Enter the column names from one export.");
+  if(/[\r\n\u0085\u2028\u2029]/.test(line))throw Error("Keep only the header. Multiple lines are blocked.");
+  if(line.length>4096)throw Error("Use a shorter header, up to 4,096 characters.");
+  const names=[],seen=new Set();
+  let value="",quote=false,closed=false,delimiter="";
+  function push(){
+    const name=value.trim();
+    if(!name)throw Error("A column has no name. Check the separators and any blank heading.");
+    if(name.length>100||!/[\p{L}]/u.test(name)||/^[=@+\-]|[\x00-\x1f\x7f\u202a-\u202e\u2066-\u2069<>]/.test(name))throw Error("Use ordinary text headings only, up to 100 characters each.");
+    const k=key(name);
+    if(seen.has(k))throw Error("Two headings look identical. Use distinct names before mapping.");
+    seen.add(k);
+    names.push({name,key:k,exact:value===name,column:names.length+1});
+    value="";closed=false;
+  }
+  for(let i=0;i<line.length;i++){
+    const c=line[i];
+    if(quote){
+      if(c!=='"')value+=c;
+      else if(line[i+1]==='"'){value+='"';i++}
+      else {quote=false;closed=true}
+    }else if(c===','||c==='\t'){
+      if(delimiter&&delimiter!==c)throw Error("Use commas or tabs throughout one header.");
+      delimiter=c;push();
+    }else if(c==='"'&&!value&&!closed)quote=true;
+    else if(c==='"'||closed)throw Error("Check the quotes around each column name.");
+    else if(c===";")throw Error("Use commas or tabs between columns.");
+    else value+=c;
+  }
+  if(quote)throw Error("A quoted name is missing its final quote.");
+  push();
+  if(names.length<2)throw Error("Separate column names with commas or tabs.");
+  return {names,tab:delimiter==="\t"};
+}
+function inspect(header,field){
+  const choices=header.names.filter(cell=>synonyms[field].includes(cell.key));
+  if(!choices.length){
+    const order=field==="fill_id"&&header.names.some(cell=>["orderid","orderreference","brokerageorderid","iborderid","orderref","orderno","ordernumber"].includes(cell.key));
+    return {kind:"bad",status:order?"Order ID found":"Unrecognized",field,choices,order};
+  }
+  if(choices.length>1)return {kind:"bad",status:"Choose one",field,choices};
+  const c=choices[0],exact=c.exact&&c.name===field;
+  return {kind:exact?"ok":"warn",status:exact?"Exact name":"Check mapping",field,choices};
+}
+function compare(headers){
+  const rows=fields.map(([label,note],i)=>{
+    const pair=headers.map((h,j)=>inspect(h,schemas[j][i]));
+    if(pair.some(x=>x.order))note="An order ID can repeat across fills. Look for an execution ID in the original export.";
+    if(pair.some(x=>x.choices.length>1))note="Confirm which column has the required meaning. "+note;
+    return {label,note,pair};
+  });
+  const cells=rows.flatMap(row=>row.pair);
+  const unmatched=cells.filter(c=>!c.choices.length);
+  const ambiguous=cells.filter(c=>c.choices.length>1);
+  const exact=cells.filter(c=>c.kind==="ok").length;
+  const extra=[];
+  headers.forEach((h,j)=>{
+    const side=["Broker","Journal"][j];
+    const rest=h.names.filter(cell=>!rows.some(row=>row.pair[j].choices.includes(cell)));
+    if(rest.length)extra.push(side+" columns outside this map — "+rest.map(c=>c.name).join(", ")+".");
+    if(h.tab)extra.push(side+" headings use tabs. Convert the mapped file to comma-separated CSV.");
+  });
+  let tone="ok",headline="Both sets of headings match",step="Verify the actual IDs, values and reporting window next. Matching names alone cannot prove a match.";
+  if(unmatched.length){
+    tone="stop";
+    const order=unmatched.some(c=>c.order);
+    headline=order?"Find the execution ID first":"Check the missing fields";
+    step=order?"The same order can produce several fills. Ask for a per-fill export with the same execution ID on both sides before buying.":"Confirm the meaning of any unfamiliar heading. If a field is absent, request a more detailed export before buying.";
+  }else if(ambiguous.length){
+    tone="stop";headline="Choose between similar columns";step="More than one column could fit a required field. Confirm which one to use before mapping the files.";
+  }else if(exact!==10||extra.length){
+    tone="map";headline="Prepare the two files first";step="Each field has a possible source. Verify its meaning and units, then prepare copies with just the five required CSV columns per file.";
+  }
+  return {rows,extra,headline,step,tone,count:exact+" of 10 exact names"};
+}
+function node(tag,txt,cls=""){
+  const n=document.createElement(tag);n.textContent=txt;n.className=cls;return n;
+}
+function describe(c){return c.choices.map(v=>v.column+". "+v.name).join(" / ")}
+let active="missing",notes="",own=["",""];
+function render(data){
+  const lines=["Trade Import Verifier | Header review",active==="own"?"Headers entered on this device":"Fictional example",data.headline+" ("+data.count+")",data.step,""];
+  el("ribbon").dataset.tone=data.tone;
+  el("summary").textContent=data.headline;
+  el("count").textContent=data.count;
+  el("next").textContent=data.step;
+  el("matrix").replaceChildren();
+  data.rows.forEach(({label,pair,note})=>{
+    const row=node("div","","row");
+    row.append(node("div",label,"label"));
+    lines.push(label);
+    pair.forEach((c,i)=>{
+      const box=node("div",""),side=["Broker","Journal"][i];
+      box.append(node("span",side,"mobile"),node("span",c.status,"sc "+c.kind));
+      if(c.choices.length)box.append(node("code",describe(c)));
+      if(c.kind!=="ok")box.append(node("div","Need "+c.field,"muted"));
+      row.append(box);
+      lines.push("  "+side+" ("+c.field+") — "+c.status+(c.choices.length?" — "+describe(c):""));
+    });
+    row.append(node("div",note,"note"));el("matrix").append(row);
+    lines.push("  "+note,"");
+  });
+  el("extras").textContent=data.extra.join(" ");
+  lines.push(...data.extra,"","Target CSV headings",...schemas.map((s,i)=>["Broker","Journal"][i]+" — "+s.join(",")),"","Headings only. Verify the values and mapping before comparing.","https://robbzzilla.github.io/order-reliability-sprint/trading-journal-import.html#fit");
+  notes=lines.join("\r\n")+"\r\n";
+  el("report").hidden=false;
+}
+function reset(){
+  notes="";el("report").hidden=true;
+  ["matrix","summary","count","next","extras"].forEach(id=>el(id).replaceChildren());
+  boxes.forEach(b=>{b.removeAttribute("aria-invalid");el("e-"+b.id).textContent=""});
+}
+function check(focus=false){
+  reset();
+  let first;
+  const parsed=boxes.map(b=>{
+    try{return parseHeader(b.value)}
+    catch(err){b.setAttribute("aria-invalid","true");el("e-"+b.id).textContent=err.message;first=first||b}
+  });
+  if(first){first.focus();return}
+  render(compare(parsed));
+  if(focus)el("ribbon").focus();
+}
+function select(name){
+  if(active==="own")own=boxes.map(b=>b.value);
+  active=name;
+  reset();
+  document.querySelectorAll("[data-set]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.set===active)));
+  el("hint").textContent=examples[name][2];
+  el("buttons").hidden=name!=="own";
+  boxes.forEach((b,i)=>{b.readOnly=name!=="own";b.value=b.readOnly?examples[name][i]:own[i]});
+  if(name==="own")boxes[0].focus();
+  else check();
+}
+document.querySelectorAll("[data-set]").forEach(b=>b.addEventListener("click",()=>select(b.dataset.set)));
+boxes.forEach(b=>{
+  b.addEventListener("input",reset);
+  b.addEventListener("paste",event=>{
+    if(b.readOnly)return;
+    const text=event.clipboardData?.getData("text/plain");
+    if(!text||/[\r\n\u0085\u2028\u2029]/.test(text.replace(/(?:\r\n|\n|\r)$/,""))){
+      event.preventDefault();reset();
+      b.setAttribute("aria-invalid","true");
+      el("e-"+b.id).textContent="Paste a single header line. No trade rows were added.";
+    }
+  });
+});
+document.addEventListener("dragover",event=>event.preventDefault());
+document.addEventListener("drop",event=>{
+  event.preventDefault();
+  if(active==="own"){
+    reset();
+    const b=boxes.includes(event.target)?event.target:boxes[0];
+    el("e-"+b.id).textContent="Drops are disabled. Paste the header line only.";
+  }
+});
+el("check").addEventListener("click",()=>check(true));
+function forget(){
+  own=["",""];boxes.forEach(b=>{b.value=""});reset();
+}
+el("clear").addEventListener("click",()=>{forget();boxes[0].focus()});
+el("save").addEventListener("click",()=>{
+  if(!notes||el("report").hidden)return;
+  const url=URL.createObjectURL(new Blob([notes],{type:"text/plain;charset=utf-8"}));
+  const link=document.createElement("a");link.href=url;link.download="fill-header-notes.txt";document.body.append(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+});
+window.addEventListener("pagehide",forget);
+window.addEventListener("pageshow",evt=>{if(evt.persisted)select("missing")});
+select("missing");
+</script>
+</body>
+</html>
