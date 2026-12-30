@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#122d32">
+<title>One timeout, two orders | Order Reliability Sprint</title>
+<meta name="description" content="Replay a fictional batch timeout. Compare broker and application records, tell a repeated log from a second send, and download paired JSON examples. No account needed.">
+<link rel="canonical" href="https://robbzzilla.github.io/order-reliability-sprint/batch-timeout.html">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#112c30;--soft:#486063;--paper:#f6f6f0;--line:#d4dcd5;--sea:#006654;--mint:#d4f9e1;--amber:#ffc771;--warn:#734109;--sand:#fff0d3;--mono:ui-monospace,Consolas,monospace}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.52 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-wrap:anywhere}
+h1,h2,h3,p,fieldset,dl,dd{margin:0}
+h1,h2,h3{line-height:1.15}
+h1{font-size:clamp(2.2rem,5.6vw,4.4rem);letter-spacing:-.06em;font-weight:750}
+h2{font-size:clamp(1.3rem,2.6vw,1.68rem);letter-spacing:-.034em}
+h3{font-size:1.1rem}
+a{color:var(--sea);text-underline-offset:3px;text-decoration-thickness:.08em}
+a:hover{text-decoration-thickness:.15em}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid #1763c8;outline-offset:4px}
+header a:focus-visible{outline-color:var(--amber)}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{width:min(1080px,93%);margin-inline:auto}
+header{background:var(--ink);color:#fff;padding:0 0 64px}
+nav,.row,.modes,.hero,.export,footer,.subhead{display:flex;align-items:center;gap:12px;justify-content:space-between}
+nav{border-bottom:1px solid #395056;padding-block:16px}
+nav a,.brand{color:#fff;font-size:.93rem}
+.brand{font-weight:720;display:flex;align-items:center;gap:10px}
+.brand svg{width:30px;flex:none}
+.micro,.chip,dt,code,time,.tag,.mon{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.micro,.chip,dt,.tag{letter-spacing:.09em;font-size:.76rem;font-weight:700;text-transform:uppercase}
+.micro{color:var(--soft)}
+.hero{padding-block:30px 8px;align-items:center;gap:24px}
+.hero .micro{color:#88e6bd;margin-bottom:11px}
+.hero .intro{color:#d1dfde;max-width:53ch;margin-top:15px;font-size:1.06rem}
+.hero .visual{flex:0 0 34%;max-width:370px}
+.hero svg{display:block;width:100%;height:auto}
+main{margin-top:-33px}
+.deck,.paper,.log{border:1px solid var(--line);border-radius:18px;background:#fff}
+.deck{box-shadow:0 7px 16px #1a31310a;padding:clamp(15px,2.6vw,28px)}
+.chip,.tag{padding:5px 9px;border-radius:5px;display:inline-block;letter-spacing:.042em}
+.chip{background:#264349;color:#dff6ee}
+fieldset{padding:0;border:0;min-inline-size:0}
+legend{width:100%;padding:0;font-weight:650;line-height:1.35}
+.track,.modes{display:grid;gap:6px}
+.track{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:13px}
+label{position:relative;display:block;min-width:0;cursor:pointer}
+label input{position:absolute;opacity:0;inset:0;margin:0;height:100%;width:100%;cursor:pointer}
+label span{display:flex;align-items:center;justify-content:center;border:1px solid var(--line);background:#f7f9f7;border-radius:9px;gap:12px;min-height:50px;padding:10px 8px;line-height:1.28;text-align:center;font-weight:650}
+label input:hover+span{border-color:var(--sea);background:#e8f2ed}
+label input:checked+span{color:white;border-color:var(--sea);background:var(--sea)}
+label input:focus-visible+span{outline:3px solid #2168cd;outline-offset:3px}
+time{font-size:.87rem;display:inline-block;flex:none;border:1px solid #99ada790;padding:2px 5px;border-radius:4px}
+input:checked+span time{background:#fff2;color:#fff;border-color:#bdeedda8}
+.score{display:grid;align-items:stretch;margin-top:22px;gap:18px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.paper{padding:17px 19px;border-radius:12px;position:relative;overflow:hidden;background:#fbfcfa}
+.paper:before{content:"";position:absolute;top:0;left:0;width:5px;height:100%;background:#d7a043}
+.paper[data-state="pass"]:before{background:#20916d}
+.tag{color:var(--warn);background:var(--sand)}
+[data-state="pass"] .tag{color:#045b3e;background:#d9f3e4}
+dl{margin-top:12px}
+dl>div{display:grid;grid-template-columns:minmax(7.8em,35%) 1fr;gap:10px;padding:8px 0;align-items:baseline;border-top:1px solid #dfe5e0}
+dt{color:var(--soft);letter-spacing:.05em}
+dd{font-weight:590;font-size:.94rem;line-height:1.35}
+.verdict{font-size:1rem;border-top:1px solid var(--line);padding-top:11px;line-height:1.42}
+.conclusion{display:flex;align-items:baseline;gap:15px;margin-top:20px}
+.conclusion strong{flex:none;font-size:1.04rem}
+.conclusion p,.note,footer{color:var(--soft);font-size:.94rem}
+.log{display:grid;grid-template-columns:1.1fr 1fr;gap:22px;margin-top:18px;padding:clamp(15px,2.6vw,28px)}
+.log h2{margin-block:5px 8px}
+.modes{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:14px;gap:8px}
+.modes label span{justify-content:flex-start;font-size:.94rem;min-height:48px;gap:7px;padding-inline:12px}
+.modes label span:before{content:'';flex:none;border:1px solid #80979a;box-shadow:0 0 0 3px #f7f9f7 inset;width:13px;height:13px;border-radius:50%}
+.modes input:checked+span:before{border-color:#ebfcfa;box-shadow:0 0 0 3px var(--sea) inset;background:white}
+.tapelog{background:var(--ink);color:#fff;padding:18px 20px;border-radius:12px}
+.tapelog .micro{color:#9ce6c7}
+.tapelog ol{padding:0;margin:11px 0;list-style:none;font-size:.96rem}
+.tapelog li{padding:7px 0;border-block-start:1px dashed #769b983f;display:flex;gap:14px}
+.tapelog li b{color:var(--amber);min-width:4.6em;flex:none}
+.tapelog p{font-size:.93rem;color:#d4e7df}
+.export{padding:22px 0;gap:18px}
+.export .note{max-width:52ch;font-size:.9rem}
+.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.action{display:inline-flex;justify-content:center;align-items:center;gap:10px;background:var(--sea);color:white;text-decoration:none;border:0;border-radius:8px;padding:12px 16px;min-height:48px;font-weight:680}
+.action:hover{background:#004c40}
+.action svg{width:18px;height:18px;flex:none}
+details{border-top:1px solid #c9d4cb}
+summary{cursor:pointer;font-size:1.06rem;font-weight:670;padding:16px 3px}
+summary::marker{color:var(--sea)}
+details p{max-width:78ch;margin:0 0 14px}
+pre{background:#e9eee8;border-radius:11px;padding:15px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink);font-size:.9rem}
+footer{margin-top:32px;padding:18px 0 27px;border-top:1px solid #c9d4cb;align-items:flex-start;font-size:.88rem}
+footer a{font-weight:680}
+.low{padding-top:16px}
+.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+@media(max-width:900px){.hero .visual{flex-basis:30%}.hero .intro{font-size:1rem}.track label span{flex-direction:column;gap:5px}dl>div{grid-template-columns:1fr;gap:2px}.log{grid-template-columns:1fr 1fr}.modes label span{min-height:60px;line-height:1.15;padding-inline:7px;text-align:left}}
+@media(max-width:720px){.hero{padding-block:22px 3px}.hero .visual{display:none}.score,.log{grid-template-columns:1fr;gap:12px}.score{margin-top:16px}.conclusion,.export,footer{align-items:flex-start;flex-direction:column;gap:7px}dl>div{grid-template-columns:32% 1fr;gap:7px}.modes label span{min-height:48px;padding-inline:10px}.export{gap:11px;padding-block:17px}.row{flex-wrap:wrap;gap:6px}.subhead{flex-wrap:wrap}.brand{font-size:.88rem;gap:6px}.brand svg{width:24px}.hero .intro{margin-top:10px}.hero .micro{font-size:.71rem}.track label span{font-size:.86rem}.paper{padding:12px 15px}.log{margin-top:13px}.chip{font-size:.7rem}}
+@media(max-width:465px){nav{flex-wrap:wrap;gap:7px}.wrap{width:94%}.deck,.log{padding:13px}.hero .intro{font-size:.97rem}.micro,dt{font-size:.71rem}time{font-size:.81rem}.track label{height:100%}.track label span{height:100%;gap:6px;padding:9px 3px;font-size:.82rem}dl>div{grid-template-columns:minmax(5.2em,32%) 1fr}.modes label span{font-size:.87rem;min-height:54px}.tag{font-size:.71rem}.action{width:100%}.actions{width:100%}.conclusion{margin-top:14px}}
+@media(max-width:350px){.modes{grid-template-columns:1fr}.modes label span{min-height:43px}.track{gap:4px}.track label span{font-size:.76rem;line-height:1.15}dl>div{grid-template-columns:1fr}.log h2{font-size:1.32rem}h3{font-size:1.02rem}.subhead{gap:6px}}
+@media(prefers-reduced-motion:no-preference){.pulse{animation:travel 3.8s linear 1}@keyframes travel{to{stroke-dashoffset:-92}}}
+@media(forced-colors:active){label input:checked+span,.tag{outline:3px solid Highlight;outline-offset:-4px}}
+@media print{.hero .visual,nav,.track,.modes,.action,footer{display:none}.deck,.log,.tapelog,header{background:white;color:black;break-inside:avoid;box-shadow:none}.tapelog .micro,.tapelog li b,.tapelog p,.hero .intro,.hero .micro{color:black}header{padding:0 0 10px}main{margin-top:0}h1{font-size:25pt}.score{grid-template-columns:1fr 1fr}.log{grid-template-columns:1fr 1fr}}
+</style>
+<noscript><style>#console{display:none}main{margin-top:1rem}</style></noscript>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <nav aria-label="Exercise">
+   <div class="brand"><svg viewBox="0 0 34 30" fill="none" stroke="#92efc2" stroke-width="3" aria-hidden="true"><path d="M4 15h9C20 15 15 5 23 5h7M13 15C20 15 15 25 23 25h7"/><circle cx="5" cy="15" r="3" fill="#92efc2"/><path d="M23 5h9M23 25h9" stroke="#ffc771" stroke-width="6"/></svg>Order Reliability Sprint</div>
+   <a href="#method">How to read the test</a>
+  </nav>
+  <div class="hero">
+   <div>
+    <p class="micro">Broker API &nbsp; / &nbsp; Fictional sandbox</p>
+    <h1>One timeout.<br>Two orders.</h1>
+    <p class="intro">A batch of two orders for five units each times out. Follow A and B separately. Which outcomes can you prove from the records?</p>
+   </div>
+   <div class="visual" aria-hidden="true">
+    <svg viewBox="0 0 334 186" fill="none" xmlns="http://www.w3.org/2000/svg">
+     <defs>
+      <pattern id="dots" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.1" fill="#38605c"/></pattern>
+      <path id="branch" d="M54 95H113Q128 95 128 80V59Q128 44 143 44H248M113 95Q128 95 128 110V129Q128 144 143 144H248"/>
+     </defs>
+     <rect width="334" height="186" fill="url(#dots)"/>
+     <use href="#branch" stroke="#50837d" stroke-width="2"/>
+     <use href="#branch" class="pulse" stroke="#94f1ca" stroke-width="3" stroke-dasharray="7 39"/>
+     <path d="M54 119V138H100" stroke="#ffc771" stroke-width="1.8" stroke-dasharray="4 4"/>
+     <path stroke="#ffc771" stroke-width="2" d="m99 133 10 10m-10 0 10-10"/>
+     <g fill="#183d42" stroke="#e5f8ed" stroke-width="1.7">
+       <rect x="26" y="66" width="65" height="45" rx="8"/><rect x="19" y="73" width="65" height="45" rx="8"/>
+     </g>
+     <path stroke="#ddfff1" stroke-width="2" d="M31 86h40M31 95h29M31 104h20"/>
+     <circle cx="128" cy="95" r="5" fill="#c2f7df"/>
+     <g fill="#1a4143" stroke="#81dfb9" stroke-width="1.5"><rect x="229" y="18" width="85" height="53" rx="11"/><rect x="229" y="117" width="85" height="53" rx="11"/></g>
+     <g fill="white" font-family="monospace" font-size="17" font-weight="bold"><text x="242" y="50">A</text><text x="242" y="150">B</text></g>
+     <g stroke="#88e4be" stroke-width="2"><path d="M266 38h34M266 45h23M266 52h15M266 137h34M266 144h23M266 151h15"/></g>
+     <text x="18" y="161" fill="#ffc771" font-family="monospace" font-size="12">NO REPLY</text>
+    </svg>
+   </div>
+  </div>
+ </div>
+</header>
+<main class="wrap">
+<noscript><p>At two seconds, both records show order A17 open. B is still unverified. At eight seconds, both records show the original B18 rejected. A second attempt would still need its own outcome. Enable JavaScript to switch records and save JSON.</p></noscript>
+<div id="console">
+ <section class="deck" aria-labelledby="phaseTitle">
+  <div class="row"><h2 id="phaseTitle">Choose a checkpoint</h2><span class="chip" id="stamp">Elapsed +2 s</span></div>
+  <fieldset>
+   <legend class="sr">Time after the response timed out</legend>
+   <div class="track">
+    <label><input type="radio" name="time" value="0"><span><time datetime="PT0S">+0 s</time>Timeout</span></label>
+    <label><input type="radio" name="time" value="2" checked><span><time datetime="PT2S">+2 s</time>A matched</span></label>
+    <label><input type="radio" name="time" value="8"><span><time datetime="PT8S">+8 s</time>B matched</span></label>
+   </div>
+  </fieldset>
+  <div class="score">
+   <article class="paper" id="orderA" aria-labelledby="titleA">
+    <div class="subhead"><h3 id="titleA">Order A · 5 units</h3><span class="tag"></span></div>
+    <dl>
+     <div><dt>Broker</dt><dd class="broker"></dd></div>
+     <div><dt>App</dt><dd class="app"></dd></div>
+     <div><dt>Send log</dt><dd class="send"></dd></div>
+    </dl>
+    <p class="verdict"></p>
+   </article>
+   <article class="paper" id="orderB" aria-labelledby="titleB">
+    <div class="subhead"><h3 id="titleB">Order B · 5 units</h3><span class="tag"></span></div>
+    <dl>
+     <div><dt>Broker</dt><dd class="broker"></dd></div>
+     <div><dt>App</dt><dd class="app"></dd></div>
+     <div><dt>Send log</dt><dd class="send"></dd></div>
+    </dl>
+    <p class="verdict"></p>
+   </article>
+  </div>
+  <div class="conclusion"><strong id="counts"></strong><p id="summary"></p></div>
+ </section>
+ <section class="log" aria-labelledby="compare">
+  <div>
+   <p class="micro">Final checkpoint &nbsp; / &nbsp; +8 s</p>
+   <h2 id="compare">Did B go out twice?</h2>
+   <p class="note">Choose a send log to jump to the last check. Compare B’s result under four different logs.</p>
+   <fieldset><legend class="sr">Send log for B at eight seconds</legend>
+    <div class="modes">
+     <label><input type="radio" name="log" value="single"><span>One send</span></label>
+     <label><input type="radio" name="log" value="copy"><span>Repeated row</span></label>
+     <label><input type="radio" name="log" value="retry"><span>Second send</span></label>
+     <label><input type="radio" name="log" value="gap"><span>Log gap</span></label>
+    </div>
+   </fieldset>
+  </div>
+  <section class="tapelog" aria-labelledby="logTitle">
+   <h3 class="micro" id="logTitle">B · outbound records</h3>
+   <ol class="mon" id="trace"></ol>
+   <p id="finding"></p>
+  </section>
+ </section>
+ <div class="export">
+  <div class="actions"><a id="save" class="action" download="two-orders.json"><svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path d="M10 1v12m-5-5 5 5 5-5M2 12v5h16v-5"/></svg>Save this check as JSON</a></div>
+  <p class="note" id="fileInfo"></p>
+ </div>
+ <details id="data"><summary>Inspect the paired records</summary>
+  <p>Each case describes the original order. <code>expected</code> is the broker record, <code>observed</code> is the application record and <code>resubmitted</code> describes any further attempt. A missing value is <code>null</code>. The export summarizes send evidence. It omits the individual event rows. The original send and its duplicate row both yield <code>false</code> in a complete log.</p>
+  <pre id="json" tabindex="0" aria-label="JSON preview"></pre>
+ </details>
+ <div role="status" id="announcement" class="sr" aria-atomic="true"></div>
+</div>
+<details id="method" open>
+ <summary>How to read the test</summary>
+ <p><strong>Match each original order.</strong> In this example the app keeps a different client reference for each order in the batch. The broker records match those references. A17 and B18 are broker order IDs. Both original requests left the app before the timeout. An attempt ID belongs to the outbound log. It is separate from the broker order ID.</p>
+ <p><strong>Count distinct attempts.</strong> The outbound logger issues one stable ID per send attempt for the same client intent. A repeated row has the same ID and contents. A second send has a new ID. If the log stops early, the number of attempts stays unknown.</p>
+ <p><strong>Pass</strong> means the two original snapshots agree and a complete send log confirms one attempt through the checkpoint. A rejected order can pass this check. <strong>Review</strong> means evidence is missing or a second attempt needs investigation. A timeout alone leaves the order outcome unknown.</p>
+ <p>The example assumes reliable links between broker records, application state and send history. It does not test a provider, send an order or establish whether it is safe to retry.</p>
+</details>
+<details>
+ <summary>Where the scenario comes from</summary>
+ <p>A <a href="https://24xnationalexchange.statuspage.io/incidents/xz15bypvmwwn">December 2026 notice from 24X National Exchange</a> described continuing on-book trading while routing to other venues was unavailable. The exchange later reported that routing resumed. These notices describe service availability.</p>
+ <p>The timeout, identifiers, records and timings here are fictional. No individual order or timeout is attributed to that incident. A venue status page cannot establish the outcome of a particular order.</p>
+</details>
+<footer><div>Robert Hampton · Order Reliability Sprint<br>Built and tested with OpenAI Codex. Runs locally.</div><div><a href="https://github.com/robbzzilla/order-reliability-sprint/blob/main/BROKER-REVIEW-EXAMPLE.md#two-orders-after-a-batch-timeout">Read the fictional report ↗</a><br>The report also links to paid tools.</div></footer>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const timelines={
+ single:{events:[['B-01','Original sent']],complete:true,detail:'The complete log records one attempt. Both records agree that B18 was rejected. The app recovered that result.'},
+ copy:{events:[['B-01','Original sent'],['B-01','Original sent']],complete:true,detail:'Two identical rows carry the same send ID. With a complete log and one ID per attempt, that is evidence of one send.'},
+ retry:{events:[['B-01','Original sent'],['B-02','Retry at +3 s']],complete:true,detail:'The second ID proves a new send attempt. B18’s rejection covers B-01 only. Request the independent broker result for B-02.'},
+ gap:{events:[['B-01','Original sent']],complete:false,detail:'The original rejection is known. The log ends too early to tell whether the app sent B again. Request the rest of the log.'}
+};
+const names={single:'One send',copy:'Repeated row',retry:'Second send',gap:'Log gap'};
+let second=2, mode='single';
+function openExample(){
+ const ref=location.hash.slice(1);
+ if(ref==='timeout'||ref==='first'||ref===''){
+  second=ref==='timeout'?0:2;mode='single';
+ }else if(Object.prototype.hasOwnProperty.call(timelines,ref)){
+  mode=ref;second=8;
+ }else return;
+ update();
+}
+function reflectChoice(){
+ update();
+ // Leave page navigation usable in an offline viewer without History access.
+ const target=second===0?'timeout':second===2?'first':mode;
+ try{history.replaceState(null,'','#'+target)}catch{}
+}
+function showOrder(letter,snapshot,sent,reason){
+ const card=el('order'+letter);
+ const pass=Boolean(snapshot)&&sent===false;
+ const text=snapshot ? snapshot.broker_order_id+' · '+(letter==='A'?'Open':'Rejected')+' · 0 fills' : 'No snapshot yet';
+ card.dataset.state=pass?'pass':'review';
+ card.querySelector('.tag').textContent=pass?'Pass':'Review';
+ card.querySelector('.broker').textContent=text;
+ card.querySelector('.app').textContent=text;
+ card.querySelector('.send').textContent=sent===null?'Incomplete after first send':sent?'2 attempts · B-01, B-02':letter==='A'?'1 attempt · A-01':mode==='copy'?'1 attempt · B-01 twice':'1 attempt · B-01';
+ card.querySelector('.verdict').textContent=reason;
+ return {case_id:'t'+second+'-'+letter+(letter==='B'&&second===8?'-'+mode:''),ordered_quantity:5,expected:snapshot,observed:snapshot,resubmitted:sent};
+}
+function update(){
+ const last=second===8;
+ const record=last?timelines[mode]:null;
+ const recheck=record&&record.complete?new Set(record.events.map(row=>row[0])).size>1:null;
+ document.querySelectorAll('input[name=time]').forEach(i=>i.checked=Number(i.value)===second);
+ document.querySelectorAll('input[name=log]').forEach(i=>i.checked=last&&i.value===mode);
+ el('stamp').textContent='Elapsed +'+second+' s';
+ const a=showOrder('A',second?{broker_order_id:'A17',state:'OPEN',fills:[]}:null,false,
+  second?'Both snapshots match. A17 is open at this checkpoint.':'One attempt is recorded. The broker outcome is still unknown.');
+ const bResult=!last?'The missing records leave B unresolved. No rejection is on file.':
+  recheck===null?'B18 was rejected. A gap leaves the retry count unknown.':
+  recheck?'B18 was rejected. The second attempt is unresolved.':'Both snapshots match. The app recorded the rejection.';
+ const b=showOrder('B',last?{broker_order_id:'B18',state:'REJECTED',fills:[]}:null,recheck,bResult);
+ const passed=document.querySelectorAll('.paper[data-state=pass]').length;
+ el('counts').textContent=passed+' of 2 verified';
+ el('summary').textContent=second===0?'A missing batch reply cannot tell you whether either order reached the broker.':
+ second===2?'A has a confirmed outcome. B needs its own order records and a complete send log.':
+ passed===2?'Both orders are accounted for, even though the broker rejected B18.':
+ recheck?'There are two attempts for B. The records cover only the first.':'Matching order states cannot fill the gap in B’s send history.';
+ const trace=el('trace');
+ trace.replaceChildren();
+ const rows=record?record.events:[['B-01','Original sent']];
+ for(const [id,what] of rows){
+   const li=document.createElement('li'),bold=document.createElement('b'),desc=document.createElement('span');
+   bold.textContent=id;desc.textContent=what;li.append(bold,desc);trace.append(li);
+ }
+ const end=document.createElement('li');
+ end.textContent=record&&record.complete?'Complete to +8 s':'Coverage incomplete';
+ trace.append(end);
+ el('logTitle').textContent='B · outbound records · +'+second+' s';
+ el('finding').textContent=record?(recheck===false?'B passes. ':'Review B. ')+record.detail:'So far, only the first send is visible. Choose a final log to see whether another attempt can be ruled out.';
+ const json=JSON.stringify({schema:1,cases:[a,b]},null,2)+'\n';
+ el('json').textContent=json;
+ el('save').href='data:application/json;charset=utf-8,'+encodeURIComponent(json);
+ el('save').download='batch-'+second+'s'+(last?'-'+mode:'')+'.json';
+ el('fileInfo').textContent='Two fictional cases at +'+second+' s. '+(last?names[mode]+'. ':'')+'The file includes the status and retry evidence for each original order.';
+ el('announcement').textContent=[el('stamp').textContent,el('counts').textContent,el('summary').textContent,el('finding').textContent].join(' ');
+}
+document.querySelectorAll('input[name=time]').forEach(i=>i.addEventListener('change',()=>{second=Number(i.value);reflectChoice()}));
+document.querySelectorAll('input[name=log]').forEach(i=>i.addEventListener('change',()=>{second=8;mode=i.value;reflectChoice()}));
+update();
+openExample();
+window.addEventListener('hashchange',openExample);
+</script>
+</body>
+</html>
