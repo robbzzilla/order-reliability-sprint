@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-lixqIpjwV0Cl/GKKU/R6pdLvtd2K4M7GSfaQ9iA7+Ho='; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-2pvWVqRk/UUaWj454voxCoeJlROjl6P2EIiw2NsC8U4='; base-uri 'none'; form-action 'none'; connect-src 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Free Shopify CSV Header Check | Order Reliability Sprint</title>
 <link rel="canonical" href="https://robbzzilla.github.io/order-reliability-sprint/shopify-csv-header-check.html">
-<meta name="description" content="Check one Shopify product CSV header for missing columns, duplicates and variant option pairs. Free browser worksheet. No signup, uploads or product rows.">
+<meta name="description" content="Find conflicting Barcode and Barcodes columns, missing option pairs and duplicate labels in a Shopify product CSV header. No uploads or product rows.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Free Shopify CSV Header Check | Order Reliability Sprint">
-<meta property="og:description" content="Check one Shopify product CSV header for missing columns, duplicates and variant option pairs. Free browser worksheet. No signup, uploads or product rows.">
+<meta property="og:description" content="Find conflicting Barcode and Barcodes columns, missing option pairs and duplicate labels in a Shopify product CSV header. No uploads or product rows.">
 <meta property="og:url" content="https://robbzzilla.github.io/order-reliability-sprint/shopify-csv-header-check.html">
 <meta property="og:site_name" content="Order Reliability Sprint">
 <meta property="og:image" content="https://robbzzilla.github.io/order-reliability-sprint/previews/shopify-csv-header-check.png">
@@ -83,7 +83,12 @@ footer{font-size:.93rem;color:#40565a;margin-top:1rem}
 <div class="line"><label for="row">Column names only</label><button id="clear" type="button">Clear</button></div>
 <textarea id="row" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="hint" placeholder="URL handle,Title,Vendor,SKU">URL handle,Title,Vendor,SKU</textarea>
 <small id="hint">Use commas or paste one row from a spreadsheet. Results update as you type.</small>
-<div class="actions"><button type="button" id="gaps">Try missing options</button><button type="button" id="paired">Try paired options</button><button type="button" id="size">Try incomplete dimensions</button></div>
+<div class="actions">
+<button type="button" id="gaps">Try missing options</button>
+<button type="button" id="paired">Try paired options</button>
+<button type="button" id="size">Try incomplete dimensions</button>
+<button type="button" id="codes">Try conflicting barcodes</button>
+</div>
 <p class="privacy">Your input stays in this tab. There is no upload, storage or store connection. Leave out all product rows and private information.</p>
 </section>
 <section id="result" class="panel" aria-label="Header review">
@@ -93,8 +98,13 @@ footer{font-size:.93rem;color:#40565a;margin-top:1rem}
 <button id="copy" type="button" hidden>Copy review</button> <span id="copied" role="status"></span>
 <noscript>Turn on JavaScript to use this worksheet.</noscript>
 </section></div>
+<details id="barcode-guide"><summary>Can I keep both Barcode and Barcodes?</summary>
+<p>No. <a href="https://help.shopify.com/en/manual/products/import-export/using-csv">Shopify’s product CSV guide</a> says a file containing both columns fails to import. An older file with just <code>Barcode</code> and a newer file with just <code>Barcodes</code> are fine on this point. Check each header separately.</p>
+<p>Back up both versions. Match codes to the correct variants, keep any leading zeros and review which code comes first. Use one barcode column from a fresh export.</p>
+<p>Shopify’s <a href="https://help.shopify.com/en/manual/products/import-export/common-import-issues#invalid-csv-header-missing-headers">older example</a> shows <code>Variant Barcode</code>. Its <a href="https://changelog.shopify.com/posts/multiple-barcodes-in-variants">announcement</a> uses <code>Variant Barcodes</code>. Don’t add a second column to match a different guide.</p>
+</details>
 <details><summary>What does the worksheet check?</summary>
-<p>It checks Title, URL handle, Vendor, SKU, Weight value (grams), Requires shipping, all four packed product size columns and up to three option name and value pairs. It also flags repeated or empty labels, spacing and a few older names. It uses current English headers and a conservative checklist for variant fields. A flagged column may still be supported by Shopify.</p>
+<p>It checks Title, URL handle, Vendor, SKU, barcode headers, Weight value (grams), Requires shipping, all four packed product size columns and up to three option name and value pairs. It also flags repeated or empty labels, spacing and a few older names. It uses English headers and a conservative checklist for variant fields. A flagged column may still be supported by Shopify.</p>
 <p>Use one row with up to 300 columns and 16,384 characters. This tool cannot inspect values or predict a successful import. Back up the catalog, review the <a href="https://help.shopify.com/en/manual/products/import-export/using-csv">Shopify CSV rules</a> and check the import preview before making changes.</p>
 </details>
 <footer>
@@ -138,7 +148,8 @@ function review(input, mode) {
   const notes = [], seen = new Map();
   const options = [1,2,3].flatMap(n => ['Option' + n + ' name','Option' + n + ' value']);
   const packed = ['Packed product length', 'Packed product width', 'Packed product height', 'Packed product dimension unit'];
-  const current = ['Title','URL handle','Vendor','SKU','Weight value (grams)','Requires shipping', ...packed, ...options];
+  const codeFields = ['Barcode','Barcodes','Variant Barcode','Variant Barcodes'];
+  const current = ['Title','URL handle','Vendor','SKU','Weight value (grams)','Requires shipping', ...packed, ...options, ...codeFields];
   const old = {handle:'URL handle','variant sku':'SKU','variant grams':'Weight value (grams)','variant requires shipping':'Requires shipping'};
   const missing = [], blank = [], outside = [], spaces = [];
   cells.forEach((value, n) => {
@@ -173,6 +184,23 @@ function review(input, mode) {
   }
   if (missing.length) notes.unshift('Check for missing columns. Look for ' + missing.join(', ') + '.');
   const scope = [];
+  const codes = codeFields.filter(has);
+  const single = cells.indexOf('Barcode'), plural = cells.indexOf('Barcodes');
+  if (single >= 0 && plural >= 0) {
+    const first = Math.min(single, plural) + 1, second = Math.max(single, plural) + 1;
+    notes.unshift('Shopify rejects a file with both Barcode and Barcodes (columns ' + first + ' and ' + second + '). Reconcile the codes before keeping one column.');
+  }
+  if (codes.length > 1 && (single < 0 || plural < 0 || codes.length > 2)) {
+    const labels = codes.sort((a,b) => seen.get(a) - seen.get(b)).map(name => name + ' (' + seen.get(name) + ')');
+    notes.push('Check the barcode columns ' + labels.join(', ') + '. Compare the labels with a fresh export before combining codes.');
+  }
+  if (codes.length) {
+    if (mode === 'update' && codes.length === 1 && !variant)
+      notes.push('Updating variant barcodes? Include Option1 name and Option1 value to identify each variant.');
+    scope.push('Use the barcode header from a fresh export. Keep codes as text to preserve leading zeros. Shopify uses the first code where only one can be shown.');
+    if (has('Barcodes')) scope.push('A Barcodes cell can contain up to 20 codes separated by semicolons. Check the values separately.');
+    if (has('Variant Barcode')) scope.push('Variant Barcode appears in an older Shopify example. Check the heading in your current export.');
+  }
   if (hasSize && missingSize.length) {
     notes.push('Partial packed size header. To set dimensions, also include ' + missingSize.join(', ') + '.');
   }
@@ -234,6 +262,7 @@ function example(text) { row.value = text; render(); row.focus(); }
 el('clear').onclick = () => example('');
 el('gaps').onclick = () => example('URL handle,Title,Vendor,SKU');
 el('paired').onclick = () => example('URL handle,Title,Option1 name,Option1 value,SKU');
+el('codes').onclick = () => example('URL handle,Title,Option1 name,Option1 value,Barcode,Barcodes');
 el('size').onclick = () => example('URL handle,Title,Option1 name,Option1 value,Packed product length,Packed product width,Packed product height,Requires shipping');
 el('copy').onclick = async () => {
   const report = summary;
