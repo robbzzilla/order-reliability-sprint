@@ -87,6 +87,43 @@
     #sample-files a { display: inline-block; padding-block: .3rem; font-weight: 650; text-underline-offset: .18em; }
     #sample-files code { overflow-wrap: anywhere; }
     [hidden] { display: none; }
+    #cutoff { scroll-margin-top: 1.5rem; background: #f2f7f6; border: 1px solid #c1d6d1; border-radius: .65rem; }
+    #cutoff summary { padding: .85rem 1rem; color: #125044; }
+    #cutoff[open] summary { border-bottom: 1px solid #c1d6d1; }
+    .clock-body { padding: .2rem clamp(.65rem, 3vw, 1.1rem) .65rem; }
+    .clock-presets { display: flex; gap: .5rem; flex-wrap: wrap; margin: .9rem 0; }
+    .clock-presets button { min-height: 44px; }
+    #clock-help, .clock-scope { font-size: .94rem; color: #385450; }
+    #cutoff .fit-grid { margin: .8rem 0 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); }
+    #cutoff input { box-sizing: border-box; width: 100%; min-width: 0; display: block; margin-top: .32rem; padding: .66rem .5rem; border: 1px solid #63857f; border-radius: .4rem; font: 1rem/1.4 ui-monospace, monospace; color: #18332e; background: white; }
+    #cutoff input[aria-invalid="true"] { border: 2px solid #a65000; }
+    #clock-result { padding: .92rem 1rem; border-radius: .4rem; background: #fff; border-left: 4px solid #20695d; }
+    #clock-result p { margin: .45rem 0 0; }
+    #clock-result[data-review] { border-color: #a65000; }
+    #clock-result[data-review] strong { color: #743700; }
+    #clock-hold { color: #743700; }
+    #clock-pair { padding-top: .5rem; }
+    #clock-pair div { display: flex; gap: .1rem .9rem; flex-wrap: wrap; align-items: baseline; }
+    #clock-pair div > span { flex: 0 0 6.1rem; }
+    #clock-pair code { overflow-wrap: anywhere; font: 1rem/1.55 ui-monospace, monospace; }
+    #clock-pair mark { font-weight: 700; background: #ffe5ae; color: #603500; }
+    @media (max-width: 34rem) {
+      .clock-presets { display: grid; grid-template-columns: 1fr 1fr; }
+      #clock-pair div { display: block; }
+      #clock-pair code { display: block; }
+      #clock-pair div+div { margin-top: .45rem; }
+    }
+    @media (max-width: 26rem) {
+      #cutoff input { font-family: system-ui, sans-serif; font-variant-numeric: tabular-nums; letter-spacing: -.02em; padding-inline: .32rem; }
+      #clock-result { padding-inline: .6rem; }
+      #clock-pair code { font-size: .94rem; }
+    }
+    @media (max-width: 22rem) {
+      #cutoff { margin-inline: -.55rem; }
+      #cutoff input { letter-spacing: -.035em; }
+      #clock-pair code { font-size: .9rem; }
+      .clock-presets button { padding-inline: .35rem; }
+    }
   </style>
 </head>
 <body>
@@ -150,7 +187,7 @@
       <p>Use one row per execution and the same account and fill IDs in both exports. If your journal groups several fills into one trade, ask about fit before buying.</p>
       <p><strong>Check prices and trade direction separately.</strong> The verifier compares quantities, dates and fees by account and fill ID. It cannot verify profit and loss. <a href="https://robbzzilla.github.io/order-reliability-sprint/#execution-prices">See how three cents can go missing</a>.</p>
       <section id="fit" class="report" aria-label="CSV fit check" hidden>
-        <p style="margin-top:0">No files needed. For precision, count the digits after the seconds in your most precise timestamp, including the cutoff.</p>
+        <p style="margin-top:0">No files needed. For precision, count the digits after the seconds in your most precise timestamp, including the cutoff. <a href="#cutoff">Try two timestamps</a> before deciding.</p>
         <div class="fit-grid">
           <label>What needs checking?
             <select id="fit-purpose">
@@ -196,7 +233,34 @@
       <code class="schema">account,<wbr>fill_id,<wbr>trade_day,<wbr>quantity,<wbr>fee_cents</code>
       <p>Use redacted account and fill IDs of 1 to 80 characters. Start with a letter (A–Z or a–z) or digit. After that, periods, underscores, colons and hyphens are also allowed. Match capitalization exactly.</p>
       <p>Use positive whole quantities without leading zeros and integer USD cents. A blank fee means unknown. A recorded zero means $0.00. Include a UTC offset on each execution time and on the cutoff. Use a <span style="white-space:nowrap">YYYY-MM-DD</span> journal date.</p>
-      <p><strong>Check timestamp precision before buying.</strong> The original Trade Import Verifier.zip can drop digits beyond six decimal places or reject the timestamp. This can put a fill on the wrong side of the cutoff. If your timestamps have seven or more fractional digits, keep them intact and ask for the exact-cutoff version before ordering.</p>
+      <details id="cutoff" hidden>
+        <summary>Does this fill count? Test a cutoff</summary>
+        <div class="clock-body">
+          <p>Include a fill at or before the cutoff. Try a fictional pair or enter two timestamps. Both stay in this browser.</p>
+          <div class="clock-presets" role="group" aria-label="Fictional timing examples">
+            <button type="button">1 ns late</button>
+            <button type="button">Midnight tie</button>
+            <button type="button">Early fill</button>
+            <button type="button">Bad offset</button>
+          </div>
+          <p id="clock-help">Enter the date, time and offset as shown. Keep all digits. The limit here is 9 after the decimal point.</p>
+          <div class="fit-grid">
+            <label>Fill time<input id="clock-fill" type="text" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="clock-help"></label>
+            <label>Inclusive cutoff<input id="clock-end" type="text" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="clock-help"></label>
+          </div>
+          <div id="clock-result" role="status" aria-atomic="true">
+            <strong id="clock-call"></strong>
+            <div id="clock-pair" hidden>
+              <div><span>Fill UTC</span><code></code></div>
+              <div><span>Cutoff UTC</span><code></code></div>
+            </div>
+            <p id="clock-why"></p>
+            <p id="clock-hold" hidden><b>Wait before buying.</b> Check the format and time zones in both fields. Ask about the exact-cutoff version if either time needs more than six fractional digits.</p>
+          </div>
+          <p class="clock-scope">This checks one pair only. The original $299 ZIP can drop digits after the sixth or reject the value. <a href="#fit-help">Check with Robert before ordering</a> if either export or the cutoff uses more than six.</p>
+        </div>
+      </details>
+      <p><strong>Check time zones and precision before buying.</strong> Verify the original offsets. A malformed value such as <code>+00:60</code> can be read as <code>+01:00</code>. The original Trade Import Verifier.zip can drop digits beyond six decimal places or reject the timestamp. This can put a fill on the wrong side of the cutoff. If your timestamps have seven or more fractional digits, keep them intact and ask for the exact-cutoff version before ordering.</p>
       <p>On Python 3.10, use whole seconds or exactly three or six fractional digits. For shorter fractions, append zeros on the right to reach six digits. For example, <code>18:30:00.12Z</code> becomes <code>18:30:00.120000Z</code>. Never round or trim a longer fraction to fit.</p>
       <p>Compare one window at a fixed UTC offset with dates changing at midnight. Split the window if the offset changes. Exchange-session dates require a separate mapping.</p>
       <h2>Offline team license</h2>
@@ -383,6 +447,7 @@
       if (keys === 'missing') limits.push('Map both files to the same account and fill IDs. An order ID can cover several fills.');
       if (time === 'precise') limits.push('Keep all digits and ask for the exact-cutoff version. The original ZIP can miss a late fill.');
       if ([purpose, rows, keys, time].includes('unknown')) limits.push('Confirm what you need to check and which fields your exports contain.');
+      if (document.getElementById('fit-checkout').hasAttribute('data-clock-hold')) limits.push('Check the values in the cutoff test. To reset it, clear both times or choose a fictional example.');
       const hold = limits.length > 0;
       result.classList.toggle('hold', hold);
       result.textContent = hold ? 'Wait before buying. ' + limits.join(' ')
@@ -395,6 +460,119 @@
     window.addEventListener('pageshow', updateFit);
     updateFit();
     fit.hidden = false;
+  </script>
+  <script>
+  (() => {
+    const box = document.getElementById('cutoff');
+    if (!box || typeof BigInt !== 'function') return;
+    // Keep the fraction separate from Date, which only stores milliseconds.
+    function parseClock(raw) {
+      const s = raw.trim();
+      if (s.length > 35) return null;
+      const m = /^([0-9]{4})-(\d\d)-(\d\d)[T ](\d\d):(\d\d):(\d\d)(?:\.(\d{1,9}))?(Z|[+-]\d\d:\d\d)$/.exec(s);
+      if (!m) return null;
+      const [y, month, day, hour, minute, second] = m.slice(1, 7).map(Number);
+      const digits = m[7] || '', zone = m[8];
+      const h = Number(zone.slice(1, 3)), min = Number(zone.slice(4));
+      if (!y || hour > 23 || minute > 59 || second > 59 || h > 23 || min > 59 || zone === '-00:00') return null;
+      const date = new Date(0);
+      date.setUTCFullYear(y, month - 1, day);
+      if (date.getUTCFullYear() !== y || date.getUTCMonth() + 1 !== month || date.getUTCDate() !== day) return null;
+      const delta = (h * 60 + min) * (zone[0] === '-' ? -1 : 1);
+      date.setUTCHours(hour, minute - delta, second);
+      // Keep the UTC date within the four-digit-year range.
+      if (date.getUTCFullYear() < 1 || date.getUTCFullYear() > 9999) return null;
+      return {whole: date.getTime() / 1000, part: Number(digits.padEnd(9, '0')), places: digits.length,
+              utc: date.toISOString().slice(0, 19), ns: digits.padEnd(9, '0')};
+    }
+
+    function compareClock(fill, boundary) {
+      const gap = BigInt(fill.whole - boundary.whole) * BigInt(1000000000) + BigInt(fill.part - boundary.part);
+      const truncated = fill.whole === boundary.whole &&
+        Math.floor(fill.part / 1000) === Math.floor(boundary.part / 1000);
+      return {gap, changed: truncated && gap > BigInt(0), lost: truncated && gap !== BigInt(0),
+              fine: fill.places > 6 || boundary.places > 6};
+    }
+
+    const start = document.getElementById('clock-fill');
+    const stop = document.getElementById('clock-end');
+    const call = document.getElementById('clock-call');
+    const panel = document.getElementById('clock-result');
+    const pair = document.getElementById('clock-pair');
+    const why = document.getElementById('clock-why');
+    const codes = pair.querySelectorAll('code');
+    const checkout = document.getElementById('fit-checkout');
+    const choices = box.querySelectorAll('.clock-presets button');
+    const pairs = [
+      ['2026-11-19T00:00:00.123456001+05:30', '2026-11-18T18:30:00.123456000Z'],
+      ['2026-11-19T00:00:00+05:30', '2026-11-18T18:30:00Z'],
+      ['2026-11-18T13:29:59.999999-05:00', '2026-11-18T18:30:00Z'],
+      ['2026-11-18T19:30:00+00:60', '2026-11-18T18:30:00Z']
+    ];
+
+    function drawClock(index) {
+      choices.forEach((b, j) => b.setAttribute('aria-pressed', String(j === index)));
+      const a = parseClock(start.value), b = parseClock(stop.value);
+      start.setAttribute('aria-invalid', String(!a));
+      stop.setAttribute('aria-invalid', String(!b));
+      pair.hidden = !a || !b;
+      const hold = index < 0 && Boolean(start.value.trim() || stop.value.trim()) && (!a || !b || a.places > 6 || b.places > 6);
+      document.getElementById('clock-hold').hidden = !hold;
+      checkout.toggleAttribute('data-clock-hold', hold);
+      updateFit();
+      codes.forEach(el => el.textContent = '');
+      if (pair.hidden) {
+        panel.setAttribute('data-review', '');
+        call.textContent = !a && !b ? 'Check both timestamps' : !a ? 'Check the fill time' : 'Check the cutoff';
+        if (!start.value.trim() && !stop.value.trim()) {
+          call.textContent = 'Enter two timestamps or choose an example';
+          why.textContent = '';
+          [start, stop].forEach(el => el.removeAttribute('aria-invalid'));
+          return;
+        }
+        why.textContent = 'Use a valid date and time with seconds and a known offset. Use Z for UTC. Offset minutes run from 00 to 59. If an offset is unknown or the fraction exceeds nine digits, check the original export.';
+        return;
+      }
+      const {gap, changed, lost, fine} = compareClock(a, b);
+      const abs = gap < 0 ? -gap : gap;
+      const units = [[1000000000, 's'], [1000000, 'ms'], [1000, 'µs'], [1, 'ns']];
+      const [scale, unit] = units.find(([n]) => abs % BigInt(n) === BigInt(0));
+      const interval = (abs / BigInt(scale)).toLocaleString('en-US') + ' ' + unit;
+      call.textContent = gap > 0 ? 'Exclude · ' + interval + ' late' :
+        gap < 0 ? 'Include · ' + interval + ' early' : 'Include · exactly at the cutoff';
+      panel.toggleAttribute('data-review', gap > 0 || fine);
+      [a, b].forEach((v, j) => {
+        const code = codes[j];
+        code.textContent = v.utc.replace('T', ' ') + '.' + v.ns.slice(0, 6);
+        const tail = document.createElement(lost ? 'mark' : 'span');
+        tail.textContent = v.ns.slice(6);
+        code.append(tail, 'Z');
+      });
+      why.textContent = changed ? 'Keeping only six fractional digits turns this late fill into an apparent tie. That would include it by mistake.' :
+        lost ? 'Keeping only six fractional digits hides the gap. The fill still belongs in the window.' :
+        gap === BigInt(0) ? 'These times identify the same instant. The last instant counts because the cutoff is inclusive.' :
+        gap > 0 ? 'The fill occurred after this snapshot. Check the next reporting window.' :
+        'The fill occurred before the cutoff. Now match the account and fill ID in the journal.';
+    }
+    function usePair(index) {
+      [start.value, stop.value] = pairs[index];
+      [start, stop].forEach(el => el.scrollLeft = 0);
+      drawClock(index);
+    }
+    choices.forEach((btn, j) => btn.addEventListener('click', () => usePair(j)));
+    box.addEventListener('input', () => drawClock(-1));
+    function showClock() {
+      if (location.hash === '#cutoff') box.open = true;
+    }
+    document.querySelectorAll('a[href="#cutoff"]').forEach(link => link.addEventListener('click', () => {
+      box.open = true;
+    }));
+    window.addEventListener('hashchange', showClock);
+    window.addEventListener('pageshow', () => drawClock(pairs.findIndex(([a,b]) => a === start.value && b === stop.value)));
+    box.hidden = false;
+    usePair(0);
+    showClock();
+  })();
   </script>
 </body>
 </html>
