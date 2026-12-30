@@ -35,7 +35,9 @@ figure svg{height:4rem;width:100%}
 figcaption{grid-column:1/-1;font-size:.82rem;text-align:center;margin-top:.75rem;color:#e2f1e9}
 .workspace{background:white;border:1px solid var(--line);border-radius:1rem;padding:clamp(1rem,2.5vw,1.7rem);box-shadow:0 3px 7px #17342c04}
 .nav{justify-content:flex-start;gap:.48rem}
-button,textarea{font:inherit;color:inherit}
+button,textarea,select{font:inherit;color:inherit}
+#flex-options{display:flex;align-items:center;flex-wrap:wrap;gap:.55rem 1rem;margin-top:.9rem;font-size:.94rem}
+#flex-type{max-width:100%;background:#f5faf8;padding:.5rem;border:1px solid #7e9d95;min-height:2.75rem;border-radius:.45rem;font-size:1rem}
 button{cursor:pointer;min-height:2.75rem;background:#fff;border:1px solid #9bb3ab;border-radius:.5rem;padding:.5rem .9rem;font-size:.92rem;font-weight:650}
 button:hover{background:#ecf5ef;border-color:#376960}
 button[aria-pressed=true],.primary{background:var(--green);color:white;border-color:var(--green)}
@@ -45,7 +47,7 @@ button[aria-pressed=true],.primary{background:var(--green);color:white;border-co
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
 label{min-width:0;display:block;font-weight:650}
 textarea{display:block;background:#f8faf8;resize:vertical;width:100%;font: .94rem/1.5 ui-monospace,monospace;min-height:5.8rem;padding:.62rem .7rem;margin-top:.32rem;border:1px solid #92a9a3;border-radius:.4rem;overflow-wrap:anywhere;tab-size:2}
-textarea[readonly]{background:#f1f5f3;border-color:#d0ddd8}
+textarea[readonly]{field-sizing:content;background:#f1f5f3;border-color:#d0ddd8}
 textarea[aria-invalid=true]{border-color:var(--rust)}
 .errors{color:var(--rust);font-size:.92rem;font-weight:600;display:block}
 .errors:not(:empty){margin-top:.38rem}
@@ -88,7 +90,7 @@ figcaption{grid-column:auto;margin:0;font-size:.78rem;padding-left:.3rem;text-wr
 .ticket{font-size:.74rem;padding:.2rem .3rem}
 .nav{display:grid;grid-template-columns:1fr 1fr;align-items:stretch}
 button{padding:.5rem .35rem;font-size:.88rem}
-textarea{font-size:1rem;min-height:7.4rem}
+textarea{font-size:1rem;min-height:7.4rem}textarea[readonly]{min-height:5.8rem}
 .row{grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem .85rem;font-size:.94rem;padding:.9rem 0}
 .heads{display:none}
 .mobile{display:block;font:600 .77rem/1.35 system-ui,sans-serif;color:var(--muted)}
@@ -127,6 +129,12 @@ textarea{font-size:1rem;min-height:7.4rem}
       <button type="button" data-set="ready" aria-pressed="false">Mapped pair</button>
       <button type="button" data-set="own" aria-pressed="false">Use my headers</button>
     </div>
+    <label for="flex-type" id="flex-options" hidden>Illustrative report
+      <select id="flex-type">
+        <option value="flex">Trade Confirmation</option>
+        <option value="activity">Activity · Executions</option>
+      </select>
+    </label>
     <p id="hint">Fictional example. The journal kept the order ID and lost the two fill IDs.</p>
     <noscript><p>This check needs JavaScript. The example and field guide below also work without it.</p></noscript>
     <div class="pair">
@@ -169,8 +177,9 @@ textarea{font-size:1rem;min-height:7.4rem}
     </article>
   </div>
   <details>
-    <summary>How does the Flex example work?</summary>
-    <p>Interactive Brokers lists <code>ExecID</code> for an execution and <code>OrderID</code> for an order. It also distinguishes <code>Date/Time</code> from <code>OrderTime</code>. See the <a href="https://ibkrguides.com/reportingreference/reportguide/trade%20confirmation%20configuration.htm">Trade Confirmation field definitions</a> and <a href="https://www.ibkrguides.com/adminportal/performanceandstatements/tradeflex.htm">Flex Query settings</a>.</p>
+    <summary>How do the two IBKR Flex examples differ?</summary>
+    <p>In Trade Confirmation reports, Interactive Brokers lists <code>ExecID</code> for an execution and <code>OrderID</code> for an order. It also distinguishes <code>Date/Time</code> from <code>OrderTime</code>. See the <a href="https://ibkrguides.com/reportingreference/reportguide/trade%20confirmation%20configuration.htm">Trade Confirmation field definitions</a> and <a href="https://www.ibkrguides.com/adminportal/performanceandstatements/tradeflex.htm">Flex Query settings</a>.</p>
+    <p>In an <a href="https://www.ibkrguides.com/reportingreference/reportguide/tradesfq.htm">Activity Flex report</a>, look for the Executions level and <code>IB Execution ID</code>. A single <code>IB Order ID</code> can appear on several rows. Check the <a href="https://ibkrguides.com/releasenotes/archive/statements-and-reports-archive.htm">combined Date/Time field</a> and confirm its time zone before mapping. A trade date by itself cannot establish the execution time.</p>
     <p>The column selection here is illustrative. Check your actual format, time zone, fee coverage, currency and sign. A commission field alone cannot establish an integer fee in USD cents. This independent worksheet never accesses a brokerage or imports a Flex file.</p>
   </details>
   <details>
@@ -192,6 +201,7 @@ const schemas=[
 const examples={
   missing:[schemas[0].join(","),"account,order_id,trade_day,quantity,fee_cents","Fictional example. The journal kept the order ID and lost the two fill IDs."],
   flex:["ClientAccountID,OrderID,ExecID,Date/Time,Quantity,Commission,CommissionCurrency","account,execution_id,trade_day,quantity,fee_cents","Illustrative IBKR Flex columns and a fictional journal. Check the proposed mapping before changing any field."],
+  activity:["Account ID,IB Order ID,IB Execution ID,Date/Time,Quantity,IB Commission,IB Commission Currency","account,execution_id,trade_day,quantity,fee_cents","Activity Flex example. The order can have multiple fills. Use the execution reference and verify which fee the journal records."],
   ready:[...schemas.map(a=>a.join(",")),"Fictional example. These names match the two templates. Values still need checking."],
   own:["","","Paste column names only, separated by commas or tabs. Omit data rows, personal names, account numbers and private labels."]
 };
@@ -204,7 +214,7 @@ const fields=[
 ];
 const synonyms={
   account:["account","accountid","accountcode","clientaccountid","brokeraccount","brokeraccountid"],
-  fill_id:["fillid","execid","executionid","ibexecid","brokerexecutionid","brokerfillid"],
+  fill_id:["fillid","execid","executionid","ibexecid","ibexecutionid","brokerexecutionid","brokerfillid"],
   executed_at:["executedat","exectime","executiontime","filltime","filledat","datetime","executiondatetime"],
   trade_day:["tradeday","tradedate","journaldate","journalday"],
   quantity:["quantity","qty","fillqty","filledquantity","fillquantity","executedquantity","executionqty"],
@@ -250,7 +260,7 @@ function parseHeader(line){
 function inspect(header,field){
   const choices=header.names.filter(cell=>synonyms[field].includes(cell.key));
   if(!choices.length){
-    const order=field==="fill_id"&&header.names.some(cell=>["orderid","orderreference","brokerageorderid","iborderid","orderref","orderno","ordernumber"].includes(cell.key));
+    const order=field==="fill_id"&&header.names.some(cell=>["orderid","orderreference","brokerageorderid","iborderid","exchangeorderid","orderref","orderno","ordernumber"].includes(cell.key));
     return {kind:"bad",status:order?"Order ID found":"Unrecognized",field,choices,order};
   }
   if(choices.length>1)return {kind:"bad",status:"Choose one",field,choices};
@@ -294,7 +304,7 @@ function node(tag,txt,cls=""){
 function describe(c){return c.choices.map(v=>v.column+". "+v.name).join(" / ")}
 let active="missing",notes="",own=["",""];
 function render(data){
-  const lines=["Trade Import Verifier | Header review",active==="own"?"Headers entered on this device":"Fictional example",data.headline+" ("+data.count+")",data.step,""];
+  const lines=["Trade Import Verifier | Header review",active==="own"?"Headers entered on this device":active==="flex"?"Illustrative IBKR Flex example — "+el("flex-type").selectedOptions[0].textContent:"Fictional example",data.headline+" ("+data.count+")",data.step,""];
   el("ribbon").dataset.tone=data.tone;
   el("summary").textContent=data.headline;
   el("count").textContent=data.count;
@@ -341,12 +351,15 @@ function select(name){
   active=name;
   reset();
   document.querySelectorAll("[data-set]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.set===active)));
-  el("hint").textContent=examples[name][2];
+  el("flex-options").hidden=name!=="flex";
+  const preset=examples[name==="flex"?el("flex-type").value:name];
+  el("hint").textContent=preset[2];
   el("buttons").hidden=name!=="own";
-  boxes.forEach((b,i)=>{b.readOnly=name!=="own";b.value=b.readOnly?examples[name][i]:own[i]});
+  boxes.forEach((b,i)=>{b.readOnly=name!=="own";b.value=b.readOnly?preset[i]:own[i]});
   if(name==="own")boxes[0].focus();
   else check();
 }
+el("flex-type").addEventListener("change",()=>select("flex"));
 document.querySelectorAll("[data-set]").forEach(b=>b.addEventListener("click",()=>select(b.dataset.set)));
 boxes.forEach(b=>{
   b.addEventListener("input",reset);
