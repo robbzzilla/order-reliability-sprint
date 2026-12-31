@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>CME SOFR split fills | A free order recovery check</title>
+<meta name="description" content="Compare two fictional middle-leg fills from a SOFR butterfly. Try seven recovery outcomes at two sizes. Download 14 free JSON cases and a price worksheet.">
+<link rel="canonical" href="https://robbzzilla.github.io/order-reliability-sprint/sofr-split-fills.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CME SOFR split fills | A free order recovery check">
+<meta property="og:description" content="Compare two fictional middle-leg fills from a SOFR butterfly. Try seven recovery outcomes at two sizes. Download 14 free JSON cases and a price worksheet.">
+<meta property="og:url" content="https://robbzzilla.github.io/order-reliability-sprint/sofr-split-fills.html">
+<meta property="og:image" content="https://robbzzilla.github.io/order-reliability-sprint/previews/sofr-split-fills.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fills A17 and B24 have swapped prices. Quantity and average still agree.">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{color-scheme:light;--navy:#102d3c;--teal:#006454;--ink:#123045;--quiet:#465e6a;--paper:#f6f6f0;--line:#c4cfcf;--warn:#97390e;--warm:#ffeddf;--good:#d7f5e8;font-family:"Segoe UI",system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.54}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,fieldset,legend,dl,dd,figure{margin:0}
+body{font-variant-numeric:tabular-nums}
+.wrap{width:min(1128px,92%);margin:auto}
+a{color:var(--teal);text-underline-offset:3px}
+a:hover{color:var(--warn)}
+a:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible+span{outline:3px solid #b3420b;outline-offset:4px}
+header{background:var(--navy);color:#fff}
+header a{color:#effcf8;font-weight:650;text-decoration:none}
+header a:hover{color:#f9d5b3;text-decoration:underline}
+header a:focus-visible{outline-color:#ffd399}
+header .wrap,.brand,nav,.lineup,.results,.tickets,.downloads,.bottom{display:flex;align-items:center;gap:1rem}
+.mobileChoice{display:none}
+header .wrap,.lineup,.results,.tickets,.bottom{justify-content:space-between}
+header .wrap{min-height:64px;flex-wrap:wrap;padding:.7rem 0}
+nav{font-size:.92rem;font-weight:600;gap:1.5rem}
+.brand{font-weight:760;letter-spacing:-.02em;gap:.6rem}
+.kicker,dt,.slug{font:700 .8rem/1.42 Consolas,"Courier New",monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--teal)}
+.intro{padding:2rem 0 1.35rem}
+h1,h2{letter-spacing:-.04em;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(2rem,4.6vw,3.45rem);margin:.4rem 0 .6rem;font-weight:720}
+.lead{font-size:1.09rem;max-width:82ch;color:var(--quiet)}
+h2{font-size:clamp(1.44rem,2.6vw,2rem)}
+h3{font-size:1.3rem;line-height:1.25;letter-spacing:-.02em}
+fieldset{padding:0;border:0;min-width:0}
+legend{padding:0}
+.visually-hidden,.cases input{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.cases{display:flex;gap:.48rem;flex-wrap:wrap}
+.cases label{position:relative;cursor:pointer;flex-grow:1}
+.cases span,select,.btn{display:flex;align-items:center;justify-content:center;border-radius:6px;min-height:44px;border:1px solid #8fa5a8;background:white;color:var(--ink);font-weight:650;font-size:.96rem;line-height:1.25;padding:.75rem .78rem;text-align:center}
+.cases input:checked+span{background:var(--navy);color:white;border-color:var(--navy);box-shadow:inset 0 -4px 0 #68d8ba}
+.cases input:not(:checked)+span:hover,.btn:hover{background:#e1f6ee;border-color:var(--teal);color:#003c33}
+.board{border-radius:12px;background:#fff;border:1px solid var(--line);margin-top:1.18rem;overflow:hidden;box-shadow:0 4px 0 #dae3dd66}
+.lineup{padding:1.12rem 1.42rem;background:#edf2f1;gap:.55rem;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.order{font-weight:720;display:flex;gap:.92rem;align-items:center}
+.order svg{flex:none}
+.order small{font-weight:500;color:var(--quiet);display:block;font-size:.92rem}
+.size{display:flex;align-items:center;gap:.65rem;font-weight:600;font-size:.93rem}
+select{display:block;font-family:inherit;padding:.5rem .68rem;cursor:pointer}
+.tickets{align-items:stretch;gap:0}
+.ticket{width:50%;padding:1.28rem 1.43rem .9rem}
+.ticket+.ticket{border-left:1px dashed #91abac}
+.ticket h3{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;justify-content:space-between}
+.slug{color:var(--quiet);font-size:.76rem}
+table{width:100%;border-collapse:collapse;text-align:right;font:1.07rem/1.4 Consolas,"Courier New",monospace;margin-top:.73rem}
+th{color:var(--quiet);font-family:"Segoe UI",system-ui,sans-serif;line-height:1.25;font-weight:550;font-size:.91rem}
+th,td{padding:.47rem .42rem;border-bottom:1px solid #dce2e2}
+th:first-child,td:first-child{text-align:left}
+tbody td:first-child{font-weight:bold}
+tfoot th,tfoot td{font-size:.98rem;font-weight:700;border:0;padding-top:.72rem;color:var(--navy)}
+.bad{background:var(--warm);color:var(--warn);font-weight:bold}
+.results{gap:1.5rem;border-top:1px solid var(--line);padding:1.4rem;background:#fbfcfa}
+#why{color:var(--quiet);max-width:58ch;margin-top:.45rem}
+dl{display:grid;grid-template-columns:repeat(2,minmax(9.8rem,1fr));gap:.75rem}
+dl>div{padding:.82rem 1rem;border-radius:8px;background:#e5eaf1}
+dt{font-size:.75rem;color:inherit}
+dd{font-weight:750;font-size:1.25rem}
+[data-tone=ok]{color:#075142;background:var(--good)}
+[data-tone=issue]{color:#863009;background:var(--warm)}
+.sub{font-size:.9rem;color:var(--quiet);margin:.7rem 0}
+.details{padding-top:.75rem}
+summary{cursor:pointer;font-weight:660;color:var(--teal)}
+details p{margin:.6rem 0;max-width:89ch}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2.45rem;margin:2.2rem 0 2.1rem}
+.panel{border-top:3px solid var(--ink);padding-top:1.2rem;min-width:0}
+.panel p,.lower p{max-width:72ch;margin:.77rem 0}
+.panel .kicker{margin:0 0 .46rem}
+.downloads{flex-wrap:wrap;gap:.6rem;margin-top:1rem;align-items:stretch}
+.btn{color:var(--teal);text-decoration:none;border-color:var(--teal);width:fit-content;padding:.8rem 1rem}
+.primary{color:white;background:var(--teal)}
+.lower{padding:1.55rem 0;border-top:1px solid var(--line)}
+.lower h2{font-size:1.5rem}
+.lower p{max-width:96ch}
+code{font:600 .95em Consolas,monospace;overflow-wrap:anywhere}
+.note,footer{font-size:.91rem;color:var(--quiet)}
+footer{border-top:1px solid var(--line);padding:1.55rem 0 2.2rem}
+.bottom{align-items:start}
+.bottom p{max-width:59ch}
+.bottom nav{flex-wrap:wrap;gap:.6rem 1.1rem}
+[hidden]{display:none!important}
+@media(max-width:950px){
+  .intro{padding-top:1.38rem}
+  .cases span{padding:.64rem .55rem}
+  .results{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1.1rem}
+  dl{grid-template-columns:1fr;gap:.5rem}
+  dl>div{padding:.58rem .75rem;min-width:10.3rem}
+  .split{gap:1.5rem}
+  .ticket{padding-inline:1rem}
+  .bottom{flex-direction:column}
+}
+@media(max-width:720px){
+  header .wrap{gap:.54rem}
+  header nav{gap:1.1rem}
+  .board{display:flex;flex-direction:column}
+  .fullControls{display:none}
+  .mobileChoice{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:.4rem 1rem;font-weight:650;font-size:.96rem}
+  .mobileChoice select{flex:1 1 10rem}
+  .lineup{order:-2}
+  .tickets{flex-direction:column}
+  .ticket{width:100%;padding:1rem .92rem .72rem}
+  .ticket+.ticket{border-top:1px dashed #9ab0b2;border-left:0}
+  .lineup{padding:.85rem .97rem}
+  .order{gap:.68rem}
+  .order svg{width:36px}
+  .lead{font-size:1rem}
+  th,td{padding:.34rem .25rem}
+  .results{order:-1;border:0;border-bottom:1px solid var(--line);display:flex;align-items:stretch;flex-direction:column-reverse;padding:1.05rem .9rem 1.25rem;gap:1rem}
+  dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+  dl>div{min-width:0;padding:.7rem}
+  dd{font-size:1.1rem}
+  .split{grid-template-columns:1fr;margin:1.55rem 0}
+  .btn{padding:.78rem .75rem}
+}
+@media(max-width:420px){
+  .intro{padding-top:1.15rem}
+  .order svg{display:none}
+  .board{margin-top:.9rem}
+  h3{font-size:1.1rem}
+  .slug,dt{letter-spacing:.03em}
+  .btn{width:100%}
+}
+@media(forced-colors:active){.cases input:checked+span{outline:3px double Highlight;outline-offset:-5px}.bad{text-decoration:underline}}
+@media print{
+  header,footer,fieldset,select,.mobileChoice,.details,.downloads,.btn,.split,#check-source{display:none!important}
+  .wrap{width:100%}
+  .intro{padding-top:.6rem}
+  h1{font-size:1.75rem}
+  .board{break-inside:avoid;box-shadow:none}
+  .tickets{flex-direction:row}
+  .ticket{width:50%;padding:.64rem}
+  .ticket+.ticket{border-top:0;border-left:1px dashed #aaa}
+  .results{display:block;padding:.8rem}
+  dl{grid-template-columns:1fr 1fr;margin:.8rem 0 0}
+  .lower{padding:.7rem 0}
+  .lower p{font-size:.9rem}
+  .size{display:none}
+  *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="https://robbzzilla.github.io/order-reliability-sprint/">
+      <svg width="29" height="27" viewBox="0 0 29 27" aria-hidden="true" fill="none" stroke="#7dedce" stroke-width="3"><path d="M1 4H18L25 11M1 14H12M1 23H14L26 11M18 11H26V3"/></svg>
+      Order Reliability Sprint
+    </a>
+    <nav aria-label="Other tools"><a href="https://robbzzilla.github.io/order-reliability-sprint/broker-fill-converter.html">Fill converter</a><a href="https://robbzzilla.github.io/order-reliability-sprint/#review-scope">Written review</a></nav>
+  </div>
+</header>
+<main class="wrap">
+  <section class="intro">
+    <p class="kicker">CME SOFR · Fictional split fills</p>
+    <h1>Can a bad fill hide in a correct total?</h1>
+    <p class="lead">One order filled at two prices. Compare the source with the app after a reconnect. Try a different recovery outcome and check which differences the totals miss.</p>
+  </section>
+  <section id="static" class="panel">
+    <h2>Two units at an average of 9502.25</h2>
+    <p>In the source, A17 has one unit at 9502.00 and B24 has one at 9502.50. If the app swaps the prices, the total and average stay the same. Only a price comparison by execution ID catches that difference.</p>
+    <p>Enable JavaScript to compare the seven examples and download the fictional records.</p>
+  </section>
+  <div id="interactive" hidden>
+    <fieldset class="fullControls">
+      <legend class="visually-hidden">Choose the recovered records</legend>
+      <div id="cases" class="cases">
+            <label><input type="radio" name="view" value="swap" checked><span>Prices swapped</span></label>
+            <label><input type="radio" name="view" value="clean"><span>Clean copy</span></label>
+            <label><input type="radio" name="view" value="replay"><span>Row repeated</span></label>
+            <label><input type="radio" name="view" value="gap"><span>Missing fill</span></label>
+            <label><input type="radio" name="view" value="average"><span>One average</span></label>
+            <label><input type="radio" name="view" value="retry"><span>Retry unknown</span></label>
+            <label><input type="radio" name="view" value="empty"><span>No snapshot</span></label>
+      </div>
+    </fieldset>
+    <label class="mobileChoice" for="choice">Recovered records
+      <select id="choice">
+        <option value="swap">Prices swapped</option>
+        <option value="clean">Clean copy</option>
+        <option value="replay">Row repeated</option>
+        <option value="gap">Missing fill</option>
+        <option value="average">One average</option>
+        <option value="retry">Retry unknown</option>
+        <option value="empty">No snapshot</option>
+      </select>
+    </label>
+    <section class="board" aria-label="Fictional order comparison">
+      <div class="lineup">
+        <div class="order">
+          <svg aria-hidden="true" width="52" height="42" viewBox="0 0 52 42" fill="none" stroke="#006454" stroke-width="2.5" stroke-linecap="round">
+            <path d="M9 21H15C26 21 25 8 34 8H42M15 21C26 21 25 34 34 34H42"/>
+            <circle cx="6" cy="21" r="4" fill="#d6f6e8"/><circle cx="46" cy="8" r="4" fill="#d6f6e8"/><circle cx="46" cy="34" r="4" fill="#d6f6e8"/>
+          </svg>
+          <div><span id="caseName"></span><small>Leg 2 · <span id="submission"></span></small></div>
+        </div>
+        <label class="size" for="qty">Order size
+          <select id="qty"><option value="2">2 units</option><option value="200">200 units</option></select>
+        </label>
+      </div>
+      <div class="tickets">
+          <section class="ticket">
+            <h3>Source <span class="slug" id="brokerState"></span></h3>
+            <table aria-label="Source records">
+              <thead><tr><th scope="col">ID</th><th scope="col">Units</th><th scope="col">Price</th></tr></thead>
+              <tbody id="sourceRows"></tbody>
+              <tfoot id="sourceSum"></tfoot>
+            </table>
+          </section>
+          <section class="ticket">
+            <h3>Recovered app <span class="slug" id="appState"></span></h3>
+            <table aria-label="Recovered app records">
+              <thead><tr><th scope="col">ID</th><th scope="col">Units</th><th scope="col">Price</th></tr></thead>
+              <tbody id="savedRows"></tbody>
+              <tfoot id="savedSum"></tfoot>
+            </table>
+          </section>
+      </div>
+      <div class="results" role="status" aria-live="polite" aria-atomic="true">
+        <div><h2 id="finding"></h2><p id="why"></p></div>
+        <dl>
+          <div><dt>Tester result</dt><dd id="result"></dd></div>
+          <div><dt>Price by ID</dt><dd id="priceResult"></dd></div>
+        </dl>
+      </div>
+    </section>
+    <p class="sub">The tester checks order and execution IDs, quantities, order state and resubmission evidence. This page compares the fictional prices separately.</p>
+    <details class="details"><summary>How to read these results</summary>
+      <p>Each example covers one order at a shared cutoff. A17 and B24 are stable identifiers from an agreed mapping. The source is independent of the application. Positions, trade corrections and individual intermediate updates are outside these snapshots.</p>
+      <p>The tester result is the expected output for the selected JSON. REVIEW means the records differ or evidence is missing. The program runs offline after purchase. This page uses prechecked examples.</p>
+      <p>The separate price check pairs rows by ID and quantity. It says Unverified if either side lacks a unique match. The row marked SUM represents a combined export that lacks the two original IDs. A summary can be valid for reporting even when it cannot prove fill-level recovery.</p>
+      <p>Selected case <code id="caseId"></code>. Copy the page address to share this selection. No account data, uploads or broker connections.</p>
+    </details>
+    <div class="split">
+      <section class="panel">
+        <p class="kicker">Free files</p>
+        <h2>Try all 14 cases</h2>
+        <p>Each recovery outcome has a 2-unit and a 200-unit example. JSON is the tester input. The separate CSV includes the price evidence for both sides.</p>
+        <div class="downloads">
+          <a class="btn primary" id="allInput" download="sofr-split-fills.json">All cases · JSON</a>
+          <a class="btn" id="allEvidence" download="sofr-fill-evidence.csv">Price rows · CSV</a>
+          <a class="btn" id="single">Selected case · JSON</a>
+        </div>
+        <p class="note">Already have the tester? Run <code>python check_recovery.py sofr-split-fills.json</code> from its folder. Expect 4 passes and 10 reviews, with exit code 1.</p>
+      </section>
+      <section class="panel">
+        <p class="kicker">Engineering review</p>
+        <h2>Test one adapter</h2>
+        <p>For $2,500 USD, get written findings and replay files for duplicate delivery, a reconnect gap, a cancel race and a submission timeout. The ten business days start after written approval and receipt of the agreed sandbox results or redacted exports. Your team owns certification and release.</p>
+        <a class="btn primary" href="https://robbzzilla.github.io/order-reliability-sprint/#review-scope">Review the written scope</a>
+        <p>Prefer to run the ID and quantity checks yourself? The <a href="https://order-reliability-sprint-shop.fourthwall.com/products/broker-order-recovery-tester?utm_source=github_pages&amp;utm_medium=example&amp;utm_campaign=sofr_split_fills">Broker Order Recovery Tester</a> is $249 USD once for one team. It runs offline with Python 3.10+ and leaves prices to a separate check.</p>
+      </section>
+    </div>
+  </div>
+  <section class="lower">
+    <h2>Why two fills?</h2>
+    <p>CME describes a mixed-tick three-month SOFR butterfly where an implied middle-leg price falls between two valid ticks. In that case, the middle leg fills in equal parts at the adjacent prices. The examples above use invented IDs and prices to illustrate recovery of those two records.</p>
+    <p><a href="https://www.cmegroup.com/notices/electronic-trading/2026/12/20261228.html">CME’s December 28 notice</a> schedules testing in New Release for January 10, 2027 and production for January 31 (February 1 trade date). Check the current <a href="https://cmegroupclientsite.atlassian.net/wiki/spaces/EPICSANDBOX/pages/2101739522/Three-Month+SOFR+Futures+and+Spreads+Minimum+Price+Fluctuation+and+Implied+Functionality+Change">client impact assessment</a> before planning a test.</p>
+  </section>
+</main>
+<footer class="wrap">
+  <div class="bottom">
+    <p>Independent software example from Order Reliability Sprint. No exchange affiliation, live data or trading instructions.</p>
+    <nav aria-label="Learn more"><a href="https://robbzzilla.github.io/order-reliability-sprint/miax-options-closed-orders.html">MIAX closed orders</a><a href="https://robbzzilla.github.io/order-reliability-sprint/about.html">About the project</a></nav>
+  </div>
+</footer>
+<script>
+'use strict';
+(()=>{
+// Fixed, fictional inputs. A verdict describes this example only.
+const examples = [
+  ['swap','Prices swapped','Right total, wrong prices.',
+   'Each fill kept its ID and quantity. The two prices traded places. Even the weighted average is unchanged. Match each fill to its own price.', 'PASS','Mismatch'],
+  ['clean','Clean copy','Both records match.',
+   'The app lists the second fill first. The comparison follows each ID. Each ID still has the right quantity and price.', 'PASS','Match'],
+  ['replay','Row repeated','One fill appears twice.',
+   'A17 appears twice and B24 is missing. The total still matches. Find the missing record before you reconcile prices.', 'REVIEW','Unverified'],
+  ['gap','Missing fill','The second fill is missing.',
+   'The application stopped at a partial fill. Check the recovery history for B24 before deciding what the application knew at the cutoff.', 'REVIEW','Unverified'],
+  ['average','One average','One row replaced two.',
+   'The quantity and average agree. The application export contains only a summary. Ask for its fill-level rows before concluding that it lost either execution.', 'REVIEW','Unverified'],
+  ['retry','Retry unknown','The fills match. The retry is unknown.',
+   'Both booked rows match. The submission log is missing, so a second send cannot be ruled out. Request the record for this order intent.', 'REVIEW','Match'],
+  ['empty','No snapshot','The application export is missing.',
+   'There is no application snapshot at this cutoff. Obtain it before drawing any conclusion about quantities or prices.', 'REVIEW','Unverified']
+];
+const ids = examples.map(entry => entry[0]);
+const sizes = [2,200];
+function example(key,total) {
+  if (!ids.includes(key) || !sizes.includes(total)) throw new Error('Unknown example');
+  const quantity=total/2;
+  const source = [['A17',quantity,950200],['B24',quantity,950250]];
+  const [a,b] = source;
+  const observed = {
+    clean:[b,a],
+    swap:[[a[0],quantity,b[2]],[b[0],quantity,a[2]]],
+    replay:[a,a],
+    gap:[a],
+    average:[['SUM',total,950225]],
+    retry:[a,b],
+    empty:null
+  }[key];
+  const id='leg2-'+key+'-'+total;
+  const snapshot = rows => rows && ({
+    broker_order_id:'SIM-'+id,
+    state: rows===observed && key==='gap' ? 'PARTIALLY_FILLED' : 'FILLED',
+    fills: rows.map(([execution_id,quantity])=>({execution_id,quantity}))
+  });
+  const input = {
+    case_id:id, ordered_quantity:total,
+    expected:snapshot(source), observed:snapshot(observed),
+    resubmitted:key==='retry'?null:false
+  };
+  return {source,observed,input};
+}
+function priceCheck(source,observed) {
+  if (!observed || source.length!==observed.length) return 'Unverified';
+  const saved = new Map(observed.map(([id,n,value])=>[id,[n,value]]));
+  if (saved.size!==source.length || source.some(([id,n])=>saved.get(id)?.[0]!==n)) return 'Unverified';
+  return source.every(([id,n,value])=>saved.get(id)[1]===value)?'Match':'Mismatch';
+}
+const price = n=>Math.trunc(n/100)+'.'+String(n%100).padStart(2,'0');
+function pairsCSV(cases) {
+  const header = ['case','record_set','evidence','execution_or_summary_id','units','price_label'];
+  const lines = [header];
+  for (const c of cases) {
+    for (const [which,list] of [['source',c.source],['application',c.observed]]) {
+      if (!list) lines.push([c.input.case_id,which,'missing_snapshot','','','']);
+      else list.forEach(([id,n,value])=>lines.push([c.input.case_id,which,id==='SUM'?'summary':'fill',id,n,price(value)]));
+    }
+  }
+  return lines.map(row=>row.join(',')).join('\r\n')+'\r\n';
+}
+const $ = id=>document.getElementById(id);
+const checks = $('cases');
+const radios = [...checks.querySelectorAll('input')];
+const output = sizes.flatMap(total=>ids.map(id=>example(id,total)));
+function download(link,type,contents) {
+  const address=URL.createObjectURL(new Blob([contents],{type}));
+  link.href=address;
+}
+const inputFile = items=>JSON.stringify({schema:1,cases:items.map(c=>c.input)},null,2)+'\n';
+download($('allInput'),'application/json',inputFile(output));
+download($('allEvidence'),'text/csv;charset=utf-8',pairsCSV(output));
+let single, showing;
+function amount(rows) {
+  const units = rows.reduce((sum,row)=>sum+row[1],0);
+  const average = rows.reduce((sum,row)=>sum+row[1]*row[2],0)/units;
+  return [String(units),price(average)];
+}
+function cell(row,value,tag='td',flag=false){
+  const n = document.createElement(tag);
+  n.textContent=value;
+  if (tag==='th') n.scope='row';
+  if(flag) n.className='bad';
+  row.append(n);
+}
+function renderTable(prefix,rows,key) {
+  const body=$(prefix+'Rows');
+  const footer=$(prefix+'Sum');
+  body.replaceChildren();
+  footer.replaceChildren();
+  if(!rows) {
+    const t = body.insertRow().insertCell();
+    t.colSpan=3;
+    t.textContent='No records available';
+    return;
+  }
+  rows.forEach(([id,n,value],index)=>{
+    const row=body.insertRow();
+    const saved=prefix==='saved';
+    cell(row,id,'td',saved && ((index===1 && key==='replay')||key==='average'));
+    cell(row,String(n));
+    cell(row,price(value),'td',saved && key==='swap');
+  });
+  const [count,mean]=amount(rows);
+  const bottom = footer.insertRow();
+  cell(bottom,'Total / avg','th');
+  cell(bottom,count);
+  cell(bottom,mean);
+}
+function badge(id,value){
+  const el=$(id);
+  el.textContent=value;
+  el.parentElement.dataset.tone=['Match','PASS'].includes(value)?'ok':value==='Unverified'?'unknown':'issue';
+}
+function show(fragment) {
+  const [requested,quantity,extra]=fragment.replace(/^#/,'').split('/');
+  const key=ids.includes(requested)&&extra===undefined?requested:ids[0];
+  const n=quantity==='200'&&key===requested?200:2;
+  const [,label,title,why,verdict] = examples[ids.indexOf(key)];
+  const entry = example(key,n);
+  radios[ids.indexOf(key)].checked=true;
+  $('qty').value=String(n);
+  $('choice').value=key;
+  if (showing===fragment) return;
+  showing=fragment;
+  $('caseName').textContent=label+' · '+n+' units';
+  $('brokerState').textContent='Filled';
+  $('appState').textContent=entry.observed?(entry.input.observed.state==='FILLED'?'Filled':'Partial'):'Unavailable';
+  $('submission').textContent=entry.input.resubmitted===null?'Resubmission unknown':'No resubmission recorded';
+  renderTable('source',entry.source,key);
+  renderTable('saved',entry.observed,key);
+  $('finding').textContent=title;
+  $('why').textContent=why;
+  badge('result',verdict);
+  badge('priceResult',priceCheck(entry.source,entry.observed));
+  if(single) URL.revokeObjectURL(single);
+  single=URL.createObjectURL(new Blob([inputFile([entry])],{type:'application/json'}));
+  $('single').href=single;
+  $('single').download=entry.input.case_id+'.json';
+  $('single').textContent='Selected case · JSON';
+  $('single').setAttribute('aria-label','Download '+label+', '+n+' units as tester JSON');
+  $('caseId').textContent=entry.input.case_id;
+}
+function selected(){
+  const key=radios.find(r=>r.checked).value;
+  const address='#'+key+'/'+$('qty').value;
+  show(address);
+  if (location.hash!==address) location.hash=address;
+}
+$('choice').addEventListener('change',()=>{
+  radios[ids.indexOf($('choice').value)].checked=true;
+  selected();
+});
+checks.addEventListener('change',selected);
+$('qty').addEventListener('change',selected);
+window.addEventListener('hashchange',()=>show(location.hash));
+window.addEventListener('pageshow',()=>show(location.hash));
+show(location.hash);
+$('interactive').hidden=false;
+$('static').hidden=true;
+})();
+</script>
+</body>
+</html>
