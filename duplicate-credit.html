@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Did the $50 credit post twice? | Order Reliability Sprint</title>
+<meta name="description" content="Compare a duplicate credit, a repeated export row and missing history. All three balances match. Download the fictional JSON and expected results for a regression test.">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hV0SiUqDfJLsA57lNfuhtAGiVHHJOQmNMP+xgGJ8zDU='; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://robbzzilla.github.io/order-reliability-sprint/duplicate-credit.html">
+<meta property="og:site_name" content="Order Reliability Sprint">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Did the $50 credit post twice?">
+<meta property="og:url" content="https://robbzzilla.github.io/order-reliability-sprint/duplicate-credit.html">
+<meta property="og:description" content="Three fictional runs all end at $150. Only the posting history tells you what happened. Try the cases and take the JSON into a test.">
+<meta property="og:image" content="https://robbzzilla.github.io/order-reliability-sprint/previews/duplicate-credit.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Three entries for one transfer. Two $50 credits and a $50 reversal leave a $150 balance.">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--pine:#075948;--ink:#132e29;--muted:#49635e;--edge:#c7d9d3;--paper:#f3f7f5;font:100%/1.55 system-ui,sans-serif;color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,figure,dl,dd{margin:0}
+body{overflow-wrap:anywhere}
+main{max-width:65rem;padding:0 clamp(1rem,3.5vw,2.5rem);margin:auto}
+svg{flex:none}
+a{color:var(--pine);text-underline-offset:.2em;text-decoration-thickness:.09em}
+a:hover{text-decoration-thickness:.16em}
+:focus-visible{outline:3px solid #a45308;outline-offset:4px}
+nav,nav a,.line,.actions,.brand{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+nav{justify-content:space-between;padding:1.3rem 0;border-bottom:1px solid var(--edge);font-weight:650}
+.brand{text-decoration:none;gap:.6rem}
+header{padding:clamp(1.6rem,4vw,2.9rem) 0 1.4rem}
+.eyebrow,dt,th,.tag{font-size:.75rem;font-weight:740;letter-spacing:.085em;text-transform:uppercase}
+.eyebrow{color:var(--pine)}
+h1,h2,h3{letter-spacing:-.036em;line-height:1.13;text-wrap:balance}
+h1{font-size:clamp(2.05rem,5.2vw,3.5rem);margin:.45rem 0 .8rem}
+header p:last-child{font-size:clamp(1.03rem,2vw,1.18rem);max-width:63ch;color:var(--muted)}
+h2{font-size:clamp(1.42rem,3vw,1.8rem)}
+dl{display:grid;grid-template-columns:1fr 1fr 1fr;background:#123f37;color:white;border-radius:.8rem;padding:1.1rem .35rem}
+dl div{padding:0 clamp(.6rem,3vw,2rem)}
+dl div+div{border-left:1px solid #53776f}
+dt{color:#c7e7de}
+dd{font-size:clamp(1.4rem,3.6vw,2rem);font-weight:675;line-height:1.2;margin-top:.23rem}
+dd small{font-size:.83rem;letter-spacing:.015em;color:#d2eee5;font-weight:500}
+#lab{display:grid;grid-template-columns:minmax(13rem, .88fr) minmax(0,2fr);gap:clamp(1rem,3vw,2rem);margin:1.45rem 0 2rem}
+#lab:has(.steps[hidden]){display:block}
+.steps{display:flex;flex-direction:column;gap:.45rem}
+.steps h2{font-size:1.08rem;letter-spacing:-.015em;margin:.3rem 0 .4rem}
+.steps a{display:flex;align-items:center;gap:.72rem;line-height:1.32;font-weight:640;text-decoration:none;padding:.82rem .77rem;background:white;border:1px solid var(--edge);border-radius:.54rem}
+.steps a:hover{border-color:var(--pine)}
+.steps a[aria-current]{background:#dcf2e9;border-color:var(--pine);box-shadow:inset 3px 0 var(--pine)}
+.steps span{font:650 .82rem ui-monospace,monospace;color:var(--muted)}
+.panel{background:white;border:1px solid var(--edge);border-radius:.75rem;padding:clamp(.92rem,2.7vw,1.65rem)}
+.tag{display:inline-block;padding:.28rem .64rem;border-radius:.36rem;letter-spacing:.045em}
+.fail{background:#fce5df;color:#933619}
+.pass{background:#dcf2e9;color:#075443}
+.incomplete{background:#fff0c4;color:#7b4a07}
+#result h2{margin:.73rem 0 .47rem}
+#explain{color:var(--muted);max-width:62ch}
+table{border-spacing:0;width:100%;border-bottom:1px solid var(--edge);text-align:left;table-layout:fixed}
+caption{text-align:left;color:var(--muted);font-weight:600;font-size:.9rem;margin:1.2rem 0 .4rem}
+th,td{border-top:1px solid var(--edge);padding:.51rem .1rem}
+th{color:var(--muted);font-size:.72rem}
+td{font-size:.96rem}
+th:first-child{width:18%}
+th:nth-child(2){width:24%}
+td:first-child,code,pre{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace}
+td:first-child,td:nth-child(2){font-weight:650}
+td:nth-child(2),th:nth-child(2){text-align:right;padding-right:1.1rem}
+#facts{margin-top:.8rem;font-size:.92rem;font-weight:650}
+button,.button{font:inherit;font-weight:650;border-radius:.52rem;line-height:1.4;min-height:2.85rem;border:1px solid var(--pine);background:white;color:var(--pine);padding:.58rem .94rem;cursor:pointer;text-decoration:none}
+#toggle{margin-top:1rem;font-size:.91rem;text-align:left}
+button:hover{background:var(--paper)}
+.button{background:var(--pine);color:white;text-align:center}
+.button:hover{background:#0c463c}
+.after{border-top:1px solid var(--edge);padding:1.7rem 0}
+.after p,#scope p{margin:.78rem 0;max-width:72ch}
+#scope{margin:0 0 2rem;border-top:4px solid var(--pine)}
+#scope h2{margin:.3rem 0}
+.actions{margin:1rem 0 .6rem;gap:.55rem 1.1rem}
+details{margin-top:1rem}
+summary{cursor:pointer;color:var(--pine);font-weight:650;padding:.45rem 0}
+pre{padding:1rem;background:white;border:1px solid var(--edge);border-radius:.55rem;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.87rem}
+.fine,footer{font-size:.92rem;color:var(--muted)}
+footer{padding:1.25rem 0 2rem;border-top:1px solid var(--edge)}
+footer p{max-width:85ch;margin-bottom:.6rem}
+[hidden]{display:none!important}
+@media(max-width:45rem){
+  #lab{grid-template-columns:1fr;margin-top:1rem}
+  .steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps h2{grid-column:1/-1}
+  .steps a{padding:.68rem;font-size:.93rem;gap:.45rem}
+  .steps span,dd small{display:none}
+  dt{font-size:.67rem;letter-spacing:.045em}
+  .brand{font-size:.96rem}
+  nav{gap:.55rem;padding:1rem 0}
+  nav>a:last-child{font-size:.92rem}
+  td:nth-child(2),th:nth-child(2){padding-right:.5rem}
+  th:first-child{width:21%}
+}
+@media(max-width:23rem){
+  dl{padding:.9rem .1rem}
+  dl div{padding:0 .35rem}
+  dt{font-size:.64rem}
+  .steps a{font-size:.88rem}
+  .steps a,.panel{padding:.7rem}
+  td{font-size:.86rem}
+  td:nth-child(2),th:nth-child(2){padding-right:.25rem}
+}
+@media print{
+  :root{background:white;color:#000}
+  nav,.steps,.actions,button,details,footer,#scope{display:none}
+  #lab{display:block}
+  dl,dt,dd,dd small{background:white;color:#000}
+  dl,.panel{border:1px solid #bbb;break-inside:avoid}
+  header{padding:1rem 0}
+}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="Project">
+  <a class="brand" href="./"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#105b4c"/><path d="M7 8h18M7 14h9M7 20h7m3 0 3 3 6-8" stroke="white" stroke-width="2" fill="none"/></svg>Order Reliability Sprint</a>
+  <a href="#scope">Request a test</a>
+</nav>
+<header>
+  <p class="eyebrow">Fictional example · One incoming transfer</p>
+  <h1>Did the $50 credit post twice?</h1>
+  <p>The account starts at $100 and ends at $150. You expect one $50 credit. Check the receiver’s records before you decide whether the transfer passed.</p>
+</header>
+<dl aria-label="Expected transfer and observed balances in US dollars">
+ <div><dt>Opening</dt><dd>$100</dd></div>
+ <div><dt>Expected</dt><dd>+$50 <small>once</small></dd></div>
+ <div><dt>Closing</dt><dd>$150</dd></div>
+</dl>
+<section id="lab" aria-label="Receiver evidence">
+  <div class="steps" hidden>
+    <h2>Compare the evidence</h2>
+    <a href="#duplicate"><span>01</span> Reversed credit</a>
+    <a href="#repeat"><span>02</span> Repeated row</a>
+    <a href="#missing"><span>03</span> Missing history</a>
+    <a href="#replay"><span>04</span> After a retry</a>
+  </div>
+  <div class="panel">
+    <div id="result" aria-live="polite" aria-atomic="true">
+      <span id="flag" class="tag fail">Fail</span>
+      <h2 id="question">Two credits. One reversal.</h2>
+      <p id="explain">B1 and B2 both credited the same transfer. B3 reversed B2, restoring the expected balance. The receiver still applied the credit twice.</p>
+      <table id="history">
+        <caption id="label">Receiver entries for the same transfer</caption>
+        <thead><tr><th scope="col">ID</th><th id="column" scope="col">USD</th><th scope="col">What happened</th></tr></thead>
+        <tbody>
+          <tr><td>B1</td><td>+$50</td><td>First credit</td></tr>
+          <tr><td>B2</td><td>+$50</td><td>Second credit</td></tr>
+          <tr><td>B3</td><td>−$50</td><td>Reverses B2</td></tr>
+        </tbody>
+      </table>
+      <p id="facts">2 credits · 1 reversal · Net change +$50</p>
+    </div>
+    <button id="toggle" type="button" aria-controls="result" hidden>Reverse the row order</button>
+  </div>
+</section>
+<section class="after" aria-labelledby="test">
+  <h2 id="test">Take three cases into a code review</h2>
+  <p>Ask the receiver for its complete history of applied entries. A log of delivery attempts can’t tell you how many credits reached the account.</p>
+  <p>Count distinct credits <strong>before</strong> applying reversals. Collapse matching rows only when the receiver guarantees stable, immutable entry IDs within the same run and account. Conflicting values for an immutable ID fail the check.</p>
+  <div class="actions"><a class="button" href="examples/receiver-credits.json" download>Download the JSON</a><a href="https://github.com/mhnuk2007/finsim/discussions/498#discussioncomment-20957264">Read the original example</a></div>
+  <p class="fine">The file contains three separate runs with expected results. The retry comparison is an extra example on this page.</p>
+  <details>
+    <summary>How to read the rows and expected results</summary>
+    <p>Each row lists the posting ID, original transfer ID, signed amount in cents and the ID of the posting it reverses, if any. The three values under <code>expect</code> are the applied credit count, reversal count and outcome.</p>
+    <p>A complete empty history is <code>[]</code>. Unavailable history or an unknown count is <code>null</code>. The same ID may appear in separate runs.</p>
+    <pre>{
+  "account": "bank-b:ACC-2",
+  "currency": "USD",
+  "opening_cents": 10000,
+  "closing_cents": 15000,
+  "transfer_id": "tx-scenario-001",
+  "credit_cents": 5000,
+  "stable_posting_ids": true,
+  "exports": [
+    {
+      "run": "repeated-row",
+      "postings": [["B1","tx-scenario-001",5000,null],
+                   ["B1","tx-scenario-001",5000,null]],
+      "expect": [1,0,"PASS"]
+    },
+    {
+      "run": "compensated-duplicate",
+      "postings": [["B1","tx-scenario-001",5000,null],
+                   ["B2","tx-scenario-001",5000,null],
+                   ["B3","tx-scenario-001",-5000,"B2"]],
+      "expect": [2,1,"FAIL"]
+    },
+    {
+      "run": "balance-only",
+      "postings": null,
+      "expect": [null,null,"INCOMPLETE"]
+    }
+  ]
+}</pre>
+  </details>
+</section>
+<section class="panel" id="scope" aria-labelledby="scope-title">
+  <h2 id="scope-title">Commission a regression test</h2>
+  <p>Tell me what was retried and what should stay the same. I’ll propose a Python or TypeScript test, the command to run it and a fixed fee. We’ll agree on the reviewer and expected result in writing before work begins.</p>
+  <p class="fine">Use fictional values. Leave out account details, credentials and customer records. I use AI assistance and verify the tests before delivery.</p>
+  <div class="actions"><a href="mailto:orderreliabilitysprint@gmail.com?subject=Fixed-price%20development%20scope&amp;body=Hi%20Robert%2C%0D%0A%0D%0AI'd%20like%20a%20quote%20for%20one%20regression%20test.%0D%0A%0D%0AAction%20that%20was%20retried%20-%20%0D%0AWhat%20should%20stay%20the%20same%20-%20%0D%0ATest%20language%20and%20command%2C%20if%20known%20-%20%0D%0AWho%20reviews%20the%20result%20-%20%0D%0ATarget%20date%20and%20budget%2C%20if%20known%20-%20%0D%0A%0D%0AI'll%20use%20fictional%20examples%20and%20leave%20out%20private%20records%20and%20credentials." class="button">Request a written quote</a><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=orderreliabilitysprint%40gmail.com&amp;su=Fixed-price%20development%20scope&amp;body=Hi%20Robert%2C%0D%0A%0D%0AI'd%20like%20a%20quote%20for%20one%20regression%20test.%0D%0A%0D%0AAction%20that%20was%20retried%20-%20%0D%0AWhat%20should%20stay%20the%20same%20-%20%0D%0ATest%20language%20and%20command%2C%20if%20known%20-%20%0D%0AWho%20reviews%20the%20result%20-%20%0D%0ATarget%20date%20and%20budget%2C%20if%20known%20-%20%0D%0A%0D%0AI'll%20use%20fictional%20examples%20and%20leave%20out%20private%20records%20and%20credentials.">Draft in Gmail</a></div>
+  <p class="fine">Or email <a href="mailto:orderreliabilitysprint@gmail.com">orderreliabilitysprint@gmail.com</a>. Both links open drafts for you to review.</p>
+</section>
+<footer>
+  <p>Independent example by Robert Hampton with OpenAI Codex. This checks one side of a fictional transfer. It does not verify the sending account or journal, run a payment system or certify a release.</p>
+  <a href="about.html#services">Other written services</a>
+</footer>
+</main>
+<script>
+(() => {
+  "use strict";
+  const byId = id => document.getElementById(id);
+  const fixture = JSON.parse(document.querySelector("pre").textContent);
+  const [repeat, duplicate] = fixture.exports;
+  const anchors = Array.from(document.querySelectorAll(".steps a"));
+  const menu = document.querySelector(".steps");
+  const toggle = byId("toggle");
+  const amount = cents => (cents < 0 ? "−" : "+") + "$" + Math.abs(cents / 100);
+  const text = (id, value) => { byId(id).textContent = value; };
+  let current = "duplicate";
+  let alternate = false;
+
+  function show(status, heading, why, rows, facts, action, label = "Receiver entries for the same transfer") {
+    byId("flag").className = "tag " + status.toLowerCase();
+    text("flag", status);
+    text("question", heading);
+    text("explain", why);
+    text("label", label);
+    text("facts", facts);
+    text("toggle", action);
+    byId("history").hidden = rows.length === 0;
+    const body = byId("history").tBodies[0];
+    body.replaceChildren();
+    for (const fields of rows) {
+      const row = body.insertRow();
+      for (const field of fields) row.insertCell().textContent = field;
+    }
+  }
+
+  function render() {
+    const hash = location.hash.slice(1);
+    const chosen = anchors.find(a => a.hash === "#" + hash);
+    if (chosen || !hash) {
+      current = hash || "duplicate";
+      alternate = false;
+    }
+    for (const link of anchors) {
+      if (link.hash === "#" + current) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    }
+    update();
+  }
+
+  function update() {
+    if (current === "duplicate") {
+      const rows = duplicate.postings.map(([id,,cents,undo]) =>
+        [id, amount(cents), undo ? "Reverses " + undo : id === "B1" ? "First credit" : "Second credit"]);
+      show("Fail", "Two credits. One reversal.",
+        "B1 and B2 both credited the same transfer. B3 reversed B2, restoring the expected balance. The receiver still applied the credit twice.",
+        alternate ? rows.reverse() : rows, "2 credits · 1 reversal · Net change +$50",
+        alternate ? "Restore the row order" : "Reverse the row order",
+        alternate ? "Same entries, shown in reverse order" : undefined);
+    } else if (current === "repeat") {
+      const rows = repeat.postings.map(([id,,cents],i) =>
+        [id, amount(cents), !i ? "Credit row" : alternate ? "Identical fields" : "Same posting, repeated"]);
+      if (alternate) {
+        show("Incomplete", "Can we trust the ID?",
+          "The rows match, but we don’t know whether the receiver reuses IDs. Ask what makes a posting unique before counting it.",
+          rows, "Credit count unknown · Verify the ID rule", "Restore the stable ID guarantee");
+      } else {
+        show("Pass", "One credit appears twice.",
+          "Both rows have the same immutable ID and the same values. Within this run and account, the second row describes the first credit again.",
+          rows, "1 credit · 0 reversals · Net change +$50", "Remove the stable ID guarantee");
+      }
+    } else if (current === "missing") {
+      if (alternate) {
+        show("Fail", "The complete history is empty.",
+          "The receiver confirms it recorded no entries. That contradicts the required credit and leaves the $50 increase unexplained.",
+          [], "History [] · 0 credits · 0 reversals", "Make history unavailable");
+      } else {
+        show("Incomplete", "The balance can’t prove it.",
+          "The receiver supplied a closing balance but no posting history. We can’t distinguish a single credit from two credits followed by a reversal.",
+          [], "History null · Credit and reversal counts unknown", "Use a complete empty history instead");
+      }
+    } else {
+      const before = repeat.postings[0][0];
+      const after = alternate ? before : "B9";
+      const rows = [[before, "+$50", "Before retry"], [after, "+$50", "After retry"]];
+      const stays = before === after;
+      show(stays ? "Pass" : "Fail", stays ? "The same credit is still there." : "The credit changed identity.",
+        stays ? "The account still has the same single posting. Retrying the request left the entry unchanged."
+          : "Each snapshot shows just one $50 credit. This receiver guarantees stable IDs, so B9 replacing B1 breaks the replay rule. It doesn’t prove a second credit.",
+        rows, "1 credit in each snapshot · Closing balance $150 in both",
+        stays ? "Replace B1 with B9 after retry" : "Keep B1 after retry", "Two snapshots of one run. Read each separately.");
+    }
+  }
+
+  toggle.addEventListener("click", () => { alternate = !alternate; update(); });
+  for (const link of anchors) {
+    link.addEventListener("click", event => {
+      if (link.hash === location.hash && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) render();
+    });
+  }
+  window.addEventListener("hashchange", render);
+  render();
+  menu.hidden = toggle.hidden = false;
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "account": "bank-b:ACC-2",
+  "currency": "USD",
+  "opening_cents": 10000,
+  "closing_cents": 15000,
+  "transfer_id": "tx-scenario-001",
+  "credit_cents": 5000,
+  "stable_posting_ids": true,
+  "exports": [
+    {
+      "run": "repeated-row",
+      "postings": [["B1","tx-scenario-001",5000,null],
+                   ["B1","tx-scenario-001",5000,null]],
+      "expect": [1,0,"PASS"]
+    },
+    {
+      "run": "compensated-duplicate",
+      "postings": [["B1","tx-scenario-001",5000,null],
+                   ["B2","tx-scenario-001",5000,null],
+                   ["B3","tx-scenario-001",-5000,"B2"]],
+      "expect": [2,1,"FAIL"]
+    },
+    {
+      "run": "balance-only",
+      "postings": null,
+      "expect": [null,null,"INCOMPLETE"]
+    }
+  ]
+}
